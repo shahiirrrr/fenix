@@ -34,7 +34,9 @@ const rows = [
 <section class="bg-ice pt-12 pb-14 lg:bg-white lg:py-27.5">
   <Container>
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_57.9%]">
-      <h2 class="text-h2">Prefer to talk?</h2>
+      <h2 data-animate="rise" class="text-h2">
+        Prefer to talk?
+      </h2>
       <address class="not-italic">
         <ul>
           {rows.map(({ label, lines, action, href, newTab }) => (

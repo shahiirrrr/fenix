@@ -18,12 +18,8 @@ const cta =
   path === routes.contact
     ? { label: 'Call us', href: site.phones[0].href }
     : { label: 'Discuss a project', href: routes.contact };
-// Pages with an opening animation
-const dropsIn =
-  path === routes.home ||
-  path === routes.about ||
-  path.startsWith(routes.services) ||
-  path.startsWith(routes.products);
+// Every page has an opening animation except the two plain text pages
+const dropsIn = path !== routes.privacy && path !== routes.sitemap;
 ---
 
 {/*

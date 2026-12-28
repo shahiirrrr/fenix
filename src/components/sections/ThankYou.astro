@@ -41,17 +41,22 @@ const steps = [
       quality={photoQuality}
       loading="eager"
       fetchpriority="high"
-      class="size-full object-cover object-[85%_50%] lg:object-center"
+      class="motion-safe:animate-settle [--settle-from:1.14] origin-top lg:origin-center size-full object-cover object-[85%_50%] lg:object-center"
     />
     <div class="from-ice via-ice/80 to-ice/0 absolute inset-x-0 -top-px h-50 bg-linear-to-b via-40% lg:hidden" />
   </div>
   <Container>
     <div class="flex min-h-svh flex-col pt-28 pb-4 lg:pt-[clamp(9.25rem,12.2vw,15rem)] lg:pb-12">
       <div class="flex flex-col items-start gap-4 lg:gap-6">
-        <Tick aria-hidden="true" class="size-14 lg:size-18" />
+        <Tick
+          aria-hidden="true"
+          class="motion-safe:animate-pop-in motion-safe:[&_[pathLength]]:animate-draw size-14 lg:size-18"
+        />
         <h1 class="text-display">{title}</h1>
-        <p class="text-lead text-muted max-w-[23em]">{text}</p>
-        <div class="flex flex-wrap gap-3 pt-2">
+        <p class="motion-safe:animate-rise-in motion-safe:[animation-delay:550ms] text-lead text-muted max-w-[23em]">
+          {text}
+        </p>
+        <div class="motion-safe:animate-rise-in motion-safe:[animation-delay:700ms] flex flex-wrap gap-3 pt-2">
           <Button href={routes.home}>Back to home</Button>
           <Button href={routes.about} variant="white">
             About Fenix
@@ -60,11 +65,14 @@ const steps = [
       </div>
 
       <div class="-mx-1 mt-auto pt-47.5 lg:mx-0 lg:pt-10">
-        <div class="shadow-shade/8 grid gap-4.5 rounded-lg bg-white px-5.5 py-6 shadow-[0_16px_40px_var(--color-shade)] lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,3fr))] lg:gap-7 lg:px-9 lg:py-8.5 xl:gap-10">
+        <div class="motion-safe:animate-rise-in motion-safe:[animation-delay:1050ms] [--rise-from:84px] lg:[--rise-from:140px] shadow-shade/8 grid gap-4.5 rounded-lg bg-white px-5.5 py-6 shadow-[0_16px_40px_var(--color-shade)] lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,3fr))] lg:gap-7 lg:px-9 lg:py-8.5 xl:gap-10">
           <h2 class="text-h3 text-brand lg:max-w-[5em]">What happens next</h2>
           <ol class="contents">
-            {steps.map((step) => (
-              <li class="space-y-0.5 lg:space-y-1.5">
+            {steps.map((step, index) => (
+              <li
+                class="motion-safe:animate-rise-in [--rise-from:22px] lg:[--rise-from:36px] space-y-0.5 lg:space-y-1.5"
+                style={`animation-delay: ${1500 + index * 220}ms`}
+              >
                 <h3 class="text-title font-sans font-normal">{step.name}</h3>
                 <p class="text-small lg:text-body text-muted">{step.text}</p>
               </li>

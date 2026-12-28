@@ -13,35 +13,42 @@ interface Props {
 const { title, text } = Astro.props;
 ---
 
-<section class="bg-brand-gradient flex min-h-svh flex-col text-white [--focus-ring:white]">
+<section class="bg-brand-gradient overflow-x-clip flex min-h-svh flex-col text-white [--focus-ring:white]">
   {/* 404 on a broken gas pipe. Every size is in em, so it scales as one. */}
   <div
     aria-hidden="true"
     class="font-heading px-gutter relative isolate mt-[clamp(7.5rem,22.4svh,12rem)] flex items-center justify-between text-[min(50.26vw,71svh)] leading-none font-medium lg:mt-[clamp(8.5rem,18.4svh,17rem)] lg:text-[min(44.44vw,71svh)]"
   >
-    <div class="bg-line-dark absolute top-1/2 left-0 -z-10 h-[0.041em] w-1/2 -translate-y-1/2 lg:h-[0.028em]" />
-    <div class="bg-line-dark absolute top-1/2 right-0 left-[calc(50%+0.395em)] -z-10 h-[0.041em] -translate-y-1/2 lg:left-[calc(50%+0.478em)] lg:h-[0.028em]" />
-    <div class="bg-line-dark absolute top-1/2 left-1/2 -z-10 hidden h-[0.028em] w-[0.391em] -translate-y-1/2 lg:block" />
-    <div class="bg-line-dark absolute top-1/2 left-[calc(50%+0.381em)] -z-10 hidden h-[0.062em] w-[0.0156em] -translate-y-1/2 rounded-[0.005em] lg:block" />
-    <div class="bg-line-dark absolute top-1/2 left-[calc(50%+0.472em)] -z-10 hidden h-[0.062em] w-[0.0156em] -translate-y-1/2 rounded-[0.005em] lg:block" />
+    <div class="motion-safe:animate-slide-in motion-safe:[animation-duration:1s] motion-safe:[animation-delay:0ms] [--slide-from:-50vw] bg-line-dark absolute top-1/2 left-0 -z-10 h-[0.041em] w-1/2 -translate-y-1/2 lg:h-[0.028em]" />
+    <div class="motion-safe:animate-slide-in motion-safe:[animation-duration:1s] motion-safe:[animation-delay:0ms] [--slide-from:50vw] bg-line-dark absolute top-1/2 right-0 left-[calc(50%+0.395em)] -z-10 h-[0.041em] -translate-y-1/2 lg:left-[calc(50%+0.478em)] lg:h-[0.028em]" />
+    <div class="motion-safe:animate-rise-in [--rise-from:0px] motion-safe:[animation-duration:400ms] motion-safe:[animation-delay:750ms] bg-line-dark absolute top-1/2 left-1/2 -z-10 hidden h-[0.028em] w-[0.391em] -translate-y-1/2 lg:block" />
+    <div class="motion-safe:animate-rise-in [--rise-from:0px] motion-safe:[animation-duration:400ms] motion-safe:[animation-delay:750ms] bg-line-dark absolute top-1/2 left-[calc(50%+0.381em)] -z-10 hidden h-[0.062em] w-[0.0156em] -translate-y-1/2 rounded-[0.005em] lg:block" />
+    <div class="motion-safe:animate-rise-in [--rise-from:0px] motion-safe:[animation-duration:400ms] motion-safe:[animation-delay:750ms] bg-line-dark absolute top-1/2 left-[calc(50%+0.472em)] -z-10 hidden h-[0.062em] w-[0.0156em] -translate-y-1/2 rounded-[0.005em] lg:block" />
 
-    <span class="-my-[0.2em] -ml-[0.011em] translate-y-[0.0275em]">4</span>
-    <span class="absolute top-1/2 left-1/2 size-[0.669em] -translate-1/2">
+    <span class="motion-safe:animate-rise-in motion-safe:[animation-delay:50ms] [--rise-from:0.73em] lg:[--rise-from:0.375em] -my-[0.2em] -ml-[0.011em] translate-y-[0.0275em]">
+      4
+    </span>
+    <span class="motion-safe:animate-pop-in [--pop-from:0.7] motion-safe:[animation-duration:1s] motion-safe:[animation-delay:50ms] motion-safe:[animation-timing-function:cubic-bezier(0.16,1,0.3,1)] absolute top-1/2 left-1/2 size-[0.669em] -translate-1/2">
       <Gauge class="absolute inset-0 size-full" />
-      <Needle class="absolute inset-0 size-full" />
+      <Needle class="motion-safe:animate-needle absolute inset-0 size-full" />
     </span>
     <span class="h-[0.669em]" />
-    <span class="-my-[0.2em] -mr-[0.023em] translate-y-[0.0275em]">4</span>
+    <span class="motion-safe:animate-rise-in motion-safe:[animation-delay:250ms] [--rise-from:0.73em] lg:[--rise-from:0.375em] -my-[0.2em] -mr-[0.023em] translate-y-[0.0275em]">
+      4
+    </span>
   </div>
 
-  <div class="mt-auto pt-8 pb-10 lg:pb-15">
+  {/* Above the digits as they rise */}
+  <div class="relative mt-auto pt-8 pb-10 lg:pb-15">
     <Container>
       <div class="flex flex-col items-start gap-6.5 lg:flex-row lg:items-end lg:justify-between">
         <div class="space-y-3 lg:space-y-3.5">
           <h1 class="text-h2 max-w-[6.5em]">{title}</h1>
-          <p class="text-lead text-sky">{text}</p>
+          <p class="motion-safe:animate-rise-in motion-safe:[animation-delay:800ms] text-lead text-sky">
+            {text}
+          </p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="motion-safe:animate-rise-in motion-safe:[animation-delay:950ms] flex flex-wrap gap-3">
           <Button href={routes.home} variant="arrow">
             Back to home
           </Button>

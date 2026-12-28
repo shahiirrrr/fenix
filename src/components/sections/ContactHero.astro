@@ -41,7 +41,7 @@ const [desktop, mobile] = await Promise.all(
         sizes="(min-width: 1024px) 100vw, 1500px"
         alt=""
         fetchpriority="high"
-        class="absolute inset-x-0 top-0 h-211 w-full object-cover lg:h-full"
+        class="motion-safe:animate-settle absolute inset-x-0 top-0 h-211 w-full object-cover lg:h-full"
       />
     </picture>
     <div class="from-tint/75 via-tint/55 to-tint/0 absolute inset-x-0 top-0 h-211 bg-linear-to-b via-38% to-72% lg:hidden" />
@@ -55,8 +55,10 @@ const [desktop, mobile] = await Promise.all(
     <div class="grid gap-7.5 pt-27 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_clamp(29.5rem,41.67vw,56rem)] lg:gap-6 lg:pt-[clamp(8.5rem,9.45vw,10.5rem)] lg:pb-11">
       <div class="flex flex-col items-start gap-4 lg:gap-6.5 lg:pt-[clamp(2rem,3.33vw,5rem)]">
         <h1 class="text-display max-w-[5.6em]">{title}</h1>
-        <p class="text-lead max-w-[25em]">{intro}</p>
-        <ul class="mt-auto hidden flex-wrap gap-x-14 gap-y-5 pb-5 lg:flex">
+        <p class="motion-safe:animate-rise-in text-lead max-w-[25em]">
+          {intro}
+        </p>
+        <ul class="motion-safe:animate-rise-in motion-safe:[animation-delay:320ms] mt-auto hidden flex-wrap gap-x-14 gap-y-5 pb-5 lg:flex">
           {direct.map(({ label, value, href }) => (
             <li>
               <a

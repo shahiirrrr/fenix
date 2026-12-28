@@ -86,10 +86,15 @@
   --animate-slide-in: slide-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) 100ms
     backwards;
 
+  --animate-pop-in: pop-in 0.6s cubic-bezier(0.45, 1.45, 0.8, 1) 150ms backwards;
+  --animate-draw: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 600ms backwards;
+  --animate-needle: needle 3.4s cubic-bezier(0.65, 0, 0.35, 1) 250ms backwards;
+
+  /* `--rise-from` changes the distance */
   @keyframes rise-in {
     from {
       opacity: 0;
-      transform: translateY(clamp(3.75rem, 7vw, 6.25rem));
+      transform: translateY(var(--rise-from, clamp(3.75rem, 7vw, 6.25rem)));
     }
 
     70% {
@@ -112,6 +117,61 @@
   @keyframes slide-in {
     from {
       transform: translateX(var(--slide-from, 100px));
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: var(--pop-from, 0);
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* For an SVG path with pathLength="1" */
+  @keyframes draw {
+    from {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1.1;
+    }
+
+    to {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* The 404 gauge fills, wobbles, then drops back to zero */
+  @keyframes needle {
+    29.4% {
+      rotate: 190deg;
+    }
+
+    38.2% {
+      rotate: 172deg;
+    }
+
+    45.6% {
+      rotate: 186deg;
+    }
+
+    52.9% {
+      rotate: 180deg;
+    }
+
+    79.4% {
+      rotate: -14deg;
+    }
+
+    86.8% {
+      rotate: 7deg;
+    }
+
+    94.1% {
+      rotate: -3deg;
     }
   }
 
