@@ -284,6 +284,17 @@
     overflow: hidden;
   }
 
+  /* Hides the scrollbar on the page and in the menu. Scrolling still works. */
+  html,
+  dialog {
+    scrollbar-width: none;
+
+    /* Safari before 18.2 */
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   body {
     @apply bg-white font-sans text-body text-ink antialiased;
     /* The spaces in Manrope are narrow */
