@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { serviceUrl } from '@/config/navigation';
+
+interface Props {
+  services: CollectionEntry<'services'>[];
+}
+
+const { services } = Astro.props;
+
+// The panels repeat these three colours in order
+const tones = [
+  { panel: 'bg-ice', text: 'text-muted', button: 'primary' },
+  {
+    panel: 'bg-brand text-white [--focus-ring:white]',
+    text: 'text-sky',
+    button: 'white',
+  },
+  { panel: 'bg-sky', text: 'text-muted', button: 'primary' },
+] as const;
+---
+
+{services.map(({ id, data: { card, panel, scope } }, index) => {
+  const tone = tones[index % tones.length]!;
+  return (
+    <section
+      id={id}
+      class:list={['-scroll-mt-32 lg:grid lg:grid-cols-2', tone.panel]}
+    >
+      <div
+        class:list={[
+          'relative h-67.5 overflow-hidden sm:h-[56vw] lg:h-auto',
+          index % 2 === 1 && 'lg:order-last',
+        ]}
+      >
+        <Photo
+          src={panel.image ?? card.image}
+          sizes="(min-width: 1024px) 88vw, 140vw"
+          class="absolute inset-x-0 top-[-6.5%] h-[113%] w-full object-cover"
+        />
+      </div>
+      <div
+        data-animate="reveal"
+        class="px-gutter flex flex-col items-start justify-center gap-4 pt-8 pb-11 lg:min-h-[clamp(38.75rem,43vw,72rem)] lg:gap-6 lg:py-12 lg:pl-[5vw]"
+      >
+        <h2 class="text-h2 max-w-[8.4em]">{panel.title}</h2>
+        <p class:list={['text-lead max-w-[26em]', tone.text]}>{panel.text}</p>
+        <ul class="text-small lg:text-label grid w-full max-w-[36.5em] grid-cols-2 gap-x-4 gap-y-2.5 py-1 lg:gap-x-8 lg:gap-y-3 lg:font-medium">
+          {scope.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <Button href={serviceUrl(id)} variant={tone.button}>
+          See details <span class="sr-only">for {panel.title}</span>
+        </Button>
+      </div>
+    </section>
+  );
+})}

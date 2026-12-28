@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  services: CollectionEntry<'services'>[];
+}
+
+const { services } = Astro.props;
+---
+
+{/* Each link jumps to that service in ServicePanels */}
+<section class="py-14 lg:pt-16 lg:pb-18">
+  <Container>
+    <h2 class="text-h2 mb-4.5 lg:sr-only">What we do</h2>
+    <ul class="lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-4 xl:gap-6">
+      {services.map(({ id, data: { card } }) => (
+        <li class="border-line border-t">
+          <a
+            href={`#${id}`}
+            class="group/link text-title hover:text-brand flex h-full items-center justify-between gap-2 py-4.25 transition-colors lg:items-start lg:pt-4.5 lg:pb-0"
+          >
+            {card.title}
+            <Icon
+              name="arrow-right"
+              class="text-brand size-5 rotate-90 transition-transform group-hover/link:translate-y-0.5 motion-reduce:transition-none lg:mt-0.5"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

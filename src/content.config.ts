@@ -21,6 +21,13 @@ const services = defineCollection({
         /** `light` puts dark text on the left of a pale photo. */
         tone: z.enum(['light', 'dark']).default('dark'),
       }),
+      /** The panel on the services page. It shows `scope` as its list. */
+      panel: z.object({
+        title: z.string(),
+        text: z.string(),
+        /** Leave out to use the card photo. */
+        image: image().optional(),
+      }),
       image: image().optional(),
       imageAlt: z.string().optional(),
       draft: z.boolean().default(false),

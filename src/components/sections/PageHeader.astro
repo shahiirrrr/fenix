@@ -24,8 +24,11 @@ const {
   image,
 } = Astro.props;
 
+// The `media` slot is for a cut-out picture on the light blue backdrop
+const hasMedia = Astro.slots.has('media');
+
 const titleClass =
-  titleSize === 'h2' ? 'text-h2 max-w-[13em]' : 'text-display max-w-[9em]';
+  titleSize === 'h2' ? 'text-h2 max-w-[13em]' : 'text-display max-w-[8.5em]';
 
 const desktop =
   image &&
@@ -46,7 +49,9 @@ const mobile =
 <section
   class:list={[
     'relative isolate flex flex-col text-white [--focus-ring:white]',
-    image ? 'bg-tint min-h-svh' : 'bg-brand-gradient',
+    image && 'bg-tint min-h-svh',
+    hasMedia && 'bg-studio-gradient min-h-svh',
+    !image && !hasMedia && 'bg-brand-gradient',
   ]}
 >
   {desktop && (
@@ -73,6 +78,11 @@ const mobile =
       <div class="from-tint/50 via-tint/30 to-tint/0 absolute inset-0 -z-10 hidden bg-linear-to-r via-35% to-68% md:block" />
     </>
   )}
+  {hasMedia && (
+    <div class="absolute inset-0 -z-10 overflow-hidden">
+      <slot name="media" />
+    </div>
+  )}
   <Container>
     <div
       class:list={[
@@ -82,7 +92,16 @@ const mobile =
     >
       {crumbs && <Breadcrumbs crumbs={crumbs} />}
       <h1 class={titleClass}>{title}</h1>
-      {intro && <p class="text-lead max-w-[25.5em]">{intro}</p>}
+      {intro && (
+        <p
+          class:list={[
+            'text-lead',
+            hasMedia ? 'max-w-[20em]' : 'max-w-[25.5em]',
+          ]}
+        >
+          {intro}
+        </p>
+      )}
       <slot />
     </div>
   </Container>

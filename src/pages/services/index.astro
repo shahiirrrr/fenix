@@ -1,13 +1,18 @@
 ---
+import { Image } from 'astro:assets';
+import building from '@/assets/images/hero-services.webp';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import ServiceGrid from '@/components/sections/ServiceGrid.astro';
-import Container from '@/components/ui/Container.astro';
+import ServiceIndex from '@/components/sections/ServiceIndex.astro';
+import ServicePanels from '@/components/sections/ServicePanels.astro';
+import Button from '@/components/ui/Button.astro';
 import { routes } from '@/config/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '@/lib/schema';
+import { photoQuality, photoWidths } from '@/lib/photos';
 import { getServices } from '@/lib/services';
 
-const services = await getServices();
+// A project starts with planning, so that service leads this page
+const services = await getServices('mgps-design-validation');
 const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Services', href: routes.services },
@@ -21,12 +26,24 @@ const crumbs = [
 >
   <PageHeader
     title="Hospital infrastructure services"
-    intro="Choose one service or combine them into a single project."
-    crumbs={crumbs}
-  />
-  <section class="py-12 md:py-20">
-    <Container>
-      <ServiceGrid services={services} />
-    </Container>
-  </section>
+    intro="From the gas plant in the basement to the lights in the theatre, one team plans it, builds it and looks after it."
+  >
+    {/* The edges fade into the backdrop */}
+    <Image
+      slot="media"
+      src={building}
+      alt=""
+      widths={photoWidths(building)}
+      sizes="(min-width: 1024px) 80vw, (min-width: 768px) 100vw, 157vw"
+      quality={photoQuality}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute right-0 bottom-[3.5%] h-auto w-[156.25%] max-w-none mask-y-from-88% md:w-full lg:bottom-0 lg:w-[80%] lg:mask-t-from-91% lg:mask-b-from-100% lg:mask-l-from-66%"
+    />
+    <Button href={routes.contact} variant="arrow" class="mt-2">
+      Discuss a project
+    </Button>
+  </PageHeader>
+  <ServiceIndex services={services} />
+  <ServicePanels services={services} />
 </BaseLayout>

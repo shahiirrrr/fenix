@@ -33,7 +33,7 @@ This page list is agreed. Do not add page types without asking.
 
 ## Status: design in progress
 
-Done from Figma: tokens, fonts, `ui/`, `layout/`, `PageHeader`, the enquiry form, the home page and the About page. The other pages are next.
+Done from Figma: tokens, fonts, `ui/`, `layout/`, `PageHeader`, the enquiry form, and the home, About and Services pages. The service detail pages and the rest are next.
 
 1. Use the tokens in `src/styles/global.css`. Names match the Figma variables.
 2. Layouts fill the screen. Use `Container` or `px-gutter`, never a fixed page width.
