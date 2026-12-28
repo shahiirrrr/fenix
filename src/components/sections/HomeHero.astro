@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import gasOutlets from '@/assets/images/hero-gas-outlets.webp';
 import oxygenOutlet from '@/assets/images/hero-oxygen-outlet.webp';
+import Phoenix from '@/assets/logos/phoenix.svg';
 import Button from '@/components/ui/Button.astro';
 import { routes } from '@/config/navigation';
 import { site } from '@/config/site';
@@ -66,21 +67,22 @@ const slides = [
   {/* The pictures are bright, and the header lies on them */}
   <div class="absolute inset-x-0 top-0 -z-10 h-36 bg-linear-to-b from-black/70 via-black/40 to-transparent lg:h-48"></div>
   <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-neutral-950 to-transparent lg:from-black/70"></div>
-  {/* Keeps the title readable where a picture is bright behind it */}
+  {/* Keep the title and the company name readable where a picture is bright behind them */}
   <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-black)/72%),--alpha(var(--color-black)/55%)_45%,transparent)] lg:block" />
+  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(46%_44%_at_88%_74%,--alpha(var(--color-black)/70%),--alpha(var(--color-black)/52%)_45%,transparent)] lg:block" />
 
-  <div class="px-gutter mt-auto flex flex-col pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
-    {/* As wide as the title below it, and always on one line */}
-    <p class="motion-safe:animate-rise-in mb-3 text-[clamp(0.6875rem,min(3.45vw,0.6rem+1.1vw),2.4rem)] leading-tight font-bold tracking-[0.04em] uppercase lg:mb-4">
+  <div class="px-gutter mt-auto flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:gap-x-10 pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    {/* The company name is the large text. The title of the page is the small line, at the right from lg up. */}
+    <p
+      data-flight-name
+      class="not-noscript:motion-safe:animate-await font-heading max-w-[10em] text-[clamp(1.75rem,0.7rem+3.1vw,5.5rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase"
+    >
       {site.legalName}
     </p>
-    <h1 class="max-w-[16em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
+    <h1 class="motion-safe:animate-rise-in mt-3 max-w-[19em] text-[clamp(0.8125rem,0.55rem+0.5vw,1.25rem)] leading-[1.5] font-bold tracking-[0.03em] uppercase lg:mt-0 lg:self-end lg:pb-[0.35em] lg:text-right">
       {title}
     </h1>
-    <div class="motion-safe:animate-rise-in mt-6 flex items-center justify-between gap-4 lg:mt-10">
-      <Button href={routes.services} variant="glass" size="small">
-        View services
-      </Button>
+    <div class="motion-safe:animate-rise-in mt-6 flex items-center justify-between gap-4 lg:col-span-2 lg:mt-10">
       {/* Shown by the script, because the pictures only change with it */}
       <div
         data-hero-controls
@@ -101,11 +103,27 @@ const slides = [
           </button>
         ))}
       </div>
+      <Button href={routes.services} variant="glass" size="small">
+        View services
+      </Button>
     </div>
+  </div>
+
+  {/* The bird of the logo flies through here once, see phoenix-flight.ts */}
+  <div
+    data-flight
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-10"
+  >
+    <canvas class="absolute inset-0 size-full"></canvas>
+    <Phoenix class="absolute top-0 left-0 h-auto overflow-visible drop-shadow-[0_0_22px_rgb(142_214_255/75%)]" />
   </div>
 </section>
 
 <script>
   import { initHeroSlider } from '@/scripts/hero-slider';
+  import { initPhoenixFlight } from '@/scripts/phoenix-flight';
   initHeroSlider();
+  initPhoenixFlight();
 </script>

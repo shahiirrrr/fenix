@@ -100,6 +100,15 @@
   /* The time each picture of the home page hero stays */
   --animate-fill: fill 6.5s linear forwards;
 
+  /* Hides an element until a script shows it, or for 4 seconds at most */
+  --animate-await: await 1ms linear 4s backwards;
+
+  @keyframes await {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes fill {
     from {
       transform: scaleX(0);
