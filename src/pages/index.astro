@@ -1,5 +1,6 @@
 ---
 import PageHeader from '@/components/sections/PageHeader.astro';
+import ClientLogos from '@/components/sections/ClientLogos.astro';
 import HomeIntro from '@/components/sections/HomeIntro.astro';
 import ProductCards from '@/components/sections/ProductCards.astro';
 import ProjectStages from '@/components/sections/ProjectStages.astro';
@@ -56,6 +57,7 @@ const services = await getServices('modular-operation-theatre');
     </div>
   </PageHeader>
 
+  <ClientLogos />
   <HomeIntro />
   <ServiceBento services={services} />
   <ProductCards />

@@ -83,6 +83,18 @@
   --font-heading: var(--font-sofia-sans);
 }
 
+/* Moves a row left by its own width. A second copy makes the loop seamless.
+   Inline, so each row can set its own --marquee-duration. */
+@theme inline {
+  --animate-marquee: marquee var(--marquee-duration, 15s) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
 @utility bg-brand-gradient {
   background:
     linear-gradient(
