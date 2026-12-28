@@ -42,8 +42,6 @@ const services = defineCollection({
       hero: z.object({
         text: z.string(),
         button: z.string(),
-        /** Gives the text a narrower space when the photo reaches far to the left. */
-        narrow: z.boolean().default(false),
         image: image(),
       }),
       overview: z.string(),

@@ -9,47 +9,40 @@ interface Props {
 
 const { details } = Astro.props;
 
-// A wide photo, then a tall one that starts lower
-const layout = [
-  { item: '', photo: 'lg:aspect-[76/56]', text: 'max-w-[26em]' },
-  {
-    item: 'lg:mt-[clamp(6rem,11.1vw,18rem)]',
-    photo: 'lg:aspect-[52/64]',
-    text: 'max-w-[24em]',
-  },
-] as const;
+// A wide tile, then a narrow one
+const tones = ['bg-ice', 'bg-sky'] as const;
 ---
 
-<section class="py-14 lg:pt-15 lg:pb-31">
+<section class="pt-14 lg:pt-30">
   <Container>
-    <div class="grid gap-11 lg:grid-cols-[minmax(0,76fr)_minmax(0,52fr)] lg:gap-8">
-      {details.map(({ title, text, image }, index) => {
-        const place = layout[index % layout.length]!;
-        return (
-          <div data-animate="rise" data-distance="130" class={place.item}>
-            <div
-              class:list={[
-                'relative aspect-[35/26] overflow-hidden rounded-lg',
-                place.photo,
-              ]}
-            >
-              <Photo
-                src={image}
-                sizes="(min-width: 1024px) 82vw, 160vw"
-                data-animate="drift"
-                data-distance="28"
-                class="absolute inset-x-0 -top-7.5 h-[calc(100%+3.75rem)] w-full object-cover"
-              />
-            </div>
-            <h3 class="text-h3 mt-4 lg:mt-6">{title}</h3>
-            <p
-              class:list={['text-lead text-muted mt-1.5 lg:mt-2.5', place.text]}
-            >
+    <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-[57%_minmax(0,1fr)] lg:gap-4">
+      {details.map(({ title, text, image }, index) => (
+        <div
+          data-animate="rise"
+          data-distance="90"
+          class:list={[
+            'flex flex-col rounded-lg p-3 lg:p-4',
+            tones[index % tones.length],
+          ]}
+        >
+          {/* The radius is smaller than the tile’s, so the two curves run parallel */}
+          <div class="relative h-[62vw] overflow-hidden rounded-[calc(var(--radius-lg)-0.75rem)] md:h-[44vw] lg:h-[clamp(24rem,36vw,52rem)] lg:rounded-[calc(var(--radius-lg)-1rem)]">
+            <Photo
+              src={image}
+              sizes="(min-width: 1024px) 82vw, 160vw"
+              data-animate="drift"
+              data-distance="28"
+              class="absolute inset-x-0 -top-7.5 h-[calc(100%+3.75rem)] w-full object-cover"
+            />
+          </div>
+          <div class="px-3 pt-6 pb-4 lg:px-[clamp(0.75rem,1.4vw,2rem)] lg:pt-8 lg:pb-[clamp(1rem,1.6vw,2rem)]">
+            <h3 class="text-h3">{title}</h3>
+            <p class="text-lead text-muted mt-1.5 max-w-[27em] lg:mt-2.5">
               {text}
             </p>
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   </Container>
 </section>

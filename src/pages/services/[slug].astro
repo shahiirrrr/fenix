@@ -47,13 +47,18 @@ const crumbs = [
     serviceSchema(data.title, data.metaDescription, path),
     breadcrumbSchema(crumbs),
   ]}
+  look="soft"
 >
   <ServiceHero title={data.navLabel} {...data.hero} />
-  <ServiceOverview title={data.overview}>
-    <Content />
-  </ServiceOverview>
-  <ServiceParts {...data.parts} />
-  <ServiceDetails details={data.details} />
-  <ServiceStages {...data.stages} />
-  <RelatedServices items={related} />
+
+  {/* A white sheet with round corners that slides over the hero */}
+  <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
+    <ServiceOverview title={data.overview}>
+      <Content />
+    </ServiceOverview>
+    <ServiceParts {...data.parts} />
+    <ServiceDetails details={data.details} />
+    <ServiceStages {...data.stages} />
+    <RelatedServices items={related} />
+  </div>
 </BaseLayout>

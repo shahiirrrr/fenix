@@ -1,30 +1,43 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Container from '@/components/ui/Container.astro';
 
-type Props = CollectionEntry<'services'>['data']['stages'];
+type Stages = CollectionEntry<'services'>['data']['stages'];
 
-const { title, items } = Astro.props;
+interface Props extends Stages {
+  /** Turn off when the items are not steps in an order. */
+  numbered?: boolean;
+}
+
+const { title, items, numbered = true } = Astro.props;
+const List = numbered ? 'ol' : 'ul';
 ---
 
-<section class="bg-brand py-18 text-white lg:py-25">
-  <Container>
-    <h2 data-animate="rise" class="text-h2">
+<section class="px-3 pt-18 lg:px-5 lg:pt-30">
+  <div class="bg-night rounded-lg bg-[radial-gradient(85%_150%_at_0_0,var(--color-brand-bright),var(--color-brand)_45%,transparent)] px-3 pt-10 pb-3 text-white lg:px-[calc(var(--spacing-gutter)-1.25rem)] lg:pt-[clamp(3.5rem,5.5vw,7rem)] lg:pb-[clamp(2.5rem,4vw,5rem)]">
+    <h2 data-animate="rise" class="text-h2 max-w-[14em] px-3 lg:px-0">
       {title}
     </h2>
-    <ol class="mt-6 grid gap-6.5 md:grid-cols-2 md:gap-x-6 md:gap-y-12 lg:mt-25 xl:grid-cols-4">
-      {items.map(({ name, text }) => (
+    <List class="mt-8 grid gap-2.5 sm:grid-cols-2 lg:mt-[clamp(3rem,5vw,6rem)] lg:gap-4 xl:grid-cols-4">
+      {items.map(({ name, text }, index) => (
         <li
           data-animate="rise"
           data-distance="90"
-          class="border-azure border-t-2 pt-4 lg:pt-6.5"
+          class="flex min-h-44 flex-col justify-between gap-6 rounded-[calc(var(--radius-lg)-0.75rem)] bg-white/10 p-5 lg:min-h-[clamp(15rem,19vw,25rem)] lg:p-[clamp(1.25rem,1.8vw,2.5rem)]"
         >
-          <h3 class="text-h2">{name}</h3>
-          <p class="text-sky mt-1.5 max-w-[19.5em] lg:mt-3 xl:max-w-[15.3em]">
-            {text}
-          </p>
+          {numbered && (
+            <span
+              aria-hidden="true"
+              class="font-heading text-h4 text-sky leading-none"
+            >
+              {index + 1}
+            </span>
+          )}
+          <div class="mt-auto">
+            <h3 class="text-h3">{name}</h3>
+            <p class="text-sky mt-1.5 max-w-[19em] lg:mt-2.5">{text}</p>
+          </div>
         </li>
       ))}
-    </ol>
-  </Container>
+    </List>
+  </div>
 </section>
