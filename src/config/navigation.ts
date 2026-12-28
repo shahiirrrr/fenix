@@ -7,6 +7,7 @@ export const routes = {
   contact: '/contact/',
   thankYou: '/thank-you/',
   privacy: '/privacy-policy/',
+  sitemap: '/sitemap/',
 } as const;
 
 export const serviceUrl = (id: string) => `${routes.services}${id}/`;

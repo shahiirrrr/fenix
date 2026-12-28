@@ -31,6 +31,7 @@ Edit or add an MDX file in `src/content/services/`. The file name becomes the UR
 - Answer the questions in `docs/client-questions.md`.
 - Get the privacy policy approved.
 - Redirect `fenixhealthtech.com` to `www.fenixhealthtech.com`.
+- Set `allowIndexing` to `true` in `src/config/site.ts`. Until then search engines are told not to list any page.
 - Submit `sitemap-index.xml` in Google Search Console.
 
 Project rules are in `CLAUDE.md`.

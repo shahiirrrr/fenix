@@ -15,6 +15,7 @@
 | Products        | medical gas and CSSD equipment supplier Kerala (C) | medical air plant (C), CSSD equipment supplier (C)                                           |
 | HPHV autoclave  | HPHV autoclave Kerala (C)                          | hospital steam steriliser (C), CSSD autoclave (C)                                            |
 | About, Contact  | brand name                                         | Kakkanad, Kochi                                                                              |
+| Sitemap         | none                                               | Helps visitors and search engines find every page                                            |
 
 "Hospital furniture manufacturers in Kerala" and "modular operation theatre manufacturers" are both A. Use them only if the client confirms they manufacture.
 

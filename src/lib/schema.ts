@@ -1,4 +1,4 @@
-import { site } from '@/config/site';
+import { mapUrl, site } from '@/config/site';
 
 export type Schema = Record<string, unknown>;
 
@@ -12,6 +12,7 @@ export const businessSchema: Schema = {
   slogan: site.tagline,
   url: `${site.url}/`,
   image: `${site.url}/og-default.png`,
+  logo: `${site.url}/apple-touch-icon.png`,
   email: site.email,
   telephone: site.phones.map((phone) => phone.href.replace('tel:', '')),
   address: {
@@ -22,6 +23,7 @@ export const businessSchema: Schema = {
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
+  hasMap: mapUrl,
 };
 
 export const websiteSchema: Schema = {

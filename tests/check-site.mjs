@@ -1,6 +1,7 @@
 // Checks every built page in dist/ for SEO and link problems.
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { allowIndexing } from '../src/config/site.ts';
 
 const ORIGIN = 'https://www.fenixhealthtech.com';
 const errors = [];
@@ -14,7 +15,12 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const path = file.replace(/^dist/, '').replace(/index\.html$/, '');
   const fail = (message) => errors.push(`${path}: ${message}`);
-  const noindex = html.includes('name="robots" content="noindex"');
+  const inSitemap = sitemap.includes(`<loc>${ORIGIN}${path}</loc>`);
+  const hasNoindex = html.includes('name="robots" content="noindex"');
+  // Before launch every page has noindex, so the sitemap shows which pages
+  // are meant for search. Those still need to pass the SEO checks.
+  const noindex = allowIndexing ? hasNoindex : !inSitemap;
+  if (!allowIndexing && !hasNoindex) fail('noindex is missing before launch');
 
   const h1Count = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1Count !== 1) fail(`expected one h1, found ${h1Count}`);
@@ -43,7 +49,7 @@ for (const file of files) {
   if (!noindex && canonical !== ORIGIN + path) {
     fail(`canonical is ${canonical}`);
   }
-  if (sitemap.includes(`<loc>${ORIGIN}${path}</loc>`) === noindex) {
+  if (inSitemap === noindex) {
     fail('sitemap and robots settings do not match');
   }
 
@@ -67,6 +73,15 @@ for (const file of files) {
   }
 
   if (/lorem ipsum|TODO|\bTBC\b/i.test(html)) fail('placeholder text found');
+}
+
+// The sitemap page must list every page that is meant for search
+const sitemapPage = readFileSync('dist/sitemap/index.html', 'utf8');
+const sitemapList = sitemapPage.match(/<main.*<\/main>/s)?.[0] ?? '';
+for (const [, path] of sitemap.matchAll(/<loc>https:\/\/[^/]+(.*?)<\/loc>/g)) {
+  if (path !== '/sitemap/' && !sitemapList.includes(`href="${path}"`)) {
+    errors.push(`/sitemap/: ${path} is not listed`);
+  }
 }
 
 if (errors.length > 0) {

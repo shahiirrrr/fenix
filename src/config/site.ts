@@ -1,6 +1,12 @@
 const building = '4/461, 2nd Floor, Valamkottil Towers';
 const area = 'Kakkanad';
 
+/**
+ * Off until launch: every page tells search engines not to list it.
+ * Set to true when the site goes live.
+ */
+export const allowIndexing: boolean = false;
+
 /** Single source of truth for company details. Never hard-code these elsewhere. */
 export const site = {
   name: 'Fenix Health Technologies',
