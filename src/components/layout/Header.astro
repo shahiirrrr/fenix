@@ -1,7 +1,7 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import LogoShort from '@/components/ui/LogoShort.astro';
+import Logo from '@/components/ui/Logo.astro';
 import { mainNav, routes } from '@/config/navigation';
 import { site } from '@/config/site';
 
@@ -14,12 +14,15 @@ const { onPale = false } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === routes.home ? path === href : path.startsWith(href);
+const call = { label: 'Call us', href: site.phones[0].href };
 const cta =
-  path === routes.contact
-    ? { label: 'Call us', href: site.phones[0].href }
-    : { label: 'Contact', href: routes.contact };
+  path === routes.contact ? call : { label: 'Contact', href: routes.contact };
+// The button beside these links already goes to the contact page
+const barLinks = mainNav.filter(({ href }) => href !== routes.contact);
 // Every page has an opening animation except the two plain text pages
 const dropsIn = path !== routes.privacy && path !== routes.sitemap;
+
+const logoSize = 'h-10 w-auto lg:h-[clamp(2.75rem,3.05vw,3.75rem)]';
 
 const tone = onPale
   ? {
@@ -48,12 +51,12 @@ const tone = onPale
     aria-label={`${site.name} home`}
     class="shrink-0 justify-self-start"
   >
-    <LogoShort variant={onPale ? 'original' : 'white'} />
+    <Logo variant={onPale ? 'original' : 'white'} class={logoSize} />
   </a>
 
   <nav aria-label="Main" class="hidden lg:block">
     <ul class="text-small flex gap-[clamp(1.25rem,2.9vw,4rem)] font-medium">
-      {mainNav.map(({ label, href }) => (
+      {barLinks.map(({ label, href }) => (
         <li>
           <a
             href={href}
@@ -101,7 +104,7 @@ const tone = onPale
 >
   <div class="flex h-19 shrink-0 items-center justify-between pr-4 pl-5">
     <a href={routes.home} aria-label={`${site.name} home`}>
-      <LogoShort loading="lazy" />
+      <Logo loading="lazy" class={logoSize} />
     </a>
     <button
       type="button"
@@ -128,6 +131,6 @@ const tone = onPale
     </ul>
   </nav>
   <div class="mt-auto px-5 pb-6">
-    <Button href={cta.href}>{cta.label}</Button>
+    <Button href={call.href}>{call.label}</Button>
   </div>
 </dialog>
