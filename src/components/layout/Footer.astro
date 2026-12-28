@@ -21,21 +21,26 @@ const { building, area, city, region, postalCode } = site.address;
 const linkClass = 'underline-offset-4 hover:underline';
 ---
 
-<footer class="bg-brand-gradient px-gutter pt-16 pb-6 text-white [--focus-ring:white] lg:pt-21">
+<footer
+  data-footer
+  class="overflow-clip bg-brand-gradient px-gutter pt-16 pb-6 text-white [--focus-ring:white] lg:pt-21"
+>
   <div class="flex flex-col justify-between gap-x-12 gap-y-9 xl:flex-row">
     <div>
-      <h2 class="text-display">
+      <h2 data-animate="rise" data-distance="100" class="text-display">
         {content.title[0]}
         <br />
         {content.title[1]}
       </h2>
-      <Button href={content.href} variant="arrow" class="mt-6.5 lg:mt-9">
-        {content.label}
-      </Button>
+      <div data-animate="rise" data-distance="100" class="mt-6.5 lg:mt-9">
+        <Button href={content.href} variant="arrow">
+          {content.label}
+        </Button>
+      </div>
     </div>
 
     <div class="flex flex-wrap gap-x-9 gap-y-7.5 sm:gap-x-22 xl:flex-nowrap xl:pt-3">
-      <nav aria-label="Footer">
+      <nav aria-label="Footer" data-animate="rise" data-distance="60">
         <p class="text-small text-on-dark-muted">Explore</p>
         <ul class="mt-3 space-y-3">
           {footerNav.map(({ label, href }) => (
@@ -48,7 +53,7 @@ const linkClass = 'underline-offset-4 hover:underline';
         </ul>
       </nav>
       <address class="contents not-italic xl:flex xl:flex-col xl:gap-10">
-        <div>
+        <div data-animate="rise" data-distance="60">
           <p class="text-small text-on-dark-muted">Enquiries and support</p>
           <ul class="mt-3 space-y-3">
             <li>
@@ -65,7 +70,7 @@ const linkClass = 'underline-offset-4 hover:underline';
             ))}
           </ul>
         </div>
-        <div>
+        <div data-animate="rise" data-distance="60">
           <p class="text-small text-on-dark-muted">Registered office</p>
           <p class="mt-3">{building}</p>
           <p class="mt-3">
@@ -76,11 +81,9 @@ const linkClass = 'underline-offset-4 hover:underline';
     </div>
   </div>
 
-  <Logo
-    variant="white"
-    loading="lazy"
-    class="mt-9 h-auto w-full lg:mt-7.5 lg:px-4"
-  />
+  <div data-animate="rise" data-distance="200" class="mt-9 lg:mt-7.5 lg:px-4">
+    <Logo variant="white" loading="lazy" class="h-auto w-full" />
+  </div>
 
   <div class="text-small text-on-dark-muted mt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 lg:mt-6.5">
     <p>

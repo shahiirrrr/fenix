@@ -34,13 +34,17 @@ const reasons = [
 <section class="py-18 lg:py-30">
   <Container>
     <div class="relative md:pt-15">
-      <h2 class="text-h2 max-w-[6em] md:absolute md:top-0 md:left-0">
+      <h2
+        data-animate="rise"
+        class="text-h2 max-w-[6em] md:absolute md:top-0 md:left-0"
+      >
         Why hospitals choose us
       </h2>
       <ul class="mt-7 grid gap-7 md:mt-0 md:grid-cols-3 md:grid-rows-[1fr_auto] md:gap-x-5 md:gap-y-5.5">
         {reasons.map(({ title, text, image, shape, sizes }) => (
           <li
-            data-animate="reveal"
+            data-animate="rise"
+            data-distance="140"
             class="grid gap-3.5 md:row-span-2 md:grid-rows-subgrid"
           >
             <div
@@ -52,7 +56,8 @@ const reasons = [
               <Photo
                 src={image}
                 sizes={sizes}
-                class="absolute inset-x-0 top-[-6%] h-[112%] w-full object-cover"
+                data-animate="drift"
+                class="absolute inset-x-0 -top-6 h-[calc(100%+3rem)] w-full object-cover"
               />
             </div>
             <div>

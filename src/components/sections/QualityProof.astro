@@ -35,19 +35,31 @@ const standards = [
       intro="Our in-house team inspects each stage, and we arrange third-party validation of the medical gas system."
     />
     <div class="relative mt-7.5 lg:mt-12.5">
-      <Photo
-        src={theatreWide}
-        sizes="(min-width: 1024px) 92vw, 140vw"
-        class="h-75 w-full rounded-lg object-cover lg:h-[clamp(30rem,33.3vw,52rem)]"
-      />
-      <div class="border-line relative mx-3.5 -mt-21 rounded-md border bg-white px-5.5 pt-6 pb-3.5 shadow-xl shadow-tint/10 lg:absolute lg:top-1/2 lg:right-7 lg:mx-0 lg:mt-0 lg:w-[clamp(26.25rem,29.2vw,36rem)] lg:-translate-y-1/2 lg:border-0 lg:px-8 lg:pt-7.5 lg:pb-5 lg:shadow-none">
+      <div
+        data-animate="rise"
+        data-distance="110"
+        class="relative h-75 overflow-hidden rounded-lg lg:h-[clamp(30rem,33.3vw,52rem)]"
+      >
+        <Photo
+          src={theatreWide}
+          sizes="(min-width: 1024px) 112vw, 180vw"
+          data-animate="drift"
+          data-distance="52"
+          class="absolute inset-x-0 -top-14 h-[calc(100%+7rem)] w-full max-w-none object-cover"
+        />
+      </div>
+      <div
+        data-animate="rise"
+        data-distance="90"
+        class="border-line relative mx-3.5 -mt-21 rounded-md border bg-white px-5.5 pt-6 pb-3.5 shadow-xl shadow-tint/10 lg:absolute lg:top-1/2 lg:right-7 lg:mx-0 lg:mt-0 lg:w-[clamp(26.25rem,29.2vw,36rem)] lg:-translate-y-1/2 lg:border-0 lg:px-8 lg:pt-7.5 lg:pb-5 lg:shadow-none"
+      >
         <h3 class="text-[clamp(1.875rem,1.4rem+0.5vw,2.5rem)] leading-[1.08] tracking-[-0.014em]">
           Checks at every stage
         </h3>
         <p class="text-small text-muted mt-1 mb-4">
           From first delivery to handover
         </p>
-        <ul>
+        <ul data-animate="ticks">
           {checks.map((check) => (
             <li class="border-line text-label flex items-center gap-3.5 border-t py-3 font-medium">
               <img
@@ -65,7 +77,11 @@ const standards = [
     </div>
     <ul class="mt-7.5 lg:mt-12.5 lg:grid lg:grid-cols-3 lg:gap-8 xl:gap-16">
       {standards.map(({ name, text }) => (
-        <li class="border-line border-t py-4 lg:border-0 lg:py-0">
+        <li
+          data-animate="rise"
+          data-distance="50"
+          class="border-line border-t py-4 lg:border-0 lg:py-0"
+        >
           <h3 class="text-h2 text-brand whitespace-nowrap">{name}</h3>
           <p class="text-muted mt-1 max-w-[21em] lg:mt-2">{text}</p>
         </li>

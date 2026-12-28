@@ -15,48 +15,87 @@ const facts = [
   },
   { value: '1', text: 'Accountable partner, from concept to commissioning' },
 ];
-const inlinePhoto =
-  'mx-[0.04em] h-[0.917em] rounded-sm object-cover align-[-0.12em] lg:mx-[0.1em] lg:rounded-md';
+const line = 'inline-block';
+const picture =
+  'mx-[0.04em] h-[0.917em] overflow-hidden rounded-sm align-[-0.12em] lg:mx-[0.1em] lg:rounded-md';
 ---
 
 <section class="pt-18 lg:pt-30">
   <Container>
     <h2 class="text-statement text-wrap">
-      We design, install{' '}
-      <Photo
-        src={engineer}
-        sizes="(min-width: 1024px) 23vw, 1px"
-        class={`${inlinePhoto} hidden w-[3.333em] object-[50%_29%] lg:inline-block`}
-      />
+      <span class={line} data-animate="rise" data-distance="90">
+        We design, install{' '}
+        <span
+          class={`${picture} hidden w-[3.333em] lg:inline-block`}
+          data-animate="wipe"
+        >
+          <span class="block size-full overflow-hidden">
+            <Photo
+              src={engineer}
+              sizes="(min-width: 1024px) 23vw, 1px"
+              class="size-full object-cover object-[50%_29%]"
+            />
+          </span>
+        </span>
+      </span>
       <br />
-      and maintain{' '}
-      <Photo
-        src={engineer}
-        sizes="(min-width: 1024px) 1px, 30vw"
-        class={`${inlinePhoto} inline-block w-[2.1em] object-[50%_29%] lg:hidden`}
-      />
+      <span class={line} data-animate="rise" data-distance="90">
+        and maintain{' '}
+        <span
+          class={`${picture} inline-block w-[2.1em] lg:hidden`}
+          data-animate="wipe"
+        >
+          <span class="block size-full overflow-hidden">
+            <Photo
+              src={engineer}
+              sizes="(min-width: 1024px) 1px, 30vw"
+              class="size-full object-cover object-[50%_29%]"
+            />
+          </span>
+        </span>
+      </span>{' '}
       <br class="lg:hidden" />
-      the systems
+      <span class={line} data-animate="rise" data-distance="90">
+        the systems
+      </span>
       <br />
-      hospitals{' '}
-      <Photo
-        src={gasPipes}
-        sizes="(min-width: 1024px) 23vw, 40vw"
-        class={`${inlinePhoto} inline-block w-[3.26em] lg:w-[3.333em]`}
-      />{' '}
+      <span class={line} data-animate="rise" data-distance="90">
+        hospitals{' '}
+        <span
+          class={`${picture} inline-block w-[3.26em] lg:w-[3.333em]`}
+          data-animate="wipe"
+        >
+          <span class="block size-full overflow-hidden">
+            <Photo
+              src={gasPipes}
+              sizes="(min-width: 1024px) 23vw, 40vw"
+              class="size-full object-cover"
+            />
+          </span>
+        </span>
+      </span>{' '}
       <br class="lg:hidden" />
-      <span class="text-brand">depend on</span>
+      <span class={`${line} text-brand`} data-animate="rise" data-distance="90">
+        depend on
+      </span>
     </h2>
 
     <div class="mt-7 grid gap-y-7 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_56.3%] lg:grid-rows-[auto_1fr] lg:gap-y-6.5">
-      <p class="text-lead text-muted max-w-[21.5em] lg:pr-8">
+      <p
+        data-animate="rise"
+        class="text-lead text-muted max-w-[21.5em] lg:pr-8"
+      >
         Fenix Health Technologies is a healthcare infrastructure specialist in
         Kochi. One team takes your project from the first drawing to long-term
         support.
       </p>
       <ul class="lg:row-span-2 lg:grid lg:grid-cols-3">
         {facts.map(({ value, plus, text }) => (
-          <li class="border-line flex items-center gap-3 border-t py-4 lg:flex-col lg:items-start lg:gap-3.5 lg:border-t-0 lg:border-l lg:px-7 lg:py-0">
+          <li
+            data-animate="rise"
+            data-distance="60"
+            class="border-line flex items-center gap-3 border-t py-4 lg:flex-col lg:items-start lg:gap-3.5 lg:border-t-0 lg:border-l lg:px-7 lg:py-0"
+          >
             <p class="font-heading text-display text-brand w-27.5 shrink-0 font-medium lg:w-auto">
               {value}
               {plus && <span class="text-azure">+</span>}
@@ -65,9 +104,9 @@ const inlinePhoto =
           </li>
         ))}
       </ul>
-      <Button href={routes.about} class="justify-self-start self-start">
-        About Fenix
-      </Button>
+      <div data-animate="rise" class="self-start justify-self-start">
+        <Button href={routes.about}>About Fenix</Button>
+      </div>
     </div>
   </Container>
 </section>

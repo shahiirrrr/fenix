@@ -33,14 +33,20 @@ const products = [
 <section id="products" class="pt-18 lg:pt-30">
   <Container>
     <div class="flex flex-wrap items-start justify-between gap-y-7.5 lg:gap-y-12">
-      <h2 class="text-h2 w-full lg:w-auto">Products we supply</h2>
-      <Button href={routes.contact} class="order-last lg:order-none lg:mt-2">
-        Request product details
-      </Button>
+      <h2 data-animate="rise" class="text-h2 w-full lg:w-auto">
+        Products we supply
+      </h2>
+      <div data-animate="rise" class="order-last lg:order-none lg:mt-2">
+        <Button href={routes.contact}>Request product details</Button>
+      </div>
       {/* Swipes sideways on small screens */}
       <ul class="-mx-gutter px-gutter scroll-px-gutter flex w-screen snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto lg:mx-0 lg:grid lg:w-full lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
         {products.map(({ title, text, image, href }) => (
-          <li class="group/card bg-product relative flex w-75 shrink-0 snap-start flex-col overflow-hidden rounded-lg lg:w-auto">
+          <li
+            data-animate="rise"
+            data-distance="130"
+            class="group/card bg-product relative flex w-75 shrink-0 snap-start flex-col overflow-hidden rounded-lg lg:w-auto"
+          >
             <h3 class="text-h3 max-w-[7.5em] p-5.5 pb-0 lg:p-7 lg:pb-0">
               <a
                 href={href}
@@ -52,8 +58,9 @@ const products = [
             <div class="before:from-product after:from-product relative mt-6 before:absolute before:inset-x-0 before:-top-px before:z-1 before:h-15 before:bg-linear-to-b after:absolute after:inset-x-0 after:-bottom-px after:h-15 after:bg-linear-to-t lg:mt-9">
               <Photo
                 src={image}
+                data-animate="grow"
                 sizes="(min-width: 1024px) 34vw, 340px"
-                class="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover/card:scale-103 motion-reduce:transition-none"
+                class="aspect-4/3 w-full object-cover transition-[scale] duration-500 group-hover/card:scale-103 motion-reduce:transition-none"
               />
             </div>
             <p class="text-muted mt-auto max-w-[23em] p-5.5 pt-6 lg:p-7 lg:pt-18">

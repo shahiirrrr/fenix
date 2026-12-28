@@ -7,6 +7,6 @@ export async function initAnimations() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!hasTargets || reducedMotion) return;
 
-  const { initReveal } = await import('./reveal');
-  initReveal();
+  const { initEffects } = await import('./effects');
+  initEffects();
 }

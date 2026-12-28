@@ -10,9 +10,11 @@ interface Props {
   /** Leave empty when the photo is decoration. */
   alt?: string;
   class?: string;
+  /** Animation hooks, such as `data-animate`. See src/scripts/animations. */
+  [data: `data-${string}`]: string | number | boolean | undefined;
 }
 
-const { src, sizes, alt = '', class: className } = Astro.props;
+const { src, sizes, alt = '', class: className, ...data } = Astro.props;
 ---
 
 <Image
@@ -23,4 +25,5 @@ const { src, sizes, alt = '', class: className } = Astro.props;
   format="webp"
   quality={photoQuality}
   class={className}
+  {...data}
 />

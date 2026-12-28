@@ -77,6 +77,41 @@
   --text-small--line-height: 1.5;
 }
 
+/* Used once when the home page opens. Scroll animations are in src/scripts. */
+@theme {
+  --animate-rise-in: rise-in 1.35s cubic-bezier(0.16, 1, 0.3, 1) 160ms backwards;
+  --animate-drop-in: drop-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) 150ms backwards;
+  --animate-settle: settle 3.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(clamp(3.75rem, 7vw, 6.25rem));
+    }
+
+    70% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3.75rem);
+    }
+
+    70% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      scale: 1.16;
+    }
+  }
+}
+
 /* Font files are set up in astro.config.mjs */
 @theme inline {
   --font-sans: var(--font-dm-sans);

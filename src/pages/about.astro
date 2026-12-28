@@ -27,10 +27,13 @@ const crumbs = [
     titleSize="display"
     intro="Fenix Health Technologies plans, builds and looks after the clinical spaces that hospitals rely on."
     image={{ desktop: heroDesktop, mobile: heroMobile }}
+    entrance
   >
-    <Button href={routes.contact} variant="arrow" class="mt-2">
-      Discuss a project
-    </Button>
+    <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:320ms]">
+      <Button href={routes.contact} variant="arrow">
+        Discuss a project
+      </Button>
+    </div>
   </PageHeader>
 
   <AboutIntro />

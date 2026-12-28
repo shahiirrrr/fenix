@@ -41,7 +41,10 @@ const stages = [
     />
     <ol class="mt-7.5 lg:mt-20">
       {stages.map(({ name, text, image, position }) => (
-        <li class="border-line-dark grid grid-cols-[1fr_auto] items-center gap-y-2.5 border-t py-5 lg:grid-cols-[47.3%_minmax(0,1fr)_15.25%]">
+        <li
+          data-animate="stage"
+          class="border-line-dark grid grid-cols-[1fr_auto] items-center gap-y-2.5 border-t py-5 lg:grid-cols-[47.3%_minmax(0,1fr)_15.25%]"
+        >
           <h3 class="text-statement">{name}</h3>
           <p class="text-lead text-sky order-last col-span-2 max-w-[20em] lg:order-none lg:col-span-1 lg:pr-6">
             {text}

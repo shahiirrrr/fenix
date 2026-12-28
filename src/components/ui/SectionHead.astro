@@ -10,8 +10,11 @@ const { title, intro, tone = 'light' } = Astro.props;
 ---
 
 <div class="flex flex-col gap-3.5 lg:flex-row lg:justify-between lg:gap-12">
-  <h2 class="text-h2 max-w-[10.4em]">{title}</h2>
+  <h2 data-animate="rise" class="text-h2 max-w-[10.4em]">
+    {title}
+  </h2>
   <p
+    data-animate="rise"
     class:list={[
       'text-lead lg:w-[35%] lg:shrink-0 lg:pt-2',
       tone === 'dark' ? 'text-sky' : 'text-muted',

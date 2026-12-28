@@ -16,6 +16,8 @@ interface Props {
   mediaTone?: 'blue' | 'pale';
   /** Fills the screen behind the text. Without it the header is pale with dark text. */
   image?: { desktop: ImageMetadata; mobile?: ImageMetadata };
+  /** Brings in the photo and the text under the title when the page opens. */
+  entrance?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   crumbs,
   mediaTone = 'blue',
   image,
+  entrance = false,
 } = Astro.props;
 
 // The `media` slot is for a cut-out picture on a blue or pale backdrop
@@ -56,7 +59,7 @@ const mobile =
   class:list={[
     'relative isolate flex flex-col',
     isDark ? 'text-white [--focus-ring:white]' : !hasMedia && 'bg-ice',
-    image && 'bg-tint min-h-svh',
+    image && 'bg-tint min-h-svh overflow-clip',
     hasMedia && 'min-h-svh',
     hasMedia && backdrops[mediaTone],
   ]}
@@ -77,7 +80,10 @@ const mobile =
           sizes="100vw"
           alt=""
           fetchpriority="high"
-          class="absolute inset-0 -z-10 size-full object-cover"
+          class:list={[
+            'absolute inset-0 -z-10 size-full object-cover',
+            entrance && 'motion-safe:animate-settle',
+          ]}
         />
       </picture>
       {/* Blue tint that keeps the text readable */}
@@ -106,6 +112,7 @@ const mobile =
             hasMedia ? 'max-w-[20em]' : 'max-w-[25.5em]',
             hasMedia && mediaTone === 'pale' && 'min-[90rem]:max-w-[26.5em]',
             !isDark && 'text-muted',
+            entrance && 'motion-safe:animate-rise-in',
           ]}
         >
           {intro}

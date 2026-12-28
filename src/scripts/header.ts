@@ -1,13 +1,23 @@
-/** Pins the header, makes it solid after scrolling and runs the mobile menu. */
+/**
+ * Pins the header, makes it solid after scrolling, moves it away over the
+ * footer and runs the mobile menu.
+ */
 export function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-header]');
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const footer = document.querySelector('[data-footer]');
   if (!header || !menu) return;
 
   const update = () => {
     header.toggleAttribute(
       'data-scrolled',
       header.hasAttribute('data-solid') || window.scrollY > 24,
+    );
+    header.toggleAttribute(
+      'data-away',
+      footer !== null &&
+        footer.getBoundingClientRect().top <
+          header.offsetTop + header.offsetHeight,
     );
   };
   update();

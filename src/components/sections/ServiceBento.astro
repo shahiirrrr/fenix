@@ -42,7 +42,8 @@ const shades = {
         const light = card.tone === 'light' && !small;
         return (
           <li
-            data-animate="reveal"
+            data-animate="rise"
+            data-distance="120"
             class:list={[
               'group/card bg-sky relative isolate flex flex-col justify-end overflow-hidden rounded-lg lg:min-h-0 lg:p-7',
               small ? 'p-4' : 'p-5.5',
@@ -51,12 +52,14 @@ const shades = {
           >
             <Photo
               src={card.image}
+              data-animate="drift"
+              data-settle
               sizes={
                 small
                   ? '(min-width: 1024px) 45vw, 100vw'
                   : '(min-width: 1024px) 60vw, 130vw'
               }
-              class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 group-hover/card:scale-103 motion-reduce:transition-none"
+              class="absolute inset-x-0 -top-6 -z-10 h-[calc(100%+3rem)] w-full object-cover transition-[scale] duration-500 group-hover/card:scale-103 motion-reduce:transition-none"
             />
             <div
               class:list={[

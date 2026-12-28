@@ -1,0 +1,33 @@
+import { drift } from './drift';
+import { grow } from './grow';
+import { gsap } from './helpers';
+import { reveal } from './reveal';
+import { rise } from './rise';
+import { slide } from './slide';
+import { stages } from './stages';
+import { ticks } from './ticks';
+import { wipe } from './wipe';
+
+/** Below the lg breakpoint things move 60% as far. */
+const SMALL_SCREEN = 0.6;
+
+export function initEffects() {
+  gsap.matchMedia().add(
+    {
+      motion: '(prefers-reduced-motion: no-preference)',
+      desktop: '(min-width: 64rem)',
+    },
+    ({ conditions }) => {
+      if (!conditions?.motion) return;
+      const factor = conditions.desktop ? 1 : SMALL_SCREEN;
+      reveal();
+      rise(factor);
+      grow();
+      drift(factor);
+      slide(factor);
+      stages(factor);
+      ticks();
+      wipe();
+    },
+  );
+}
