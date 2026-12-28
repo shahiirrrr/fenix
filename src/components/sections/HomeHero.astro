@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import gasOutlets from '@/assets/images/hero-gas-outlets.webp';
 import oxygenOutlet from '@/assets/images/hero-oxygen-outlet.webp';
-import gasPlant from '@/assets/photos/gas-plant.webp';
 import Button from '@/components/ui/Button.astro';
 import { routes } from '@/config/navigation';
+import { site } from '@/config/site';
 import { photoQuality, photoWidths } from '@/lib/photos';
 
 interface Props {
@@ -19,12 +19,6 @@ const slides = [
     image: gasOutlets,
     crop: 'object-[68%_50%] lg:object-[100%_62%]',
     sizes: '(min-width: 1024px) 100vw, 180vw',
-  },
-  {
-    name: 'medical gas plant',
-    image: gasPlant,
-    crop: 'object-[60%_50%] lg:object-right',
-    sizes: '(min-width: 1024px) 115vw, 260vw',
   },
   {
     name: 'oxygen outlet',
@@ -67,15 +61,19 @@ const slides = [
           index === 0 && 'motion-safe:animate-settle',
         ]}
       />
-      {/* The pictures are bright, and the header lies on them */}
-      <div class="absolute inset-x-0 top-0 h-36 bg-linear-to-b from-black/70 via-black/40 to-transparent lg:h-48" />
     </div>
   ))}
+  {/* The pictures are bright, and the header lies on them */}
+  <div class="absolute inset-x-0 top-0 -z-10 h-36 bg-linear-to-b from-black/70 via-black/40 to-transparent lg:h-48"></div>
   <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-neutral-950 to-transparent lg:from-black/70"></div>
   {/* Keeps the title readable where a picture is bright behind it */}
   <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-black)/72%),--alpha(var(--color-black)/55%)_45%,transparent)] lg:block" />
 
   <div class="px-gutter mt-auto flex flex-col pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    {/* As wide as the title below it, and always on one line */}
+    <p class="motion-safe:animate-rise-in mb-3 text-[clamp(0.6875rem,min(3.45vw,0.6rem+1.1vw),2.4rem)] leading-tight font-bold tracking-[0.04em] uppercase lg:mb-4">
+      {site.legalName}
+    </p>
     <h1 class="max-w-[16em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
       {title}
     </h1>
