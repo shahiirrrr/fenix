@@ -1,0 +1,37 @@
+---
+import symbolOriginal from '@/assets/logos/symbol-original.svg';
+import symbolWhite from '@/assets/logos/symbol-white.svg';
+import wordmarkOriginal from '@/assets/logos/wordmark-original.svg';
+import wordmarkWhite from '@/assets/logos/wordmark-white.svg';
+
+interface Props {
+  variant?: 'original' | 'white';
+  loading?: 'eager' | 'lazy';
+}
+
+const { variant = 'original', loading = 'eager' } = Astro.props;
+const [symbol, wordmark] =
+  variant === 'white'
+    ? [symbolWhite, wordmarkWhite]
+    : [symbolOriginal, wordmarkOriginal];
+---
+
+{/* The bird and FENIX from the full logo, on one line. */}
+<span class="flex items-center gap-2.5 lg:gap-3">
+  <img
+    src={symbol.src}
+    alt=""
+    width={symbol.width}
+    height={symbol.height}
+    loading={loading}
+    class="h-8 w-auto lg:h-[clamp(2.125rem,2.4vw,2.875rem)]"
+  />
+  <img
+    src={wordmark.src}
+    alt=""
+    width={wordmark.width}
+    height={wordmark.height}
+    loading={loading}
+    class="h-[1.125rem] w-auto lg:h-[clamp(1.1875rem,1.35vw,1.625rem)]"
+  />
+</span>

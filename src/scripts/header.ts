@@ -7,6 +7,7 @@ export function initHeader() {
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
   const footer = document.querySelector('[data-footer]');
   if (!header || !menu) return;
+  const inHero = header.hasAttribute('data-in-hero');
 
   const update = () => {
     header.toggleAttribute(
@@ -20,9 +21,12 @@ export function initHeader() {
           header.offsetTop + header.offsetHeight,
     );
   };
-  update();
-  header.toggleAttribute('data-ready', true);
-  window.addEventListener('scroll', update, { passive: true });
+  // Inside a hero it scrolls away with the page and never changes
+  if (!inHero) {
+    update();
+    header.toggleAttribute('data-ready', true);
+    window.addEventListener('scroll', update, { passive: true });
+  }
 
   header
     .querySelector('[data-menu-open]')

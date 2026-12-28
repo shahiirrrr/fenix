@@ -11,9 +11,11 @@ type Props = ComponentProps<typeof Seo> & {
   solidHeader?: boolean;
   /** Short pages, such as the 404, fill the screen without a footer. */
   footer?: boolean;
+  /** `soft` has the header inside the hero, round buttons, rounder cards and lighter headings. */
+  look?: 'soft';
 };
 
-const { solidHeader, footer = true, ...seo } = Astro.props;
+const { solidHeader, footer = true, look, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,14 +29,14 @@ const { solidHeader, footer = true, ...seo } = Astro.props;
     <Font cssVariable="--font-manrope" preload />
     <Seo {...seo} />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body data-look={look} class="flex min-h-screen flex-col">
     <a
       href="#main"
       class="bg-brand sr-only text-white focus:not-sr-only focus:absolute focus:z-50 focus:p-3"
     >
       Skip to content
     </a>
-    <Header solid={solidHeader} />
+    <Header solid={solidHeader} inHero={look === 'soft'} />
     <main id="main" class="flex-1">
       <slot />
     </main>

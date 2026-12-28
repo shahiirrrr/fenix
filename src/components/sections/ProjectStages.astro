@@ -32,27 +32,27 @@ const stages = [
 ];
 ---
 
-<section class="bg-brand mt-18 py-18 text-white [--focus-ring:white] lg:mt-28 lg:py-25">
+<section class="pt-18 lg:pt-36">
   <Container>
     <SectionHead
       title="How a project runs"
-      intro="The same team is responsible for your project from concept to commissioning."
-      tone="dark"
+      intro="The same team stays responsible for your project through all four stages."
+      split
     />
     <ol class="mt-7.5 lg:mt-20">
       {stages.map(({ name, text, image, position }) => (
         <li
           data-animate="stage"
-          class="border-line-dark grid grid-cols-[1fr_auto] items-center gap-y-2.5 border-t py-5 lg:grid-cols-[47.3%_minmax(0,1fr)_15.25%]"
+          class="border-line grid grid-cols-[1fr_auto] items-center gap-y-2.5 border-t py-5 lg:grid-cols-[50%_minmax(0,1fr)_15.25%]"
         >
           <h3 class="text-statement">{name}</h3>
-          <p class="text-lead text-sky order-last col-span-2 max-w-[20em] lg:order-none lg:col-span-1 lg:pr-6">
+          <p class="text-lead text-muted order-last col-span-2 max-w-[20em] lg:order-none lg:col-span-1 lg:pr-6">
             {text}
           </p>
           <Photo
             src={image}
             sizes="(min-width: 1024px) 18vw, 140px"
-            class={`aspect-[200/124] w-29 rounded-sm object-cover lg:w-full ${position ?? ''}`}
+            class={`aspect-[200/124] w-29 rounded-md object-cover lg:w-full ${position ?? ''}`}
           />
         </li>
       ))}

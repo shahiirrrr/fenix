@@ -12,6 +12,8 @@
   --color-azure: #2aa5f5;
   --color-tint: #083380;
   --color-shade: #01174a;
+  /* The darkest blue, for the soft look */
+  --color-night: #020a24;
   /* Matches the blue walls in the service photos */
   --color-wall: #2c6caa;
 
@@ -34,6 +36,9 @@
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 28px;
+  /* Buttons, and the arrow inside them */
+  --radius-control: 12px;
+  --radius-control-inner: 8px;
 
   /* Space between the content and the screen edge: 20px, 64px at 1440 */
   --spacing-gutter: clamp(1.25rem, 4.444vw, 8rem);
@@ -234,11 +239,45 @@
   background: linear-gradient(#cbe6fb, #d3ecfd 60%, #cfe9fb);
 }
 
+/* Dark blue with light falling in from the top left */
+@utility bg-night-gradient {
+  background:
+    radial-gradient(
+      58% 78% at 0% 0%,
+      rgb(112 152 236 / 80%),
+      rgb(64 110 218 / 60%) 34%,
+      transparent
+    ),
+    radial-gradient(
+      92% 120% at 8% 0%,
+      var(--color-brand-bright),
+      var(--color-brand) 42%,
+      transparent 86%
+    ),
+    var(--color-night);
+}
+
+/* Large white text on dark blue that brightens from left to right */
+@utility text-dawn {
+  @apply bg-linear-to-r from-[#a9bbe2] to-white to-55% bg-clip-text text-transparent;
+  /* Keeps the tails of letters such as g and p */
+  padding-bottom: 0.12em;
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+
 @layer base {
   html {
     /* Keeps linked sections clear of the fixed header. Do not add scroll-smooth:
        ScrollTrigger cancels it on load, so links from other pages miss. */
     @apply scroll-pt-32;
+  }
+
+  /* The header of the soft look is not fixed */
+  html:has([data-look='soft']) {
+    scroll-padding-top: 0;
   }
 
   html:has(dialog[open]) {
@@ -260,6 +299,27 @@
 
   p {
     @apply text-pretty;
+  }
+
+  /*
+   * The soft look: the header inside the hero, round buttons, rounder cards and
+   * lighter headings. Only the home page uses it, through the `look` prop of
+   * BaseLayout. To use it on every page, move these values to the tokens above.
+   */
+  [data-look='soft'] {
+    --radius-lg: clamp(1.75rem, 2.8vw, 3.25rem);
+    --radius-control: 100px;
+    --radius-control-inner: 100px;
+    /* The header sits on top of the hero */
+    --header-height: 3.5rem;
+
+    @media (width >= 64rem) {
+      --header-height: clamp(3.75rem, 4.2vw, 5rem);
+    }
+
+    :is(h1, h2, h3) {
+      font-weight: 400;
+    }
   }
 
   /* Dark areas set --focus-ring to white */

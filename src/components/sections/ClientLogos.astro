@@ -20,7 +20,7 @@ const count = clients.length || placeholders.length;
 
 {/* The row loops, so it holds a second copy. With reduced motion it shows once and stays still. */}
 {count > 0 && (
-  <section aria-label="Clients" class="pt-10 pb-1 lg:pt-18 lg:pb-5">
+  <section aria-label="Clients" class="pt-9 lg:pt-[clamp(1.75rem,7dvh,5rem)]">
     <Container>
       <div
         class="-mx-gutter px-gutter flex overflow-x-auto [--marquee-duration:calc(var(--count)*3s)] [scrollbar-width:none] motion-safe:overflow-x-hidden lg:[--marquee-duration:calc(var(--count)*5s)]"

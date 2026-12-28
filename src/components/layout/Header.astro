@@ -2,55 +2,76 @@
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Logo from '@/components/ui/Logo.astro';
+import LogoShort from '@/components/ui/LogoShort.astro';
 import { mainNav, routes } from '@/config/navigation';
 import { site } from '@/config/site';
 
 interface Props {
   /** Always white, for pages with a pale top. */
   solid?: boolean;
+  /** Part of a dark hero: no backdrop, white text, and it scrolls away. */
+  inHero?: boolean;
 }
 
-const { solid = false } = Astro.props;
+const { inHero = false, solid = false } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === routes.home ? path === href : path.startsWith(href);
 const cta =
   path === routes.contact
     ? { label: 'Call us', href: site.phones[0].href }
-    : { label: 'Discuss a project', href: routes.contact };
+    : { label: inHero ? 'Contact' : 'Discuss a project', href: routes.contact };
 // Every page has an opening animation except the two plain text pages
 const dropsIn = path !== routes.privacy && path !== routes.sitemap;
 ---
 
 {/*
-  Glass over the hero, solid white after scrolling or with `solid`. The script in
+  Glass over the hero, solid white after scrolling or with `solid`. With
+  `inHero` it has no backdrop and scrolls away with the page. The script in
   src/scripts/header.ts sets data-ready and data-scrolled, and data-away when the
   footer needs the space. Without JavaScript the header stays at the top of the
   page, over the hero.
 */}
 <header
   data-header
+  data-in-hero={inHero ? '' : undefined}
   data-solid={solid ? '' : undefined}
   data-scrolled={solid ? '' : undefined}
   class:list={[
-    'group/header lg:inset-x-gutter data-scrolled:border-line absolute inset-x-4 top-3.5 z-40 flex h-16 items-center justify-between rounded-sm border border-white/28 bg-white/16 pr-2 pl-4 backdrop-blur-[13px] transition-[color,background-color,border-color,translate] [transition-duration:300ms,300ms,300ms,600ms] ease-in-out motion-reduce:transition-colors not-has-focus-visible:data-away:-translate-y-32.5 [--focus-ring:white] data-ready:fixed data-scrolled:bg-white/96 data-scrolled:[--focus-ring:var(--color-brand)] lg:top-7 lg:h-[clamp(5.25rem,5.833vw,6.5rem)] lg:rounded-md lg:pr-4 lg:pl-7',
+    'group/header data-scrolled:border-line absolute z-40 items-center transition-[color,background-color,border-color,translate] [transition-duration:300ms,300ms,300ms,600ms] ease-in-out motion-reduce:transition-colors not-has-focus-visible:data-away:-translate-y-32.5 [--focus-ring:white] data-scrolled:[--focus-ring:var(--color-brand)]',
+    inHero
+      ? 'px-gutter inset-x-0 top-0 grid h-(--header-height) grid-cols-[1fr_auto] text-white lg:grid-cols-[1fr_auto_1fr] lg:gap-8'
+      : 'lg:inset-x-gutter rounded-control data-ready:fixed inset-x-4 top-3.5 flex h-16 justify-between border border-white/28 bg-white/16 pr-2 pl-4 backdrop-blur-[13px] data-scrolled:bg-white/96 lg:top-7 lg:h-[clamp(5.25rem,5.833vw,6.5rem)] lg:rounded-md lg:pr-4 lg:pl-7',
     dropsIn && 'motion-safe:animate-drop-in',
   ]}
 >
   <a
     href={routes.home}
     aria-label={`${site.name} home`}
-    class="grid shrink-0 *:col-start-1 *:row-start-1 *:transition-opacity *:duration-300"
+    class="grid shrink-0 justify-self-start *:col-start-1 *:row-start-1 *:transition-opacity *:duration-300"
   >
-    <Logo
-      variant="white"
-      class="h-auto w-[139px] group-data-scrolled/header:opacity-0 lg:w-[clamp(10.25rem,11.4vw,13rem)]"
-    />
-    <Logo class="h-auto w-[139px] opacity-0 group-data-scrolled/header:opacity-100 lg:w-[clamp(10.25rem,11.4vw,13rem)]" />
+    {inHero ? (
+      <LogoShort variant="white" />
+    ) : (
+      <>
+        <Logo
+          variant="white"
+          class="h-auto w-[139px] group-data-scrolled/header:opacity-0 lg:w-[clamp(10.25rem,11.4vw,13rem)]"
+        />
+        <Logo class="h-auto w-[139px] opacity-0 group-data-scrolled/header:opacity-100 lg:w-[clamp(10.25rem,11.4vw,13rem)]" />
+      </>
+    )}
   </a>
 
   <nav aria-label="Main" class="hidden lg:block">
-    <ul class="text-label flex gap-[clamp(1.5rem,2.9vw,4rem)] font-medium">
+    <ul
+      class:list={[
+        'flex font-medium',
+        inHero
+          ? 'text-small gap-[clamp(1.25rem,2.9vw,4rem)]'
+          : 'text-label gap-[clamp(1.5rem,2.9vw,4rem)]',
+      ]}
+    >
       {mainNav.map(({ label, href }) => (
         <li>
           <a
@@ -65,22 +86,36 @@ const dropsIn = path !== routes.privacy && path !== routes.sitemap;
     </ul>
   </nav>
 
-  <div class="hidden lg:block">
-    <Button
-      href={cta.href}
-      variant="white"
-      class="group-data-scrolled/header:bg-brand group-data-scrolled/header:hover:bg-ink group-data-scrolled/header:text-white"
-    >
-      {cta.label}
-    </Button>
-  </div>
+  {inHero ? (
+    <div class="hidden justify-self-end lg:block">
+      <a
+        href={cta.href}
+        class="text-brand text-small hover:bg-sky rounded-control block bg-white px-5 py-2 font-medium transition-colors"
+      >
+        {cta.label}
+      </a>
+    </div>
+  ) : (
+    <div class="hidden lg:block">
+      <Button
+        href={cta.href}
+        variant="white"
+        class="group-data-scrolled/header:bg-brand group-data-scrolled/header:hover:bg-ink group-data-scrolled/header:text-white"
+      >
+        {cta.label}
+      </Button>
+    </div>
+  )}
 
   <button
     type="button"
     data-menu-open
     aria-label="Open menu"
     aria-haspopup="dialog"
-    class="text-brand group-data-scrolled/header:bg-ice flex size-12 cursor-pointer items-center justify-center rounded-sm bg-white lg:hidden"
+    class:list={[
+      'text-brand group-data-scrolled/header:bg-ice flex cursor-pointer items-center justify-center rounded-control bg-white lg:hidden',
+      inHero ? 'size-10' : 'size-12',
+    ]}
   >
     <Icon name="menu" class="size-5.5" />
   </button>
@@ -94,13 +129,17 @@ const dropsIn = path !== routes.privacy && path !== routes.sitemap;
 >
   <div class="flex h-19 shrink-0 items-center justify-between pr-4 pl-5">
     <a href={routes.home} aria-label={`${site.name} home`}>
-      <Logo loading="lazy" class="h-auto w-[139px]" />
+      {inHero ? (
+        <LogoShort loading="lazy" />
+      ) : (
+        <Logo loading="lazy" class="h-auto w-[139px]" />
+      )}
     </a>
     <button
       type="button"
       data-menu-close
       aria-label="Close menu"
-      class="bg-ice text-brand flex size-12 cursor-pointer items-center justify-center rounded-sm"
+      class="bg-ice text-brand flex size-12 cursor-pointer items-center justify-center rounded-control"
     >
       <Icon name="close" class="size-5.5" />
     </button>

@@ -1,0 +1,44 @@
+---
+import pipes from '@/assets/images/hero-gas.webp';
+import Container from '@/components/ui/Container.astro';
+import Photo from '@/components/ui/Photo.astro';
+---
+
+<section>
+  <Container>
+    <p
+      data-animate="rise"
+      class="text-h3 lg:text-h2 text-muted/80 pt-18 lg:pt-36 lg:leading-[1.2]"
+    >
+      <span class="block max-w-[22em]">
+        <span class="text-ink">
+          Careful planning, advanced engineering and strict quality control go
+          into every project,
+        </span>{' '}
+        because clinicians and patients depend on the result.
+      </span>
+    </p>
+  </Container>
+
+  <div class="mt-14 px-3 lg:mt-24 lg:px-5">
+    <div
+      data-animate="grow"
+      data-from="0.94"
+      class="bg-night relative isolate flex min-h-112 flex-col justify-end overflow-hidden rounded-lg px-[calc(var(--spacing-gutter)-0.75rem)] pt-10 pb-8 text-white lg:min-h-[clamp(34rem,48vw,62rem)] lg:px-[calc(var(--spacing-gutter)-1.25rem)] lg:pt-18 lg:pb-16"
+    >
+      <Photo
+        src={pipes}
+        sizes="(min-width: 1024px) 100vw, 220vw"
+        class="absolute inset-0 -z-10 size-full object-cover object-[78%_50%] lg:object-right"
+      />
+      <div class="from-night via-night/70 to-night/20 absolute inset-0 -z-10 bg-linear-to-t via-50%"></div>
+      <div class="from-shade/90 absolute inset-0 -z-10 bg-linear-to-b to-transparent to-50% lg:bg-linear-to-r lg:to-70%"></div>
+      <h2 class="text-dawn font-heading text-[clamp(6rem,4rem+13vw,22rem)] leading-[0.9] tracking-[-0.05em]">
+        100+
+        <span class="mt-4 block max-w-[17em] text-[clamp(1.625rem,1.2rem+1.7vw,3.75rem)] leading-[1.16] tracking-[-0.03em] lg:mt-8">
+          medical gas and modular theatre projects delivered by our team members
+        </span>
+      </h2>
+    </div>
+  </div>
+</section>
