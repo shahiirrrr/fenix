@@ -1,6 +1,5 @@
 ---
 import Button from '@/components/ui/Button.astro';
-import Container from '@/components/ui/Container.astro';
 import { routes } from '@/config/navigation';
 
 interface Props {
@@ -13,45 +12,39 @@ interface Props {
 const { text, button, specs } = Astro.props;
 ---
 
-<section class="bg-ice py-18 lg:py-27.5">
-  <Container>
-    <div class="grid lg:grid-cols-[7fr_8fr] lg:grid-rows-[auto_1fr] lg:gap-x-[8.5%]">
-      <div>
-        <h2 data-animate="rise" class="text-h2">
-          Specification
-        </h2>
-        <p
-          data-animate="rise"
-          class="text-lead text-muted mt-3.5 max-w-[20em] lg:mt-4"
-        >
-          {text}
-        </p>
-      </div>
-      <dl class="mt-3.5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
-        {specs.map(({ name, value = 'On request' }) => (
-          <div
-            data-animate="rise"
-            data-distance="34"
-            class="border-sky flex items-center justify-between gap-4 border-t py-4 lg:py-5.5"
-          >
-            <dt class="text-label lg:text-title font-medium lg:font-normal">
-              {name}
-            </dt>
-            <dd class="text-small lg:text-body text-muted text-right">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div
+<section class="lg:px-gutter px-3">
+  <div class="bg-ice grid rounded-lg px-5 py-9 lg:p-[clamp(2.5rem,4.4vw,5.5rem)] lg:grid-cols-[7fr_8fr] lg:grid-rows-[auto_1fr] lg:gap-x-[8.5%]">
+    <div>
+      <h2 data-animate="rise" class="text-h2">
+        Specification
+      </h2>
+      <p
         data-animate="rise"
-        data-distance="40"
-        class="mt-3.5 self-start justify-self-start lg:mt-8"
+        class="text-lead text-muted mt-3.5 max-w-[20em] lg:mt-4"
       >
-        <Button href={routes.contact} variant="white">
-          {button}
-        </Button>
-      </div>
+        {text}
+      </p>
     </div>
-  </Container>
+    <dl class="mt-3.5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+      {specs.map(({ name, value = 'On request' }) => (
+        <div
+          data-animate="rise"
+          data-distance="34"
+          class="border-sky flex items-center justify-between gap-4 border-t py-4 lg:py-5.5"
+        >
+          <dt class="text-label lg:text-title">{name}</dt>
+          <dd class="text-small lg:text-body text-muted text-right">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div
+      data-animate="rise"
+      data-distance="40"
+      class="mt-3.5 self-start justify-self-start lg:mt-8"
+    >
+      <Button href={routes.contact} variant="white">
+        {button}
+      </Button>
+    </div>
+  </div>
 </section>

@@ -1,5 +1,4 @@
 ---
-import Container from '@/components/ui/Container.astro';
 import ProductCard from '@/components/ui/ProductCard.astro';
 import type { Product } from '@/lib/products';
 
@@ -10,50 +9,56 @@ interface Props {
   products: Product[];
   /** More items in the range, shown without pictures. */
   also: string[];
-  tone?: 'white' | 'ice';
+  tone?: 'pale' | 'blue';
 }
 
-const { id, title, text, products, also, tone = 'white' } = Astro.props;
+const { id, title, text, products, also, tone = 'pale' } = Astro.props;
 const tones = {
-  white: { section: 'bg-white', line: 'border-line' },
-  ice: { section: 'bg-ice', line: 'border-sky' },
+  pale: { panel: 'bg-ice', muted: 'text-muted', chip: 'bg-white' },
+  blue: {
+    panel: 'bg-brand-gradient text-white [--focus-ring:white]',
+    muted: 'text-sky',
+    chip: 'bg-white/12',
+  },
 };
-const { section, line } = tones[tone];
+const { panel, muted, chip } = tones[tone];
 ---
 
-<section id={id} class:list={['py-15 lg:py-26', section]}>
-  <Container>
-    <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-      <h2 data-animate="rise" class="text-h2">
+{/* The link target stays still while the panel moves in, so links land in the right place */}
+<section id={id} class="lg:px-gutter scroll-mt-4 px-3">
+  <div
+    data-animate="rise"
+    data-distance="90"
+    data-tone={tone}
+    class:list={[
+      'rounded-lg px-3 pt-8 pb-5 lg:p-[clamp(1.75rem,2.9vw,3.5rem)]',
+      panel,
+    ]}
+  >
+    <div class="flex flex-col gap-3 px-2 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-0">
+      <h2 class="text-[clamp(1.875rem,1.2rem+2.4vw,4.75rem)] leading-[1.12] tracking-[-0.032em]">
         {title}
       </h2>
-      <p
-        data-animate="rise"
-        class="text-lead text-muted max-w-[23em] lg:w-[35%]"
-      >
-        {text}
-      </p>
+      <p class:list={['text-lead max-w-[24em] lg:pb-1.5', muted]}>{text}</p>
     </div>
 
-    <ul class="mt-7.5 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 lg:mt-13 lg:gap-5">
+    <ul class="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 lg:mt-[clamp(2rem,3.4vw,4rem)] lg:gap-4">
       {products.map((product) => (
         <ProductCard {...product} />
       ))}
     </ul>
 
-    <div class:list={['mt-7.5 lg:mt-13 lg:border-t lg:pt-6.5', line]}>
-      <h3 class="text-small text-muted font-sans font-normal">Also supplied</h3>
-      <ul class="text-title lg:mt-1 lg:grid lg:grid-cols-4 lg:gap-5">
+    <div class="mt-9 px-2 lg:mt-[clamp(2rem,3.4vw,4rem)] lg:flex lg:items-baseline lg:gap-6 lg:px-0">
+      <h3 class:list={['text-label shrink-0 font-sans', muted]}>
+        Also supplied
+      </h3>
+      <ul class="text-label mt-3 flex flex-wrap gap-2 lg:mt-0">
         {also.map((item) => (
-          <li
-            data-animate="rise"
-            data-distance="30"
-            class:list={['border-b py-3 lg:border-b-0 lg:py-0', line]}
-          >
+          <li class:list={['rounded-full px-4 py-2 lg:px-5 lg:py-2.5', chip]}>
             {item}
           </li>
         ))}
       </ul>
     </div>
-  </Container>
+  </div>
 </section>

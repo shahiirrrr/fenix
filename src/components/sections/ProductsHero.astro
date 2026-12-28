@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import equipment from '@/assets/images/hero-products.webp';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/config/navigation';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+---
+
+{/*
+  Works like the heroes of the other pages: it fills the screen, and the white
+  page slides over it. This one is pale, like the product photos. The extra
+  --radius-lg is the part under the round corners.
+*/}
+<section class="bg-pale-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+  {/* The edges fade into the backdrop. On phones and upright tablets the picture sits above the text. */}
+  <Image
+    src={equipment}
+    alt=""
+    widths={photoWidths(equipment)}
+    sizes="(min-width: 1024px) and (orientation: landscape) 88vw, (min-width: 768px) 125vw, 150vw"
+    quality={photoQuality}
+    loading="eager"
+    fetchpriority="high"
+    class="motion-safe:animate-settle absolute top-[11%] right-0 -z-10 h-auto w-[150%] max-w-none mask-y-from-85% [--settle-from:1.08] md:w-[125%] lg:landscape:top-[9%] lg:landscape:w-[88%] lg:landscape:mask-l-from-80%"
+  />
+
+  <div class="px-gutter mt-auto flex flex-col items-start pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    <h1 class="max-w-[9em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
+      {title}
+    </h1>
+    <div class="motion-safe:animate-rise-in mt-4 flex flex-col items-start gap-6 lg:mt-6 lg:gap-8">
+      <p class="text-lead text-muted max-w-[23em]">{intro}</p>
+      <Button href={routes.contact} size="small">
+        Request product details
+      </Button>
+    </div>
+  </div>
+</section>

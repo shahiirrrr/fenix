@@ -334,7 +334,7 @@
 
   /*
    * The soft look: round buttons, rounder cards and lighter headings. The home,
-   * about and service pages use it, through the `look` prop of BaseLayout. To use
+   * about, service and product pages use it, through the `look` prop of BaseLayout. To use
    * it on every page, move these values to the tokens above.
    */
   [data-look='soft'] {

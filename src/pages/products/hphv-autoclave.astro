@@ -31,6 +31,7 @@ const related = [
   description="HPHV autoclave for hospital CSSDs and operating theatres in Kerala. See how the vacuum and steam cycle works, then ask our Kochi team for specifications."
   schema={[breadcrumbSchema(crumbs)]}
   paleTop
+  look="soft"
 >
   <ProductHero
     title="HPHV autoclave"
@@ -42,57 +43,61 @@ const related = [
       { label: 'Built into a wall', image: installed },
     ]}
   />
-  <ProductSteps
-    title="Air out, steam in"
-    image={chamber}
-    steps={[
-      {
-        name: 'Vacuum',
-        text: 'Air is drawn out of the chamber and the packs, because trapped air keeps steam from reaching every surface.',
-      },
-      {
-        name: 'Steam',
-        text: 'Pressurised steam fills the space and heats the whole load, including the inside of wrapped packs.',
-      },
-      {
-        name: 'Dry',
-        text: 'A final vacuum removes moisture, so packs come out dry and ready for storage.',
-      },
-    ]}
-  />
-  <ProductSpecs
-    text="Sizes and options depend on your department. Tell us your daily load and we will suggest a model."
-    button="Request specifications"
-    specs={[
-      { name: 'Chamber volume' },
-      { name: 'Door type' },
-      { name: 'Sterilising temperature' },
-      { name: 'Outside dimensions' },
-      { name: 'Power supply' },
-      { name: 'Standards' },
-    ]}
-  />
-  <ServiceStages
-    title="More than a machine"
-    numbered={false}
-    items={[
-      {
-        name: 'Installed',
-        text: 'Our team fits, connects and tests the machine on site.',
-      },
-      {
-        name: 'Explained',
-        text: 'Training for the staff who will run it every day.',
-      },
-      {
-        name: 'Serviced',
-        text: 'Service contracts, repairs and extended warranties.',
-      },
-      {
-        name: 'Supplied',
-        text: 'Genuine spare parts and components when you need them.',
-      },
-    ]}
-  />
-  <RelatedProducts title="Works well with" products={related} />
+
+  {/* A white sheet with round corners that slides over the hero */}
+  <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
+    <ProductSteps
+      title="Air out, steam in"
+      image={chamber}
+      steps={[
+        {
+          name: 'Vacuum',
+          text: 'Air is drawn out of the chamber and the packs, because trapped air keeps steam from reaching every surface.',
+        },
+        {
+          name: 'Steam',
+          text: 'Pressurised steam fills the space and heats the whole load, including the inside of wrapped packs.',
+        },
+        {
+          name: 'Dry',
+          text: 'A final vacuum removes moisture, so packs come out dry and ready for storage.',
+        },
+      ]}
+    />
+    <ProductSpecs
+      text="Sizes and options depend on your department. Tell us your daily load and we will suggest a model."
+      button="Request specifications"
+      specs={[
+        { name: 'Chamber volume' },
+        { name: 'Door type' },
+        { name: 'Sterilising temperature' },
+        { name: 'Outside dimensions' },
+        { name: 'Power supply' },
+        { name: 'Standards' },
+      ]}
+    />
+    <ServiceStages
+      title="More than a machine"
+      numbered={false}
+      items={[
+        {
+          name: 'Installed',
+          text: 'Our team fits, connects and tests the machine on site.',
+        },
+        {
+          name: 'Explained',
+          text: 'Training for the staff who will run it every day.',
+        },
+        {
+          name: 'Serviced',
+          text: 'Service contracts, repairs and extended warranties.',
+        },
+        {
+          name: 'Supplied',
+          text: 'Genuine spare parts and components when you need them.',
+        },
+      ]}
+    />
+    <RelatedProducts title="Works well with" products={related} />
+  </div>
 </BaseLayout>

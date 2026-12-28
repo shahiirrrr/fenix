@@ -1,5 +1,5 @@
 ---
-import ServiceIndex from '@/components/sections/ServiceIndex.astro';
+import JumpLinks from '@/components/sections/JumpLinks.astro';
 import ServicePanels from '@/components/sections/ServicePanels.astro';
 import ServicesHero from '@/components/sections/ServicesHero.astro';
 import { routes } from '@/config/navigation';
@@ -28,7 +28,10 @@ const crumbs = [
 
   {/* A white sheet with round corners that slides over the hero */}
   <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
-    <ServiceIndex services={services} />
+    <JumpLinks
+      title="What we do"
+      links={services.map(({ id, data }) => ({ id, label: data.card.title }))}
+    />
     <ServicePanels services={services} />
   </div>
 </BaseLayout>
