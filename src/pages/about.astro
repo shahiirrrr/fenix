@@ -1,0 +1,40 @@
+---
+import heroDesktop from '@/assets/images/hero-about.webp';
+import heroMobile from '@/assets/images/hero-about-mobile.webp';
+import AboutIntro from '@/components/sections/AboutIntro.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Reasons from '@/components/sections/Reasons.astro';
+import TeamRoles from '@/components/sections/TeamRoles.astro';
+import VisionMission from '@/components/sections/VisionMission.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/config/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { label: 'Home', href: routes.home },
+  { label: 'About', href: routes.about },
+];
+---
+
+<BaseLayout
+  title="About Fenix Health Technologies | Kochi, Kerala"
+  description="Meet Fenix Health Technologies, a Kochi company that plans, installs and supports medical gas pipelines, modular operation theatres and CSSD for hospitals."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHeader
+    title="Raising the standard of patient care"
+    titleSize="display"
+    intro="Fenix Health Technologies plans, builds and looks after the clinical spaces that hospitals rely on."
+    image={{ desktop: heroDesktop, mobile: heroMobile }}
+  >
+    <Button href={routes.contact} variant="arrow" class="mt-2">
+      Discuss a project
+    </Button>
+  </PageHeader>
+
+  <AboutIntro />
+  <VisionMission />
+  <Reasons />
+  <TeamRoles />
+</BaseLayout>

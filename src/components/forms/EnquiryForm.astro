@@ -1,0 +1,124 @@
+---
+import { PUBLIC_WEB3FORMS_KEY } from 'astro:env/client';
+import Button from '@/components/ui/Button.astro';
+import Field from '@/components/ui/Field.astro';
+import { routes } from '@/config/navigation';
+import { site } from '@/config/site';
+
+interface Props {
+  serviceOptions: string[];
+}
+
+const { serviceOptions } = Astro.props;
+const fields = [
+  {
+    name: 'name',
+    label: 'Full name',
+    placeholder: 'Your name',
+    autocomplete: 'name',
+    required: true,
+    error: 'Enter your name',
+  },
+  {
+    name: 'organisation',
+    label: 'Hospital or company',
+    placeholder: 'Organisation name',
+    autocomplete: 'organization',
+    required: true,
+    error: 'Enter your hospital or company',
+  },
+  {
+    name: 'email',
+    label: 'Email (optional)',
+    type: 'email',
+    placeholder: 'name@hospital.com',
+    autocomplete: 'email',
+    error: 'Enter a valid email address',
+  },
+  {
+    name: 'phone',
+    label: 'Phone',
+    type: 'tel',
+    placeholder: '+91',
+    autocomplete: 'tel',
+    required: true,
+    error: 'Enter your phone number',
+  },
+] as const;
+---
+
+{PUBLIC_WEB3FORMS_KEY ? (
+  <form
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    class="border-line grid gap-4 rounded-lg border bg-white p-5 sm:grid-cols-2 sm:gap-y-4.5 sm:p-9"
+  >
+    <input type="hidden" name="access_key" value={PUBLIC_WEB3FORMS_KEY} />
+    <input type="hidden" name="subject" value="New website enquiry" />
+    <input
+      type="hidden"
+      name="redirect"
+      value={new URL(routes.thankYou, site.url).href}
+    />
+    <h2 class="text-h3 sm:col-span-2">Send us a message</h2>
+    {/* Honeypot: people never see this, bots tick it */}
+    <input
+      type="checkbox"
+      name="botcheck"
+      class="hidden"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    {fields.map((field) => (
+      <Field {...field} />
+    ))}
+
+    <div class="sm:col-span-2">
+      <Field
+        type="select"
+        name="service"
+        label="What do you need?"
+        placeholder="Choose a service"
+        options={[...serviceOptions, 'Other']}
+        required
+        error="Choose a service"
+      />
+    </div>
+
+    <div class="sm:col-span-2">
+      <Field
+        type="textarea"
+        name="message"
+        label="Message"
+        placeholder="Tell us about the site, the size and your timeline"
+        required
+        error="Write a short message"
+      />
+    </div>
+
+    <label class="text-small flex gap-3 sm:col-span-2">
+      <input
+        type="checkbox"
+        name="consent"
+        value="yes"
+        required
+        class="accent-brand size-5 shrink-0"
+      />
+      <span>
+        I agree to be contacted about this enquiry. See the{' '}
+        <a href={routes.privacy} class="underline">
+          privacy policy
+        </a>
+        .
+      </span>
+    </label>
+
+    <Button class="w-full sm:col-span-2">Send message</Button>
+  </form>
+) : (
+  <p class="bg-ice rounded-lg p-6 lg:p-9">
+    Please call or email us with your project location and the service you need.
+  </p>
+)}

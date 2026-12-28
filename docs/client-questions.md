@@ -1,0 +1,20 @@
+# Questions for the client
+
+1. Which products do you manufacture, and which do you supply?
+2. Do you validate MGPS systems for other companies, or arrange third-party validation of your own?
+3. Which districts do you serve? Any work outside Kerala?
+4. Can you share approved project names and photos?
+5. Do you have certificates, registrations or brand partnerships, with documents?
+6. Do you own or license the brochure photos?
+7. Can you supply the logo as SVG, plus a white version for dark backgrounds?
+8. Which logo colours are final? The brochure uses a brighter blue than the logo file.
+9. Is PIN 682021 correct for the Kakkanad office? It must match your Google Business Profile.
+10. Which number is for WhatsApp? What are your office hours?
+11. Which email should receive form enquiries?
+12. Who will approve the privacy policy?
+13. Do you have a product catalogue we can offer? The design has a "Request a catalogue" button.
+14. Which documents does a hospital receive at handover? The design lists inspection records, test results, a third-party report and drawings.
+15. Do you have a project film? The design shows a play button on the home page.
+16. The website photos are AI generated. Can you supply real photos of your projects and team?
+17. Can you send names, job titles and photos for the team section? The design shows four people on the About page.
+18. Does the company own the website code and design under a written agreement? The `LICENSE` file names it as the copyright owner.

@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/*
+ * Design tokens. Names and values follow the Figma variables.
+ * Fluid sizes hit the Figma value at 390px and 1440px, then keep growing on
+ * larger screens. The rem part keeps browser zoom working.
+ */
+@theme {
+  --color-brand: #023191;
+  --color-brand-bright: #146bed;
+  --color-azure: #2aa5f5;
+  --color-tint: #083380;
+  --color-shade: #01174a;
+
+  --color-ice: #f0f6fe;
+  --color-sky: #dcebfd;
+  --color-product: #e0f0fe;
+
+  --color-ink: #0c1a3a;
+  --color-muted: #46557a;
+  --color-soft: #8397bc;
+  --color-on-dark-muted: #bfd3f5;
+
+  --color-line: #dde7f5;
+  --color-line-dark: #2f57ab;
+  --color-error: #b3261e;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+
+  /* Space between the content and the screen edge: 20px, 64px at 1440 */
+  --spacing-gutter: clamp(1.25rem, 4.444vw, 8rem);
+
+  /* 54px to 116px */
+  --text-display: clamp(2.75rem, 1.935rem + 5.905vw, 12rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.03em;
+  /* 46px to 96px */
+  --text-statement: clamp(2.5rem, 1.714rem + 4.762vw, 10rem);
+  --text-statement--line-height: 1.15;
+  --text-statement--letter-spacing: -0.026em;
+  /* 48px to 70px */
+  --text-h2: clamp(2.5rem, 2.489rem + 2.095vw, 6rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.024em;
+  /* 30px to 40px */
+  --text-h3: clamp(1.75rem, 1.643rem + 0.952vw, 3.25rem);
+  --text-h3--line-height: 1.06;
+  --text-h3--letter-spacing: -0.016em;
+  /* 17px to 20px */
+  --text-lead: clamp(1.0625rem, 0.993rem + 0.286vw, 1.5rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+  /* 17px, 16px and 15px up to 1440, then slightly larger */
+  --text-body: clamp(1.0625rem, 0.7625rem + 0.333vw, 1.375rem);
+  --text-body--line-height: 1.55;
+  --text-body--letter-spacing: -0.005em;
+  --text-label: clamp(1rem, 0.7rem + 0.333vw, 1.25rem);
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: -0.01em;
+  --text-small: clamp(0.9375rem, 0.6375rem + 0.333vw, 1.1875rem);
+  --text-small--line-height: 1.5;
+}
+
+/* Font files are set up in astro.config.mjs */
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-sofia-sans);
+}
+
+@utility bg-brand-gradient {
+  background:
+    linear-gradient(
+      to top right,
+      transparent 4.5%,
+      --alpha(var(--color-brand-bright) / 85%) 95.5%
+    ),
+    var(--color-brand);
+}
+
+@layer base {
+  html {
+    /* Keeps linked sections clear of the fixed header */
+    @apply scroll-pt-32 scroll-smooth motion-reduce:scroll-auto;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-white font-sans text-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-medium text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  /* Dark areas set --focus-ring to white */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-brand));
+    outline-offset: 2px;
+  }
+}

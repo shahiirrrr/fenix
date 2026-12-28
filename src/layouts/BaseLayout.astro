@@ -1,0 +1,45 @@
+---
+import '@/styles/global.css';
+import { Font } from 'astro:assets';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import Seo from '@/components/seo/Seo.astro';
+import type { ComponentProps } from 'astro/types';
+
+type Props = ComponentProps<typeof Seo>;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-sofia-sans" preload />
+    <Font cssVariable="--font-dm-sans" preload />
+    <Seo {...Astro.props} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="bg-brand sr-only text-white focus:not-sr-only focus:absolute focus:z-50 focus:p-3"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { initAnimations } from '@/scripts/animations';
+      import { initHeader } from '@/scripts/header';
+      import { initSmoothScroll } from '@/scripts/smooth-scroll';
+      initHeader();
+      initAnimations();
+      initSmoothScroll();
+    </script>
+  </body>
+</html>

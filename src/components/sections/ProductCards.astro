@@ -1,0 +1,68 @@
+---
+import autoclave from '@/assets/photos/product-autoclave.webp';
+import gas from '@/assets/photos/product-gas.webp';
+import steel from '@/assets/photos/product-steel.webp';
+import ArrowBadge from '@/components/ui/ArrowBadge.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { routes, serviceUrl } from '@/config/navigation';
+
+const products = [
+  {
+    title: 'Medical gas equipment',
+    text: 'Manifolds, zone valves, gas alarms, terminal units, air and vacuum plants',
+    image: gas,
+    href: serviceUrl('medical-gas-pipeline-system'),
+  },
+  {
+    title: 'Sterilisation equipment',
+    text: 'HPHV autoclaves, washer disinfectors, ultrasonic cleaners, drying cabinets',
+    image: autoclave,
+    href: serviceUrl('cssd-planning-design'),
+  },
+  {
+    title: 'Stainless steel furniture',
+    text: 'Wash tables, theatre trolleys, crash carts, storage and pharmacy racks',
+    image: steel,
+    href: serviceUrl('hospital-steel-furniture'),
+  },
+];
+---
+
+<section id="products" class="pt-18 lg:pt-30">
+  <Container>
+    <div class="flex flex-wrap items-start justify-between gap-y-7.5 lg:gap-y-12">
+      <h2 class="text-h2 w-full lg:w-auto">Products we supply</h2>
+      <Button href={routes.contact} class="order-last lg:order-none lg:mt-2">
+        Request product details
+      </Button>
+      {/* Swipes sideways on small screens */}
+      <ul class="-mx-gutter px-gutter scroll-px-gutter flex w-screen snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto lg:mx-0 lg:grid lg:w-full lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
+        {products.map(({ title, text, image, href }) => (
+          <li class="group/card bg-product relative flex w-75 shrink-0 snap-start flex-col overflow-hidden rounded-lg lg:w-auto">
+            <h3 class="text-h3 max-w-[7.5em] p-5.5 pb-0 lg:p-7 lg:pb-0">
+              <a
+                href={href}
+                class="after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4"
+              >
+                {title}
+              </a>
+            </h3>
+            <div class="before:from-product after:from-product relative mt-6 before:absolute before:inset-x-0 before:-top-px before:z-1 before:h-15 before:bg-linear-to-b after:absolute after:inset-x-0 after:-bottom-px after:h-15 after:bg-linear-to-t lg:mt-9">
+              <Photo
+                src={image}
+                sizes="(min-width: 1024px) 34vw, 340px"
+                class="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover/card:scale-103 motion-reduce:transition-none"
+              />
+            </div>
+            <p class="text-muted mt-auto max-w-[23em] p-5.5 pt-6 lg:p-7 lg:pt-18">
+              {text}
+            </p>
+            <ArrowBadge />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>

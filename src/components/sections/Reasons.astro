@@ -1,0 +1,67 @@
+---
+import gasPipes from '@/assets/photos/gas-pipes.webp';
+import plans from '@/assets/photos/plans.webp';
+import theatre from '@/assets/photos/theatre.webp';
+import Container from '@/components/ui/Container.astro';
+import Photo from '@/components/ui/Photo.astro';
+
+// Each photo is larger than the one before it
+const reasons = [
+  {
+    title: 'One accountable team',
+    text: 'You deal with a single source, from concept to commissioning.',
+    image: plans,
+    shape: 'aspect-[230/180] w-[65.7%] md:aspect-[424/230]',
+    sizes: '(min-width: 768px) 30vw, 60vw',
+  },
+  {
+    title: '100+ projects',
+    text: 'Medical gas and modular theatre projects delivered by our team members.',
+    image: theatre,
+    shape: 'aspect-[290/200] w-[82.9%] md:aspect-[424/340]',
+    sizes: '(min-width: 768px) 34vw, 78vw',
+  },
+  {
+    title: 'Safety designed in',
+    text: 'Full risk assessments and fail-safe design features.',
+    image: gasPipes,
+    shape: 'aspect-[350/220] w-full md:aspect-[424/480]',
+    sizes: '(min-width: 768px) 66vw, 114vw',
+  },
+];
+---
+
+<section class="py-18 lg:py-30">
+  <Container>
+    <div class="relative md:pt-15">
+      <h2 class="text-h2 max-w-[6em] md:absolute md:top-0 md:left-0">
+        Why hospitals choose us
+      </h2>
+      <ul class="mt-7 grid gap-7 md:mt-0 md:grid-cols-3 md:grid-rows-[1fr_auto] md:gap-x-5 md:gap-y-5.5">
+        {reasons.map(({ title, text, image, shape, sizes }) => (
+          <li
+            data-animate="reveal"
+            class="grid gap-3.5 md:row-span-2 md:grid-rows-subgrid"
+          >
+            <div
+              class:list={[
+                'relative overflow-hidden rounded-lg md:w-full md:self-end',
+                shape,
+              ]}
+            >
+              <Photo
+                src={image}
+                sizes={sizes}
+                class="absolute inset-x-0 top-[-6%] h-[112%] w-full object-cover"
+              />
+            </div>
+            <div>
+              <h3 class="text-h3">{title}</h3>
+              <p class="text-muted mt-1 max-w-[20.5em] lg:mt-2">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>

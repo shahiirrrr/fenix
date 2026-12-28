@@ -1,0 +1,34 @@
+---
+import corridor from '@/assets/photos/corridor.webp';
+import Button from '@/components/ui/Button.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { routes } from '@/config/navigation';
+---
+
+<section class="grid items-center gap-12 py-18 lg:grid-cols-2 lg:gap-0 lg:py-30">
+  <div class="px-gutter flex flex-col items-start gap-5.5 lg:gap-7.5 lg:pr-6">
+    <h2 class="text-h2 max-w-[8.3em]">
+      Healthcare infrastructure specialists in Kochi
+    </h2>
+    <p class="text-lead text-muted max-w-[25em]">
+      We were set up to deliver medical gas pipelines, modular operation
+      theatres and stainless steel furniture as complete, turnkey projects.
+    </p>
+    <p class="text-lead text-muted max-w-[25em]">
+      Careful planning, advanced engineering and strict quality control go into
+      each one, because clinicians and patients depend on the result.
+    </p>
+    <Button href={routes.services}>See our services</Button>
+  </div>
+  {/* Runs to the right edge of the screen */}
+  <div
+    data-animate="reveal"
+    class="ml-gutter relative h-80 overflow-hidden rounded-l-lg sm:h-[62vw] lg:ml-0 lg:aspect-square lg:h-auto"
+  >
+    <Photo
+      src={corridor}
+      sizes="(min-width: 1024px) 86vw, 140vw"
+      class="absolute inset-x-0 top-[-7%] h-[114%] w-full object-cover lg:object-[52%_50%]"
+    />
+  </div>
+</section>

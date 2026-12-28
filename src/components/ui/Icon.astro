@@ -1,0 +1,47 @@
+---
+import ArrowRight from '@/assets/icons/arrow-right.svg';
+import ArrowUpRight from '@/assets/icons/arrow-up-right.svg';
+import ChevronDown from '@/assets/icons/chevron-down.svg';
+import ClipboardCheck from '@/assets/icons/clipboard-check.svg';
+import Close from '@/assets/icons/close.svg';
+import Headset from '@/assets/icons/headset.svg';
+import Mail from '@/assets/icons/mail.svg';
+import MapPin from '@/assets/icons/map-pin.svg';
+import Menu from '@/assets/icons/menu.svg';
+import PencilRuler from '@/assets/icons/pencil-ruler.svg';
+import Phone from '@/assets/icons/phone.svg';
+import Scan from '@/assets/icons/scan.svg';
+import ShieldCheck from '@/assets/icons/shield-check.svg';
+import Wrench from '@/assets/icons/wrench.svg';
+
+const icons = {
+  'arrow-right': ArrowRight,
+  'arrow-up-right': ArrowUpRight,
+  'chevron-down': ChevronDown,
+  'clipboard-check': ClipboardCheck,
+  close: Close,
+  headset: Headset,
+  mail: Mail,
+  'map-pin': MapPin,
+  menu: Menu,
+  'pencil-ruler': PencilRuler,
+  phone: Phone,
+  scan: Scan,
+  'shield-check': ShieldCheck,
+  wrench: Wrench,
+};
+
+interface Props {
+  name: keyof typeof icons;
+  /** Set the size here, such as `size-5`. The colour follows the text. */
+  class?: string;
+}
+
+const { name, class: className = 'size-6' } = Astro.props;
+const Svg = icons[name];
+---
+
+<Svg
+  aria-hidden="true"
+  class:list={['shrink-0 [&_path]:stroke-current', className]}
+/>

@@ -1,0 +1,32 @@
+---
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ServiceGrid from '@/components/sections/ServiceGrid.astro';
+import Container from '@/components/ui/Container.astro';
+import { routes } from '@/config/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getServices } from '@/lib/services';
+
+const services = await getServices();
+const crumbs = [
+  { label: 'Home', href: routes.home },
+  { label: 'Services', href: routes.services },
+];
+---
+
+<BaseLayout
+  title="Hospital Infrastructure Services in Kerala | Fenix Health"
+  description="Explore our hospital services in Kerala: medical gas pipeline design and installation, modular OT, CSSD planning, steel furniture and maintenance support."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHeader
+    title="Hospital infrastructure services"
+    intro="Choose one service or combine them into a single project."
+    crumbs={crumbs}
+  />
+  <section class="py-12 md:py-20">
+    <Container>
+      <ServiceGrid services={services} />
+    </Container>
+  </section>
+</BaseLayout>

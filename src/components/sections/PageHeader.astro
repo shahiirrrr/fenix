@@ -1,0 +1,94 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Container from '@/components/ui/Container.astro';
+import { photoQuality, photoWidths } from '@/lib/photos';
+import type { Crumb } from '@/lib/schema';
+
+interface Props {
+  title: string;
+  /** Long titles use `h2` unless this says otherwise, so they fit one screen. */
+  titleSize?: 'display' | 'h2';
+  intro?: string;
+  crumbs?: Crumb[];
+  /** Fills the screen behind the text. Without it the blue gradient shows. */
+  image?: { desktop: ImageMetadata; mobile?: ImageMetadata };
+}
+
+const {
+  title,
+  titleSize = title.length > 32 ? 'h2' : 'display',
+  intro,
+  crumbs,
+  image,
+} = Astro.props;
+
+const titleClass =
+  titleSize === 'h2' ? 'text-h2 max-w-[13em]' : 'text-display max-w-[9em]';
+
+const desktop =
+  image &&
+  (await getImage({
+    src: image.desktop,
+    widths: photoWidths(image.desktop),
+    quality: photoQuality,
+  }));
+const mobile =
+  image?.mobile &&
+  (await getImage({
+    src: image.mobile,
+    widths: photoWidths(image.mobile),
+    quality: photoQuality,
+  }));
+---
+
+<section
+  class:list={[
+    'relative isolate flex flex-col text-white [--focus-ring:white]',
+    image ? 'bg-tint min-h-svh' : 'bg-brand-gradient',
+  ]}
+>
+  {desktop && (
+    <>
+      <picture>
+        {mobile && (
+          <source
+            media="(max-width: 47.99rem)"
+            srcset={mobile.srcSet.attribute || mobile.src}
+            sizes="100vw"
+          />
+        )}
+        <img
+          src={desktop.src}
+          srcset={desktop.srcSet.attribute || undefined}
+          sizes="100vw"
+          alt=""
+          fetchpriority="high"
+          class="absolute inset-0 -z-10 size-full object-cover"
+        />
+      </picture>
+      {/* Blue tint that keeps the text readable */}
+      <div class="from-tint/50 via-tint/50 to-tint/0 md:from-tint/30 md:via-tint/0 absolute inset-0 -z-10 bg-linear-to-b via-55% to-80% md:via-40%" />
+      <div class="from-tint/50 via-tint/30 to-tint/0 absolute inset-0 -z-10 hidden bg-linear-to-r via-35% to-68% md:block" />
+    </>
+  )}
+  <Container>
+    <div
+      class:list={[
+        'flex flex-col items-start gap-4.5 pt-28 md:gap-6.5 lg:pt-[clamp(9.5rem,12.8vw,16rem)]',
+        Astro.slots.has('foot') ? 'pb-10' : 'pb-14 lg:pb-20',
+      ]}
+    >
+      {crumbs && <Breadcrumbs crumbs={crumbs} />}
+      <h1 class={titleClass}>{title}</h1>
+      {intro && <p class="text-lead max-w-[25.5em]">{intro}</p>}
+      <slot />
+    </div>
+  </Container>
+  {Astro.slots.has('foot') && (
+    <div class="lg:px-gutter mt-auto px-4 pb-5 lg:pb-[6svh]">
+      <slot name="foot" />
+    </div>
+  )}
+</section>

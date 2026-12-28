@@ -1,0 +1,78 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'select' | 'textarea';
+  placeholder?: string;
+  autocomplete?: 'name' | 'organization' | 'email' | 'tel';
+  required?: boolean;
+  /** Shown under the box once the visitor leaves it with a wrong value. */
+  error?: string;
+  /** Choices for a select. */
+  options?: string[];
+}
+
+const {
+  label,
+  name,
+  type = 'text',
+  placeholder,
+  autocomplete,
+  required = false,
+  error,
+  options = [],
+} = Astro.props;
+
+const box =
+  'peer border-line bg-ice text-body text-ink placeholder:text-muted focus:border-brand focus:ring-brand user-invalid:border-error user-invalid:ring-error block w-full rounded-sm border px-4.5 transition-colors focus:bg-white focus:ring-[0.5px] focus:outline-none user-invalid:ring-[0.5px]';
+---
+
+<label class="block">
+  <span class="text-small mb-2 block">{label}</span>
+  <span class="relative block">
+    {type === 'textarea' ? (
+      <textarea
+        name={name}
+        placeholder={placeholder}
+        required={required}
+        class:list={[box, 'min-h-29.5 py-4']}
+      />
+    ) : type === 'select' ? (
+      <select
+        name={name}
+        required={required}
+        class:list={[
+          box,
+          'invalid:text-muted h-14 cursor-pointer appearance-none pr-12',
+        ]}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((option) => (
+          <option class="text-ink">{option}</option>
+        ))}
+      </select>
+    ) : (
+      <input
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        autocomplete={autocomplete}
+        required={required}
+        class:list={[box, 'h-14']}
+      />
+    )}
+    {error && (
+      <span class="text-small text-error mt-2 hidden peer-user-invalid:block">
+        {error}
+      </span>
+    )}
+    {type === 'select' && (
+      <Icon
+        name="chevron-down"
+        class="text-brand pointer-events-none absolute top-4.5 right-4.5 size-5"
+      />
+    )}
+  </span>
+</label>

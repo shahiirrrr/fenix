@@ -1,0 +1,96 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { footerNav, routes } from '@/config/navigation';
+import { site } from '@/config/site';
+
+// The contact page is where the usual button leads, so it gets its own text.
+const content =
+  Astro.url.pathname === routes.contact
+    ? {
+        title: ['Engineering', 'better hospitals'],
+        label: 'See our services',
+        href: routes.services,
+      }
+    : {
+        title: ['Planning a', 'hospital project?'],
+        label: 'Talk to our engineers',
+        href: routes.contact,
+      };
+const { building, area, city, region, postalCode } = site.address;
+const linkClass = 'underline-offset-4 hover:underline';
+---
+
+<footer class="bg-brand-gradient px-gutter pt-16 pb-6 text-white [--focus-ring:white] lg:pt-21">
+  <div class="flex flex-col justify-between gap-x-12 gap-y-9 xl:flex-row">
+    <div>
+      <h2 class="text-display">
+        {content.title[0]}
+        <br />
+        {content.title[1]}
+      </h2>
+      <Button href={content.href} variant="arrow" class="mt-6.5 lg:mt-9">
+        {content.label}
+      </Button>
+    </div>
+
+    <div class="flex flex-wrap gap-x-9 gap-y-7.5 sm:gap-x-22 xl:flex-nowrap xl:pt-3">
+      <nav aria-label="Footer">
+        <p class="text-small text-on-dark-muted">Explore</p>
+        <ul class="mt-3 space-y-3">
+          {footerNav.map(({ label, href }) => (
+            <li>
+              <a href={href} class={linkClass}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <address class="contents not-italic xl:flex xl:flex-col xl:gap-10">
+        <div>
+          <p class="text-small text-on-dark-muted">Enquiries and support</p>
+          <ul class="mt-3 space-y-3">
+            <li>
+              <a href={`mailto:${site.email}`} class={linkClass}>
+                {site.email}
+              </a>
+            </li>
+            {site.phones.map(({ display, href }) => (
+              <li>
+                <a href={href} class={linkClass}>
+                  {display}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="text-small text-on-dark-muted">Registered office</p>
+          <p class="mt-3">{building}</p>
+          <p class="mt-3">
+            {area}, {city}, {region} {postalCode}
+          </p>
+        </div>
+      </address>
+    </div>
+  </div>
+
+  <Logo
+    variant="white"
+    loading="lazy"
+    class="mt-9 h-auto w-full lg:mt-7.5 lg:px-4"
+  />
+
+  <div class="text-small text-on-dark-muted mt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 lg:mt-6.5">
+    <p>
+      &copy; {new Date().getFullYear()} {site.legalName}
+    </p>
+    <div class="flex flex-wrap gap-x-8 gap-y-2">
+      <a href={routes.privacy} class="underline-offset-4 hover:underline">
+        Privacy policy
+      </a>
+      <p class="hidden lg:block">{new URL(site.url).host}</p>
+    </div>
+  </div>
+</footer>

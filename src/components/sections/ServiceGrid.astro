@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { serviceUrl } from '@/config/navigation';
+
+interface Props {
+  services: CollectionEntry<'services'>[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { services, headingLevel: Heading = 'h2' } = Astro.props;
+---
+
+<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {services.map(({ id, data }) => (
+    <li
+      data-animate="reveal"
+      class="border-line hover:border-brand relative rounded-lg border p-6 lg:p-9 transition-colors"
+    >
+      <Heading class="text-h3">
+        <a href={serviceUrl(id)} class="after:absolute after:inset-0">
+          {data.navLabel}
+        </a>
+      </Heading>
+      <p class="text-muted mt-2">{data.summary}</p>
+    </li>
+  ))}
+</ul>

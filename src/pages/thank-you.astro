@@ -1,0 +1,24 @@
+---
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/config/navigation';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Thank You | Fenix Health Technologies"
+  description="Your enquiry has been sent to Fenix Health Technologies."
+  noindex
+>
+  <PageHeader
+    title="Thank you for your enquiry"
+    intro={`Our team will contact you. If it is urgent, call ${site.phones[0].display}.`}
+  >
+    <div class="pt-2">
+      <Button href={routes.home} variant="arrow">
+        Back to home
+      </Button>
+    </div>
+  </PageHeader>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import original from '@/assets/logos/logo-original.svg';
+import white from '@/assets/logos/logo-white.svg';
+
+interface Props {
+  variant?: 'original' | 'white';
+  /** Leave empty when a parent link already names the company. */
+  alt?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const {
+  variant = 'original',
+  alt = '',
+  loading = 'eager',
+  class: className,
+} = Astro.props;
+const { src, width, height } = variant === 'white' ? white : original;
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+  class={className}
+/>

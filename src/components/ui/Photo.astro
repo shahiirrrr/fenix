@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  src: ImageMetadata;
+  /** How wide the photo appears, so the browser picks a sharp enough file. */
+  sizes: string;
+  /** Leave empty when the photo is decoration. */
+  alt?: string;
+  class?: string;
+}
+
+const { src, sizes, alt = '', class: className } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={photoWidths(src)}
+  sizes={sizes}
+  format="webp"
+  quality={photoQuality}
+  class={className}
+/>

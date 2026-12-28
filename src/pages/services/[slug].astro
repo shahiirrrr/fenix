@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ServiceGrid from '@/components/sections/ServiceGrid.astro';
+import Container from '@/components/ui/Container.astro';
+import Prose from '@/components/ui/Prose.astro';
+import { routes, serviceUrl } from '@/config/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { getServices } from '@/lib/services';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service, index) => ({
+    params: { slug: service.id },
+    props: {
+      service,
+      // The next three services in order, wrapping around at the end
+      others: [1, 2, 3].map(
+        (step) => services[(index + step) % services.length]!,
+      ),
+    },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { service, others } = Astro.props;
+const { data } = service;
+const { Content } = await render(service);
+const path = serviceUrl(service.id);
+const crumbs = [
+  { label: 'Home', href: routes.home },
+  { label: 'Services', href: routes.services },
+  { label: data.navLabel, href: path },
+];
+---
+
+<BaseLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  schema={[
+    serviceSchema(data.title, data.metaDescription, path),
+    breadcrumbSchema(crumbs),
+  ]}
+>
+  <PageHeader title={data.title} intro={data.summary} crumbs={crumbs} />
+
+  <section class="py-12 md:py-20">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          {data.image && (
+            <Image
+              src={data.image}
+              alt={data.imageAlt ?? ''}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              class="mb-8 rounded-lg"
+            />
+          )}
+          <Prose>
+            <Content />
+          </Prose>
+        </div>
+        <aside class="bg-ice h-fit rounded-lg p-6 lg:p-9">
+          <h2 class="text-h3">What we cover</h2>
+          <ul class="text-muted mt-4 ml-5 list-disc space-y-2">
+            {data.scope.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </Container>
+  </section>
+
+  <section class="pb-12 md:pb-20">
+    <Container>
+      <h2 class="text-h2 mb-8 lg:mb-12">Other services</h2>
+      <ServiceGrid services={others} headingLevel="h3" />
+    </Container>
+  </section>
+</BaseLayout>

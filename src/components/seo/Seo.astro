@@ -1,0 +1,36 @@
+---
+import { site } from '@/config/site';
+import { businessSchema, websiteSchema, type Schema } from '@/lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: Schema[];
+}
+
+const { title, description, noindex = false, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL('/og-default.png', site.url).href;
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [businessSchema, websiteSchema, ...schema],
+}).replaceAll('<', '\\u003c');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <link rel="canonical" href={canonical} />
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={jsonLd} />

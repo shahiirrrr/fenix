@@ -1,0 +1,18 @@
+---
+// Full width at every screen size. The gutter grows with the screen.
+interface Props {
+  size?: 'default' | 'narrow';
+}
+
+const { size = 'default' } = Astro.props;
+---
+
+<div class="px-gutter w-full">
+  {size === 'narrow' ? (
+    <div class="mx-auto max-w-3xl">
+      <slot />
+    </div>
+  ) : (
+    <slot />
+  )}
+</div>

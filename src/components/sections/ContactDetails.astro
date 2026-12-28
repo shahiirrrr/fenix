@@ -1,0 +1,21 @@
+---
+import { fullAddress, site } from '@/config/site';
+---
+
+<address class="space-y-3 not-italic">
+  <ul class="space-y-2">
+    {site.phones.map(({ display, href }) => (
+      <li>
+        <a href={href} class="underline">
+          {display}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <a href={`mailto:${site.email}`} class="underline">
+      {site.email}
+    </a>
+  </p>
+  <p>{fullAddress}</p>
+</address>

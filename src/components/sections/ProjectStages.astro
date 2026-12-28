@@ -1,0 +1,58 @@
+---
+import engineer from '@/assets/photos/engineer.webp';
+import plans from '@/assets/photos/plans.webp';
+import service from '@/assets/photos/service.webp';
+import theatreWide from '@/assets/photos/theatre-wide.webp';
+import Container from '@/components/ui/Container.astro';
+import Photo from '@/components/ui/Photo.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+
+const stages = [
+  {
+    name: 'Survey',
+    text: 'We visit the site, analyse the load and check gaps against regulations.',
+    image: engineer,
+    position: 'object-[50%_28%]',
+  },
+  {
+    name: 'Design',
+    text: 'We draw layouts in AutoCAD, designed to HTM 02-01, NFPA 99 and NABH standards.',
+    image: plans,
+  },
+  {
+    name: 'Install',
+    text: 'Qualified technicians supervise the work on site.',
+    image: service,
+  },
+  {
+    name: 'Handover',
+    text: 'We test, arrange third-party inspection and hand over full documents.',
+    image: theatreWide,
+  },
+];
+---
+
+<section class="bg-brand mt-18 py-18 text-white [--focus-ring:white] lg:mt-28 lg:py-25">
+  <Container>
+    <SectionHead
+      title="How a project runs"
+      intro="The same team is responsible for your project from concept to commissioning."
+      tone="dark"
+    />
+    <ol class="mt-7.5 lg:mt-20">
+      {stages.map(({ name, text, image, position }) => (
+        <li class="border-line-dark grid grid-cols-[1fr_auto] items-center gap-y-2.5 border-t py-5 lg:grid-cols-[47.3%_minmax(0,1fr)_15.25%]">
+          <h3 class="text-statement">{name}</h3>
+          <p class="text-lead text-sky order-last col-span-2 max-w-[20em] lg:order-none lg:col-span-1 lg:pr-6">
+            {text}
+          </p>
+          <Photo
+            src={image}
+            sizes="(min-width: 1024px) 18vw, 140px"
+            class={`aspect-[200/124] w-29 rounded-sm object-cover lg:w-full ${position ?? ''}`}
+          />
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>

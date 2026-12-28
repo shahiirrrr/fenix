@@ -1,0 +1,27 @@
+---
+import Container from '@/components/ui/Container.astro';
+
+const row =
+  'grid gap-3.5 lg:grid-cols-[25%_minmax(0,1fr)] lg:gap-0 [&>h2]:text-h3 [&>h2]:text-on-dark-muted';
+---
+
+<section class="bg-brand py-18 text-white lg:py-32.5">
+  <Container>
+    <div class:list={[row, 'pb-9 lg:pb-16']}>
+      <h2>Our vision</h2>
+      <p class="font-heading text-h2 max-w-[13.45em] font-medium">
+        To be the nation’s most respected sustainable healthcare technology
+        integrator, setting benchmarks in medical gas pipelines and modular
+        surgical suites.
+      </p>
+    </div>
+    <div class:list={[row, 'border-line-dark border-t pt-9 lg:pt-16']}>
+      <h2>Our mission</h2>
+      <p class="font-heading text-h3 max-w-[20.5em] font-medium">
+        To partner with healthcare providers in creating safe, efficient and
+        future-ready clinical environments, backed by rigorous quality control
+        and responsive support.
+      </p>
+    </div>
+  </Container>
+</section>

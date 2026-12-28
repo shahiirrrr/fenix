@@ -1,0 +1,42 @@
+---
+import EnquiryForm from '@/components/forms/EnquiryForm.astro';
+import ContactDetails from '@/components/sections/ContactDetails.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import { routes } from '@/config/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getServices } from '@/lib/services';
+
+const crumbs = [
+  { label: 'Home', href: routes.home },
+  { label: 'Contact', href: routes.contact },
+];
+const serviceOptions = (await getServices()).map(({ data }) => data.navLabel);
+---
+
+<BaseLayout
+  title="Contact Fenix Health Technologies | Kakkanad, Kochi"
+  description="Contact Fenix Health Technologies in Kakkanad, Kochi about medical gas pipelines, modular OT, CSSD, steel furniture or maintenance for your hospital."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHeader
+    title="Contact us"
+    intro="Tell us where your hospital is and what you need. Our team will discuss the next step with you."
+    crumbs={crumbs}
+  />
+
+  <section class="py-12 md:py-20">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-2">
+        <div>
+          <EnquiryForm serviceOptions={serviceOptions} />
+        </div>
+        <div>
+          <h2 class="text-h3 mb-6">Office</h2>
+          <ContactDetails />
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

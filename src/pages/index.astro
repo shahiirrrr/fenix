@@ -1,0 +1,68 @@
+---
+import PageHeader from '@/components/sections/PageHeader.astro';
+import HomeIntro from '@/components/sections/HomeIntro.astro';
+import ProductCards from '@/components/sections/ProductCards.astro';
+import ProjectStages from '@/components/sections/ProjectStages.astro';
+import QualityProof from '@/components/sections/QualityProof.astro';
+import ServiceBento from '@/components/sections/ServiceBento.astro';
+import SupportPanel from '@/components/sections/SupportPanel.astro';
+import Button from '@/components/ui/Button.astro';
+import Photo from '@/components/ui/Photo.astro';
+import heroDesktop from '@/assets/images/hero-home.webp';
+import heroMobile from '@/assets/images/hero-home-mobile.webp';
+import theatre from '@/assets/photos/theatre.webp';
+import { routes } from '@/config/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getServices } from '@/lib/services';
+
+// Modular theatres lead the home page. The rest keep their menu order.
+const lead = 'modular-operation-theatre';
+const services = (await getServices()).sort(
+  (a, b) => Number(b.id === lead) - Number(a.id === lead),
+);
+---
+
+<BaseLayout
+  title="Medical Gas Pipeline & Modular OT Company Kerala | Fenix"
+  description="Fenix Health Technologies designs and installs medical gas pipeline systems, modular operation theatres and CSSD for hospitals in Kerala. Based in Kochi."
+>
+  <PageHeader
+    title="Medical gas pipelines and modular operation theatres for Kerala hospitals"
+    intro="We plan, install and maintain the systems behind safe patient care, from medical gas and modular OTs to CSSD and stainless steel furniture."
+    image={{ desktop: heroDesktop, mobile: heroMobile }}
+  >
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <Button href={routes.contact} variant="arrow">
+        Discuss a project
+      </Button>
+      <Button href={routes.services} variant="white">
+        View services
+      </Button>
+    </div>
+    <div
+      slot="foot"
+      class="flex w-fit items-center gap-3.5 rounded-md bg-white p-2.5 pr-3.5 lg:gap-5.5 lg:p-3 lg:pr-8.5"
+    >
+      <Photo
+        src={theatre}
+        sizes="(min-width: 1024px) 200px, 140px"
+        class="h-24 w-33 rounded-sm object-cover lg:h-35 lg:w-49"
+      />
+      <div>
+        <p class="font-heading text-brand text-[3rem] leading-none font-medium tracking-[-0.025em] lg:text-[3.375rem]">
+          100<span class="text-azure">+</span>
+        </p>
+        <p class="text-small lg:text-body text-muted mt-0.5 max-w-[10.5em] lg:mt-1.5">
+          Projects delivered by our team members
+        </p>
+      </div>
+    </div>
+  </PageHeader>
+
+  <HomeIntro />
+  <ServiceBento services={services} />
+  <ProductCards />
+  <ProjectStages />
+  <QualityProof />
+  <SupportPanel />
+</BaseLayout>

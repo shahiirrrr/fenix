@@ -1,0 +1,18 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    'text-brand absolute top-4 right-4 flex size-10.5 items-center justify-center rounded-sm bg-white lg:top-5 lg:right-5 lg:size-12',
+    className,
+  ]}
+>
+  <Icon name="arrow-up-right" class="size-4.5 lg:size-5" />
+</span>
