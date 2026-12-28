@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import light from '@/assets/images/hero-surgical-light.webp';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/config/navigation';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+{/*
+  Fills the screen, with the header on top of it. The extra --radius-lg is the part
+  under the round corners of the white page, so that starts just off screen.
+  Stays in place while the white page slides over it. Screens too short to show
+  all of it scroll as normal.
+*/}
+<section class="bg-night-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+  {/* The surgical light fades into the blue on every open side */}
+  <div class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] lg:inset-0 lg:h-auto lg:mask-[linear-gradient(to_right,transparent_8%,black_52%)]">
+    <Image
+      src={light}
+      alt=""
+      widths={photoWidths(light)}
+      sizes="(min-width: 1024px) 100vw, 260vw"
+      format="webp"
+      quality={photoQuality}
+      loading="eager"
+      fetchpriority="high"
+      class="motion-safe:animate-settle size-full object-cover object-[92%_50%] lg:object-[100%_30%]"
+    />
+  </div>
+  <div class="from-night absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t to-transparent"></div>
+
+  <div class="px-gutter mt-auto flex flex-col items-start pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    <h1 class="text-dawn max-w-[13.4em] text-[clamp(2rem,1.35rem+2.55vw,5.25rem)] leading-[1.12] tracking-[-0.032em]">
+      {title}
+    </h1>
+    <div class="motion-safe:animate-rise-in mt-6 lg:mt-10">
+      <Button href={routes.services} variant="glass" size="small">
+        View services
+      </Button>
+    </div>
+  </div>
+</section>

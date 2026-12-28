@@ -7,13 +7,13 @@ import Seo from '@/components/seo/Seo.astro';
 import type { ComponentProps } from 'astro/types';
 
 type Props = ComponentProps<typeof Seo> & {
-  /** Pages with a pale top need the solid white header. */
-  solidHeader?: boolean;
-  /** Short pages, such as the 404, fill the screen without a footer. */
-  footer?: boolean;
+  /** Pages with a pale top need dark text in the header. */
+  paleTop?: boolean;
+  /** `soft` has round buttons, rounder cards and lighter headings. */
+  look?: 'soft';
 };
 
-const { solidHeader, footer = true, ...seo } = Astro.props;
+const { paleTop, look, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,18 +27,18 @@ const { solidHeader, footer = true, ...seo } = Astro.props;
     <Font cssVariable="--font-manrope" preload />
     <Seo {...seo} />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body data-look={look} class="flex min-h-screen flex-col">
     <a
       href="#main"
       class="bg-brand sr-only text-white focus:not-sr-only focus:absolute focus:z-50 focus:p-3"
     >
       Skip to content
     </a>
-    <Header solid={solidHeader} />
+    <Header onPale={paleTop} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    {footer && <Footer />}
+    <Footer />
     <script>
       import { initAnimations } from '@/scripts/animations';
       import { initHeader } from '@/scripts/header';

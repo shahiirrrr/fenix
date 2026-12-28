@@ -15,7 +15,7 @@
 13. Do you have a product catalogue we can offer? The design has a "Request a catalogue" button.
 14. Which documents does a hospital receive at handover? The design lists inspection records, test results, a third-party report and drawings.
 15. Do you have a project film? The design shows a play button on the home page.
-16. The website photos are AI generated. Can you supply real photos of your projects and team?
+16. Most website photos are AI generated. Only the plant room and the scrub sink on the home page and the ceiling pipes on the medical gas page are real. Can you supply more real photos of your projects and team, and the full-size originals of these three?
 17. Can you send names, job titles and photos for the team section? The design shows four people on the About page.
 18. Does the company own the website code and design under a written agreement? The `LICENSE` file names it as the copyright owner.
 19. How long do you keep enquiry details? The privacy policy now says "as long as we need them", because the design leaves this blank.
@@ -27,3 +27,4 @@
 25. Which clients can we show on the home page? The design has a row of five logos under the hero. Please send each logo as SVG with written permission. The row stays hidden on the live site until then.
 26. Can you send the HPHV autoclave specification: chamber volume, door type, sterilising temperature, outside dimensions, power supply and standards? The design leaves them blank, so the page says "On request".
 27. Can an engineer check the autoclave page, both the vacuum, steam and dry steps and the pictures? The front view shows a square door, but the open one shows a round chamber.
+28. Can an engineer check the medical gas picture and text on the home page? The picture is AI generated and shows a green oxygen, yellow air and white vacuum outlet. Do those colours match what you install, given that you design to HTM 02-01? Do you install all seven systems it names?

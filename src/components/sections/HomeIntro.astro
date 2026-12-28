@@ -1,112 +1,102 @@
 ---
-import engineer from '@/assets/photos/engineer.webp';
-import gasPipes from '@/assets/photos/gas-pipes.webp';
+import engineer from '@/assets/photos/engineer-panel.webp';
 import Button from '@/components/ui/Button.astro';
-import Container from '@/components/ui/Container.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { routes } from '@/config/navigation';
 
+// On phones the blue tile comes first and takes a full row
 const facts = [
-  { value: '6', text: 'Core services, from planning to support' },
   {
-    value: '10',
-    plus: true,
-    text: 'Years of healthcare construction experience among our engineers',
+    value: '6',
+    text: 'Core services, from planning to support',
+    tile: 'bg-ice',
+    number: 'text-brand',
+    note: 'text-muted',
   },
-  { value: '1', text: 'Accountable partner, from concept to commissioning' },
+  {
+    value: '10+',
+    text: 'Years of healthcare construction experience among our engineers',
+    tile: 'bg-brand-gradient order-first col-span-2 md:order-none md:col-span-1',
+    number: 'text-white',
+    note: 'text-sky',
+  },
+  {
+    value: '1',
+    text: 'Accountable partner, from concept to commissioning',
+    tile: 'bg-sky',
+    number: 'text-brand',
+    note: 'text-muted',
+  },
 ];
-const line = 'inline-block';
-const picture =
-  'mx-[0.04em] h-[0.917em] overflow-hidden rounded-sm align-[-0.12em] lg:mx-[0.1em] lg:rounded-md';
 ---
 
-<section class="pt-18 lg:pt-30">
-  <Container>
-    <h2 class="text-statement text-wrap">
-      <span class={line} data-animate="rise" data-distance="90">
-        We design, install{' '}
-        <span
-          class={`${picture} hidden w-[3.333em] lg:inline-block`}
-          data-animate="wipe"
-        >
-          <span class="block size-full overflow-hidden">
-            <Photo
-              src={engineer}
-              sizes="(min-width: 1024px) 23vw, 1px"
-              class="size-full object-cover object-[50%_29%]"
-            />
-          </span>
-        </span>
-      </span>
-      <br />
-      <span class={line} data-animate="rise" data-distance="90">
-        and maintain{' '}
-        <span
-          class={`${picture} inline-block w-[2.1em] lg:hidden`}
-          data-animate="wipe"
-        >
-          <span class="block size-full overflow-hidden">
-            <Photo
-              src={engineer}
-              sizes="(min-width: 1024px) 1px, 30vw"
-              class="size-full object-cover object-[50%_29%]"
-            />
-          </span>
-        </span>
-      </span>{' '}
-      <br class="lg:hidden" />
-      <span class={line} data-animate="rise" data-distance="90">
-        the systems
-      </span>
-      <br />
-      <span class={line} data-animate="rise" data-distance="90">
-        hospitals{' '}
-        <span
-          class={`${picture} inline-block w-[3.26em] lg:w-[3.333em]`}
-          data-animate="wipe"
-        >
-          <span class="block size-full overflow-hidden">
-            <Photo
-              src={gasPipes}
-              sizes="(min-width: 1024px) 23vw, 40vw"
-              class="size-full object-cover"
-            />
-          </span>
-        </span>
-      </span>{' '}
-      <br class="lg:hidden" />
-      <span class={`${line} text-brand`} data-animate="rise" data-distance="90">
-        depend on
-      </span>
-    </h2>
-
-    <div class="mt-7 grid gap-y-7 lg:mt-18 lg:grid-cols-[minmax(0,1fr)_56.3%] lg:grid-rows-[auto_1fr] lg:gap-y-6.5">
+{/*
+  Fills one screen. The photo and the tiles take the height that is left, so the
+  section only grows past the screen when the text needs it. The slot is for the
+  client logos.
+*/}
+<section class="flex min-h-dvh flex-col overflow-x-clip pt-12 pb-6 lg:pt-[clamp(2.25rem,7.4dvh,6rem)] lg:pb-[clamp(1.25rem,6dvh,4rem)]">
+  <div class="px-gutter flex flex-1 flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_39%] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-[clamp(1.5rem,3.4vw,5rem)] lg:gap-y-[clamp(1.25rem,4.4dvh,3.5rem)]">
+    <div>
+      <h2
+        data-animate="rise"
+        class="text-[clamp(2.125rem,1.3rem+3vw,6rem)] leading-[1.12] tracking-[-0.034em] lg:text-[clamp(2.125rem,min(1.1rem+2.35vw,3.5vw,7.4dvh),5rem)]"
+      >
+        We design, install and maintain the systems hospitals depend on
+      </h2>
       <p
         data-animate="rise"
-        class="text-lead text-muted max-w-[21.5em] lg:pr-8"
+        class="text-lead text-muted mt-4 max-w-[33em] lg:mt-[clamp(0.75rem,2.6dvh,1.75rem)]"
       >
         Fenix Health Technologies is a healthcare infrastructure specialist in
-        Kochi. One team takes your project from the first drawing to long-term
-        support.
+        Kochi. One team takes your project from the first drawing to{' '}
+        <span class="whitespace-nowrap">long-term</span> support.
       </p>
-      <ul class="lg:row-span-2 lg:grid lg:grid-cols-3">
-        {facts.map(({ value, plus, text }) => (
-          <li
-            data-animate="rise"
-            data-distance="60"
-            class="border-line flex items-center gap-3 border-t py-4 lg:flex-col lg:items-start lg:gap-3.5 lg:border-t-0 lg:border-l lg:px-7 lg:py-0"
-          >
-            <p class="font-heading text-display text-brand w-27.5 shrink-0 font-medium lg:w-auto">
-              {value}
-              {plus && <span class="text-azure">+</span>}
-            </p>
-            <p class="text-muted max-w-[13em]">{text}</p>
-          </li>
-        ))}
-      </ul>
-      <div data-animate="rise" class="self-start justify-self-start">
-        <Button href={routes.about}>About Fenix</Button>
+      <div data-animate="rise" class="mt-5 lg:mt-[clamp(1rem,3dvh,2rem)]">
+        <Button href={routes.about} size="small">
+          About Fenix
+        </Button>
       </div>
     </div>
-  </Container>
+
+    {/* Phones have no room for it */}
+    <div class="relative hidden min-h-80 flex-1 md:block lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-0">
+      <div
+        data-animate="rise"
+        data-distance="90"
+        class="absolute inset-0 overflow-hidden rounded-lg"
+      >
+        <Photo
+          src={engineer}
+          sizes="(min-width: 1024px) 42vw, 92vw"
+          data-animate="drift"
+          class="absolute inset-x-0 -top-6 h-[calc(100%+3rem)] w-full object-cover object-[6%_8%]"
+        />
+      </div>
+    </div>
+
+    <ul class="grid flex-1 grid-cols-2 gap-3 md:flex-none md:grid-cols-3 lg:gap-4">
+      {facts.map(({ value, text, tile, number, note }) => (
+        <li
+          data-animate="rise"
+          data-distance="70"
+          class:list={[
+            'flex min-h-32 flex-col justify-between gap-3 rounded-lg p-5 md:min-h-48 lg:min-h-0 lg:p-[clamp(1rem,1.6vw,2rem)]',
+            tile,
+          ]}
+        >
+          <p
+            class:list={[
+              'font-heading text-[clamp(2.75rem,1.9rem+3.4vw,3.75rem)] leading-none tracking-[-0.045em] lg:text-[clamp(2.75rem,min(5.4vw,11dvh),7.5rem)]',
+              number,
+            ]}
+          >
+            {value}
+          </p>
+          <p class:list={['text-small max-w-[17em]', note]}>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <slot />
 </section>

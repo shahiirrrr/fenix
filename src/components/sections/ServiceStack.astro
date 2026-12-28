@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { routes, serviceUrl } from '@/config/navigation';
+
+interface Props {
+  services: CollectionEntry<'services'>[];
+}
+
+const { services } = Astro.props;
+---
+
+<section class="pt-12 lg:pt-16">
+  <div class="px-gutter grid gap-y-4 lg:grid-cols-[42%_minmax(0,1fr)]">
+    <h2 data-animate="rise" class="text-h2">
+      Our services
+    </h2>
+    <div data-animate="rise" class="lg:pt-2">
+      <p class="text-lead text-muted max-w-[27em]">
+        Services that cover a hospital project from planning to long-term
+        support. Take one or all.
+      </p>
+      <div class="mt-5 lg:mt-7">
+        <Button href={routes.services} size="small">
+          View all services
+        </Button>
+      </div>
+    </div>
+  </div>
+
+  {/*
+    Each service fills the screen and stays there while the next one slides over
+    it. Screens too short for that scroll as normal. Phones use svh, because dvh
+    would move every service when the address bar hides.
+  */}
+  <ol data-stack class="mt-4 lg:mt-6">
+    {services.map(({ id, data: { card, panel, home } }, index) => (
+      <li class="group/card relative overflow-clip bg-white [@media(min-height:32rem)]:sticky [@media(min-height:32rem)]:top-0 [@media(min-height:32rem)]:h-svh lg:[@media(min-height:32rem)]:h-dvh">
+        <div
+          data-stack-content
+          class="px-gutter flex h-full flex-col gap-5 pt-9 pb-8 lg:grid lg:grid-cols-[42%_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-0 lg:gap-y-[clamp(1.25rem,4dvh,3rem)] lg:pt-[clamp(2rem,7dvh,5rem)] lg:pb-[clamp(2rem,6dvh,4rem)]"
+        >
+          <div class="order-2 flex items-start justify-between gap-6 lg:order-none lg:col-start-2">
+            <h3 class="text-[clamp(1.875rem,1.2rem+2.6vw,5rem)] leading-[1.1] tracking-[-0.034em]">
+              <a
+                href={serviceUrl(id)}
+                class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4"
+              >
+                {card.title}
+              </a>
+            </h3>
+            <span class="bg-brand group-hover/card:bg-ink flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-colors lg:size-[clamp(3.25rem,4vw,5rem)]">
+              <Icon
+                name="arrow-right"
+                class="size-5 transition-transform group-hover/card:translate-x-1 motion-reduce:transition-none lg:size-6"
+              />
+            </span>
+          </div>
+          <div class="bg-sky relative order-3 min-h-60 flex-1 overflow-hidden lg:order-none lg:col-start-2 lg:min-h-0">
+            <Photo
+              src={home?.image ?? panel.image ?? card.image}
+              sizes="(min-width: 1024px) 58vw, 130vw"
+              class="absolute inset-0 size-full object-cover object-[74%_50%] transition-[scale] duration-700 group-hover/card:scale-103 motion-reduce:transition-none"
+            />
+          </div>
+          {/* On phones the number and the text join the column above */}
+          <div class="contents lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-between lg:pr-12">
+            <p
+              aria-hidden="true"
+              class="font-heading text-brand order-1 text-[4rem] leading-[0.8] tracking-[-0.06em] lg:text-[clamp(7rem,min(15vw,30dvh),18rem)]"
+            >
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <div class="order-4">
+              {home?.lead && (
+                <p class="text-lead mb-3 max-w-[21em] lg:mb-[clamp(0.75rem,2.6dvh,1.75rem)] lg:text-[clamp(1.375rem,1.75vw,2.5rem)] lg:leading-[1.36]">
+                  {home.lead}
+                </p>
+              )}
+              <p class="text-lead text-muted max-w-[21em]">{panel.text}</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  import { initStacks } from '@/scripts/stack';
+  initStacks();
+</script>

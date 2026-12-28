@@ -1,68 +1,36 @@
 ---
-import PageHeader from '@/components/sections/PageHeader.astro';
 import ClientLogos from '@/components/sections/ClientLogos.astro';
+import HomeFacts from '@/components/sections/HomeFacts.astro';
+import HomeHero from '@/components/sections/HomeHero.astro';
 import HomeIntro from '@/components/sections/HomeIntro.astro';
 import ProductCards from '@/components/sections/ProductCards.astro';
 import ProjectStages from '@/components/sections/ProjectStages.astro';
 import QualityProof from '@/components/sections/QualityProof.astro';
-import ServiceBento from '@/components/sections/ServiceBento.astro';
+import ServiceStack from '@/components/sections/ServiceStack.astro';
 import SupportPanel from '@/components/sections/SupportPanel.astro';
-import Button from '@/components/ui/Button.astro';
-import Photo from '@/components/ui/Photo.astro';
-import heroDesktop from '@/assets/images/hero-home.webp';
-import heroMobile from '@/assets/images/hero-home-mobile.webp';
-import theatre from '@/assets/photos/theatre.webp';
-import { routes } from '@/config/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getServices } from '@/lib/services';
 
-// Modular theatres lead the home page. The rest keep their menu order.
-const services = await getServices('modular-operation-theatre');
+const services = await getServices();
 ---
 
 <BaseLayout
   title="Medical Gas Pipeline & Modular OT Company Kerala | Fenix"
   description="Fenix Health Technologies designs and installs medical gas pipeline systems, modular operation theatres and CSSD for hospitals in Kerala. Based in Kochi."
+  look="soft"
 >
-  <PageHeader
-    title="Medical gas pipelines and modular operation theatres for Kerala hospitals"
-    intro="We plan, install and maintain the systems behind safe patient care, from medical gas and modular OTs to CSSD and stainless steel furniture."
-    image={{ desktop: heroDesktop, mobile: heroMobile }}
-    entrance
-  >
-    <div class="motion-safe:animate-rise-in flex flex-wrap items-center gap-4 pt-2 motion-safe:[animation-delay:320ms]">
-      <Button href={routes.contact} variant="arrow">
-        Discuss a project
-      </Button>
-      <Button href={routes.services} variant="white">
-        View services
-      </Button>
-    </div>
-    <div
-      slot="foot"
-      class="motion-safe:animate-rise-in flex w-fit items-center gap-3.5 motion-safe:[animation-delay:650ms] rounded-md bg-white p-2.5 pr-3.5 lg:gap-5.5 lg:p-3 lg:pr-8.5"
-    >
-      <Photo
-        src={theatre}
-        sizes="(min-width: 1024px) 200px, 140px"
-        class="h-24 w-33 rounded-sm object-cover lg:h-35 lg:w-49"
-      />
-      <div>
-        <p class="font-heading text-brand text-[2.625rem] leading-[1.15] font-medium tracking-[-0.025em] lg:text-[2.9375rem]">
-          100<span class="text-azure">+</span>
-        </p>
-        <p class="text-small lg:text-body text-muted mt-0.5 max-w-[10.5em] lg:mt-1.5">
-          Projects delivered by our team members
-        </p>
-      </div>
-    </div>
-  </PageHeader>
+  <HomeHero title="Medical gas pipelines and modular operation theatres for hospitals" />
 
-  <ClientLogos />
-  <HomeIntro />
-  <ServiceBento services={services} />
-  <ProductCards />
-  <ProjectStages />
-  <QualityProof />
-  <SupportPanel />
+  {/* A white sheet with round corners that slides over the hero */}
+  <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
+    <HomeIntro>
+      <ClientLogos />
+    </HomeIntro>
+    <ServiceStack services={services} />
+    <HomeFacts />
+    <ProductCards />
+    <ProjectStages />
+    <QualityProof />
+    <SupportPanel />
+  </div>
 </BaseLayout>
