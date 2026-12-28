@@ -25,10 +25,7 @@ const tones = [
 {services.map(({ id, data: { card, panel, scope } }, index) => {
   const tone = tones[index % tones.length]!;
   return (
-    <section
-      id={id}
-      class:list={['-scroll-mt-32 lg:grid lg:grid-cols-2', tone.panel]}
-    >
+    <section id={id} class:list={['lg:grid lg:grid-cols-2', tone.panel]}>
       <div
         class:list={[
           'relative h-67.5 overflow-hidden sm:h-[56vw] lg:h-auto',

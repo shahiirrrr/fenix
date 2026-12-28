@@ -270,14 +270,15 @@
 
 @layer base {
   html {
-    /* Keeps linked sections clear of the fixed header. Do not add scroll-smooth:
-       ScrollTrigger cancels it on load, so links from other pages miss. */
-    @apply scroll-pt-32;
-  }
+    /* Do not add scroll-smooth: ScrollTrigger cancels it on load, so links from
+       other pages miss. */
 
-  /* The header of the soft look is not fixed */
-  html:has([data-look='soft']) {
-    scroll-padding-top: 0;
+    /* The header sits on top of the hero */
+    --header-height: 3.5rem;
+
+    @media (width >= 64rem) {
+      --header-height: clamp(3.75rem, 4.2vw, 5rem);
+    }
   }
 
   html:has(dialog[open]) {
@@ -313,24 +314,24 @@
   }
 
   /*
-   * The soft look: the header inside the hero, round buttons, rounder cards and
-   * lighter headings. Only the home page uses it, through the `look` prop of
-   * BaseLayout. To use it on every page, move these values to the tokens above.
+   * The soft look: round buttons, rounder cards and lighter headings. Only the
+   * home page uses it, through the `look` prop of BaseLayout. To use it on every
+   * page, move these values to the tokens above.
    */
   [data-look='soft'] {
     --radius-lg: clamp(1.75rem, 2.8vw, 3.25rem);
     --radius-control: 100px;
     --radius-control-inner: 100px;
-    /* The header sits on top of the hero */
-    --header-height: 3.5rem;
-
-    @media (width >= 64rem) {
-      --header-height: clamp(3.75rem, 4.2vw, 5rem);
-    }
 
     :is(h1, h2, h3) {
       font-weight: 400;
     }
+  }
+
+  /* The header and the menu have round buttons on every page */
+  [data-header],
+  [data-menu] {
+    --radius-control: 100px;
   }
 
   /* Dark areas set --focus-ring to white */
