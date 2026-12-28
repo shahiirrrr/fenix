@@ -17,7 +17,7 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: 'Manrope',
       cssVariable: '--font-manrope',
-      weights: [400, 500],
+      weights: [400, 500, 700],
       styles: ['normal'],
       subsets: ['latin'],
     },

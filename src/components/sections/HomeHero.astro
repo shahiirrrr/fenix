@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import light from '@/assets/images/hero-surgical-light.webp';
+import gasOutlets from '@/assets/images/hero-gas-outlets.webp';
+import oxygenOutlet from '@/assets/images/hero-oxygen-outlet.webp';
+import gasPlant from '@/assets/photos/gas-plant.webp';
 import Button from '@/components/ui/Button.astro';
 import { routes } from '@/config/navigation';
 import { photoQuality, photoWidths } from '@/lib/photos';
@@ -10,6 +12,27 @@ interface Props {
 }
 
 const { title } = Astro.props;
+
+const slides = [
+  {
+    name: 'gas outlets beside a hospital bed',
+    image: gasOutlets,
+    crop: 'object-[68%_50%] lg:object-[100%_62%]',
+    sizes: '(min-width: 1024px) 100vw, 180vw',
+  },
+  {
+    name: 'medical gas plant',
+    image: gasPlant,
+    crop: 'object-[60%_50%] lg:object-right',
+    sizes: '(min-width: 1024px) 115vw, 260vw',
+  },
+  {
+    name: 'oxygen outlet',
+    image: oxygenOutlet,
+    crop: 'object-[42%_50%] lg:object-[50%_34%]',
+    sizes: '(min-width: 1024px) 100vw, 180vw',
+  },
+];
 ---
 
 {/*
@@ -18,31 +41,73 @@ const { title } = Astro.props;
   Stays in place while the white page slides over it. Screens too short to show
   all of it scroll as normal.
 */}
-<section class="bg-night-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
-  {/* The surgical light fades into the blue on every open side */}
-  <div class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] lg:inset-0 lg:h-auto lg:mask-[linear-gradient(to_right,transparent_8%,black_52%)]">
-    <Image
-      src={light}
-      alt=""
-      widths={photoWidths(light)}
-      sizes="(min-width: 1024px) 100vw, 260vw"
-      format="webp"
-      quality={photoQuality}
-      loading="eager"
-      fetchpriority="high"
-      class="motion-safe:animate-settle size-full object-cover object-[92%_50%] lg:object-[100%_30%]"
-    />
-  </div>
+<section
+  data-hero-slider
+  class="group/hero bg-night-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0"
+>
+  {/* Each picture fades into the blue on every open side */}
+  {slides.map(({ image, crop, sizes }, index) => (
+    <div
+      data-hero-slide
+      data-active={index === 0 ? '' : undefined}
+      class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] opacity-0 transition-opacity duration-1200 data-active:opacity-100 motion-reduce:transition-none lg:inset-0 lg:h-auto lg:mask-[linear-gradient(to_right,transparent_8%,black_52%)]"
+    >
+      <Image
+        src={image}
+        alt=""
+        widths={photoWidths(image)}
+        sizes={sizes}
+        format="webp"
+        quality={photoQuality}
+        loading={index === 0 ? 'eager' : 'lazy'}
+        fetchpriority={index === 0 ? 'high' : 'low'}
+        class:list={[
+          'size-full object-cover',
+          crop,
+          index === 0 && 'motion-safe:animate-settle',
+        ]}
+      />
+      {/* The pictures are bright, and the header lies on them */}
+      <div class="from-shade via-shade/70 absolute inset-x-0 top-0 h-36 bg-linear-to-b to-transparent lg:h-48" />
+    </div>
+  ))}
   <div class="from-night absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t to-transparent"></div>
+  {/* Keeps the title readable where a picture is bright behind it */}
+  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-night)/78%),--alpha(var(--color-night)/52%)_45%,transparent)] lg:block" />
 
-  <div class="px-gutter mt-auto flex flex-col items-start pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
-    <h1 class="text-dawn max-w-[13.4em] text-[clamp(2rem,1.35rem+2.55vw,5.25rem)] leading-[1.12] tracking-[-0.032em]">
+  <div class="px-gutter mt-auto flex flex-col pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    <h1 class="text-dawn max-w-[16em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
       {title}
     </h1>
-    <div class="motion-safe:animate-rise-in mt-6 lg:mt-10">
+    <div class="motion-safe:animate-rise-in mt-6 flex items-center justify-between gap-4 lg:mt-10">
       <Button href={routes.services} variant="glass" size="small">
         View services
       </Button>
+      {/* Shown by the script, because the pictures only change with it */}
+      <div
+        data-hero-controls
+        role="group"
+        aria-label="Background pictures"
+        class="invisible flex gap-1.5"
+      >
+        {slides.map(({ name }) => (
+          <button
+            type="button"
+            data-hero-dot
+            aria-label={`Show the ${name}`}
+            class="group/dot flex h-10 w-8 cursor-pointer items-center lg:w-12"
+          >
+            <span class="block h-0.75 w-full overflow-hidden rounded-full bg-white/35 transition-colors group-hover/dot:bg-white/60">
+              <span class="group-aria-current/dot:motion-safe:animate-fill hidden size-full origin-left rounded-full bg-white group-aria-current/dot:block group-data-chosen/hero:animate-none!" />
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { initHeroSlider } from '@/scripts/hero-slider';
+  initHeroSlider();
+</script>

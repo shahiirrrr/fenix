@@ -22,47 +22,59 @@ const placeholders = [
 const count = clients.length || placeholders.length;
 ---
 
-{/* The row loops, so it holds a second copy. With reduced motion it shows once and stays still. */}
-<section aria-label="Clients" class="pt-9 lg:pt-[clamp(1.75rem,7dvh,5rem)]">
+{/*
+  A dark box with the title on the left and white logos moving through the rest of
+  it. The row loops, so it holds a second copy. With reduced motion it shows once
+  and stays still.
+*/}
+<section
+  aria-labelledby="clients-title"
+  class="pt-12 lg:pt-[clamp(2.75rem,7.6dvh,5rem)]"
+>
   <Container>
-    <div
-      class="-mx-gutter px-gutter flex overflow-x-auto [--marquee-duration:calc(var(--count)*3s)] [scrollbar-width:none] motion-safe:overflow-x-hidden lg:[--marquee-duration:calc(var(--count)*5s)]"
-      style={`--count: ${count}`}
-    >
-      {[false, true].map((isCopy) => (
-        <ul
-          aria-hidden={isCopy ? 'true' : undefined}
-          class:list={[
-            'motion-safe:animate-marquee flex min-w-screen shrink-0 items-center justify-around gap-8.5 pr-8.5 motion-reduce:min-w-full motion-reduce:justify-between motion-reduce:pr-0',
-            isCopy && 'motion-reduce:hidden',
-          ]}
-        >
-          {clients.map(({ name, logo }) => (
-            <li class="shrink-0">
-              <img
-                src={logo.src}
-                alt={name}
-                width={logo.width}
-                height={logo.height}
-                class="h-7 w-auto lg:h-8"
-              />
-            </li>
-          ))}
-          {clients.length === 0 &&
-            placeholders.map((icon) => (
-              <li class="text-title text-soft lg:font-heading lg:text-h4 flex shrink-0 items-center gap-2.25 whitespace-nowrap lg:gap-3 lg:font-medium">
+    <div class="bg-night flex flex-col gap-7 overflow-hidden rounded-[1.5rem] bg-[radial-gradient(70%_160%_at_0_0,var(--color-brand-bright),var(--color-brand)_45%,transparent)] py-7 text-white md:h-40 md:flex-row md:items-center md:gap-0 md:py-0 lg:h-[clamp(8.5rem,17.5dvh,14rem)]">
+      <h2
+        id="clients-title"
+        class="text-h3 shrink-0 px-6 md:w-[32%] md:pr-0 lg:w-[30%] lg:pl-[clamp(1.75rem,3.3vw,4rem)] lg:text-[clamp(2rem,3.1vw,4.25rem)] lg:leading-[1.12] lg:tracking-[-0.03em]"
+      >
+        Our valued <br class="hidden md:block" />
+        clients
+      </h2>
+      {/* The logos fade out at both ends */}
+      <div
+        class="flex min-w-0 overflow-x-auto [--marquee-duration:calc(var(--count)*4s)] mask-[linear-gradient(to_right,transparent,black_4rem,black_calc(100%-4rem),transparent)] [scrollbar-width:none] motion-safe:overflow-x-hidden motion-reduce:mask-none motion-reduce:pl-6 md:flex-1 lg:[--marquee-duration:calc(var(--count)*5s)]"
+        style={`--count: ${count}`}
+      >
+        {[false, true].map((isCopy) => (
+          <ul
+            aria-hidden={isCopy ? 'true' : undefined}
+            class:list={[
+              'motion-safe:animate-marquee flex min-w-full shrink-0 items-center justify-around gap-12 pr-12 lg:gap-[clamp(3rem,5.2vw,7rem)] lg:pr-[clamp(3rem,5.2vw,7rem)]',
+              isCopy && 'motion-reduce:hidden',
+            ]}
+          >
+            {/* Turns any logo white. It needs a transparent background. */}
+            {clients.map(({ name, logo }) => (
+              <li class="shrink-0">
                 <img
-                  src={icon.src}
-                  alt=""
-                  width={icon.width}
-                  height={icon.height}
-                  class="size-6.5 lg:size-8"
+                  src={logo.src}
+                  alt={name}
+                  width={logo.width}
+                  height={logo.height}
+                  class="h-9 w-auto brightness-0 invert lg:h-[clamp(2.25rem,3vw,3.75rem)]"
                 />
-                Client logo
               </li>
             ))}
-        </ul>
-      ))}
+            {clients.length === 0 &&
+              placeholders.map((Icon) => (
+                <li class="text-title lg:text-h4 flex shrink-0 items-center gap-3 whitespace-nowrap">
+                  <Icon aria-hidden="true" class="size-8 lg:size-9.5" />
+                  Client logo
+                </li>
+              ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </Container>
 </section>

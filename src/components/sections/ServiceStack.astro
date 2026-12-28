@@ -12,7 +12,8 @@ interface Props {
 const { services } = Astro.props;
 ---
 
-<section class="pt-12 lg:pt-16">
+{/* With the space under HomeIntro, this makes the gap below the client box as large as the one above it */}
+<section class="pt-4 lg:pt-[clamp(0.75rem,4.8dvh-0.8rem,2.2rem)]">
   <div class="px-gutter grid gap-y-4 lg:grid-cols-[42%_minmax(0,1fr)]">
     <h2 data-animate="rise" class="text-h2">
       Our services
