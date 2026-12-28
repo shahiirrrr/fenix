@@ -27,6 +27,7 @@ const crumbs = [
   <PageHeader
     title="Hospital infrastructure services"
     intro="From the gas plant in the basement to the lights in the theatre, one team plans it, builds it and looks after it."
+    entrance
   >
     {/* The edges fade into the backdrop */}
     <Image
@@ -38,11 +39,13 @@ const crumbs = [
       quality={photoQuality}
       loading="eager"
       fetchpriority="high"
-      class="absolute right-0 bottom-[3.5%] h-auto w-[156.25%] max-w-none mask-y-from-88% md:w-full lg:bottom-0 lg:w-[80%] lg:mask-t-from-91% lg:mask-b-from-100% lg:mask-l-from-66%"
+      class="motion-safe:animate-settle absolute right-0 bottom-[3.5%] [--settle-from:1.1] h-auto w-[156.25%] max-w-none mask-y-from-88% md:w-full lg:bottom-0 lg:w-[80%] lg:mask-t-from-91% lg:mask-b-from-100% lg:mask-l-from-66%"
     />
-    <Button href={routes.contact} variant="arrow" class="mt-2">
-      Discuss a project
-    </Button>
+    <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:320ms]">
+      <Button href={routes.contact} variant="arrow">
+        Discuss a project
+      </Button>
+    </div>
   </PageHeader>
   <ServiceIndex services={services} />
   <ServicePanels services={services} />

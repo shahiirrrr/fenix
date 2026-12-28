@@ -37,24 +37,42 @@ const tones = [
       >
         <Photo
           src={panel.image ?? card.image}
-          sizes="(min-width: 1024px) 88vw, 140vw"
-          class="absolute inset-x-0 top-[-6.5%] h-[113%] w-full object-cover"
+          sizes="(min-width: 1024px) 88vw, 150vw"
+          data-animate="drift"
+          data-distance="34"
+          data-settle
+          class="absolute inset-x-0 -top-9 h-[calc(100%+4.5rem)] w-full object-cover"
         />
       </div>
-      <div
-        data-animate="reveal"
-        class="px-gutter flex flex-col items-start justify-center gap-4 pt-8 pb-11 lg:min-h-[clamp(38.75rem,43vw,72rem)] lg:gap-6 lg:py-12 lg:pl-[5vw]"
-      >
-        <h2 class="text-h2 max-w-[8.4em]">{panel.title}</h2>
-        <p class:list={['text-lead max-w-[26em]', tone.text]}>{panel.text}</p>
-        <ul class="text-small lg:text-label grid w-full max-w-[36.5em] grid-cols-2 gap-x-4 gap-y-2.5 py-1 lg:gap-x-8 lg:gap-y-3 lg:font-medium">
+      <div class="px-gutter flex flex-col items-start justify-center gap-4 pt-8 pb-11 lg:min-h-[clamp(38.75rem,43vw,72rem)] lg:gap-6 lg:py-12 lg:pl-[5vw]">
+        <h2
+          data-animate="rise"
+          data-distance="60"
+          class="text-h2 max-w-[8.4em]"
+        >
+          {panel.title}
+        </h2>
+        <p
+          data-animate="rise"
+          data-distance="60"
+          class:list={['text-lead max-w-[26em]', tone.text]}
+        >
+          {panel.text}
+        </p>
+        <ul
+          data-animate="rise"
+          data-distance="60"
+          class="text-small lg:text-label grid w-full max-w-[36.5em] grid-cols-2 gap-x-4 gap-y-2.5 py-1 lg:gap-x-8 lg:gap-y-3 lg:font-medium"
+        >
           {scope.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
-        <Button href={serviceUrl(id)} variant={tone.button}>
-          See details <span class="sr-only">for {panel.title}</span>
-        </Button>
+        <div data-animate="rise" data-distance="60">
+          <Button href={serviceUrl(id)} variant={tone.button}>
+            See details <span class="sr-only">for {panel.title}</span>
+          </Button>
+        </div>
       </div>
     </section>
   );

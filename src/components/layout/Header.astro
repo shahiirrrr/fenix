@@ -18,6 +18,11 @@ const cta =
   path === routes.contact
     ? { label: 'Call us', href: site.phones[0].href }
     : { label: 'Discuss a project', href: routes.contact };
+// Pages with an opening animation
+const dropsIn =
+  path === routes.home ||
+  path === routes.about ||
+  path.startsWith(routes.services);
 ---
 
 {/*
@@ -32,8 +37,7 @@ const cta =
   data-scrolled={solid ? '' : undefined}
   class:list={[
     'group/header lg:inset-x-gutter data-scrolled:border-line absolute inset-x-4 top-3.5 z-40 flex h-16 items-center justify-between rounded-sm border border-white/28 bg-white/16 pr-2 pl-4 backdrop-blur-[13px] transition-[color,background-color,border-color,translate] [transition-duration:300ms,300ms,300ms,600ms] ease-in-out motion-reduce:transition-colors not-has-focus-visible:data-away:-translate-y-32.5 [--focus-ring:white] data-ready:fixed data-scrolled:bg-white/96 data-scrolled:[--focus-ring:var(--color-brand)] lg:top-7 lg:h-[clamp(5.25rem,5.833vw,6.5rem)] lg:rounded-md lg:pr-4 lg:pl-7',
-    (path === routes.home || path === routes.about) &&
-      'motion-safe:animate-drop-in',
+    dropsIn && 'motion-safe:animate-drop-in',
   ]}
 >
   <a

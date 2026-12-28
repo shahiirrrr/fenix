@@ -1,6 +1,7 @@
 import { drift } from './drift';
 import { grow } from './grow';
 import { gsap } from './helpers';
+import { markers } from './markers';
 import { reveal } from './reveal';
 import { rise } from './rise';
 import { slide } from './slide';
@@ -26,6 +27,7 @@ export function initEffects() {
       drift(factor);
       slide(factor);
       stages(factor);
+      markers();
       ticks();
       wipe();
     },

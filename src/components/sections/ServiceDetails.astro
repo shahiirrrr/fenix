@@ -26,7 +26,7 @@ const layout = [
       {details.map(({ title, text, image }, index) => {
         const place = layout[index % layout.length]!;
         return (
-          <div data-animate="reveal" class={place.item}>
+          <div data-animate="rise" data-distance="130" class={place.item}>
             <div
               class:list={[
                 'relative aspect-[35/26] overflow-hidden rounded-lg',
@@ -35,8 +35,10 @@ const layout = [
             >
               <Photo
                 src={image}
-                sizes="(min-width: 1024px) 82vw, 150vw"
-                class="absolute inset-x-0 top-[-5.5%] h-[111%] w-full object-cover"
+                sizes="(min-width: 1024px) 82vw, 160vw"
+                data-animate="drift"
+                data-distance="28"
+                class="absolute inset-x-0 -top-7.5 h-[calc(100%+3.75rem)] w-full object-cover"
               />
             </div>
             <h3 class="text-h3 mt-4 lg:mt-6">{title}</h3>

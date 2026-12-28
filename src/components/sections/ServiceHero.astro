@@ -31,7 +31,8 @@ const { title, text, button, narrow = false, image } = Astro.props;
       loading="eager"
       fetchpriority="high"
       class:list={[
-        'size-full object-cover object-[95%_50%]',
+        // From the top edge on small screens, so it never rises above the fade
+        'motion-safe:animate-settle size-full origin-top object-cover object-[95%_50%] lg:origin-center',
         narrow ? 'lg:object-[15%_50%] xl:object-center' : 'lg:object-center',
       ]}
     />
@@ -45,7 +46,7 @@ const { title, text, button, narrow = false, image } = Astro.props;
     <div class="flex flex-col items-start gap-4 pt-27 pb-[min(64vw,38svh)] lg:gap-6.5 lg:pt-[clamp(9rem,min(12.8vw,17svh),16rem)] lg:pb-20">
       <a
         href={routes.services}
-        class="group/back text-label flex items-center gap-2.5 font-medium underline-offset-4 hover:underline"
+        class="group/back motion-safe:animate-rise-in text-label flex items-center gap-2.5 font-medium underline-offset-4 hover:underline"
       >
         <Icon
           name="arrow-right"
@@ -56,10 +57,14 @@ const { title, text, button, narrow = false, image } = Astro.props;
       <h1 class:list={['text-display max-w-[6em]', narrow && 'lg:max-w-[5em]']}>
         {title}
       </h1>
-      <p class="text-lead max-w-[23em]">{text}</p>
-      <Button href={routes.contact} variant="arrow" class="mt-2">
-        {button}
-      </Button>
+      <p class="motion-safe:animate-rise-in text-lead max-w-[23em] motion-safe:[animation-delay:320ms]">
+        {text}
+      </p>
+      <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:480ms]">
+        <Button href={routes.contact} variant="arrow">
+          {button}
+        </Button>
+      </div>
     </div>
   </Container>
 </section>

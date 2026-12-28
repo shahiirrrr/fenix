@@ -9,10 +9,16 @@ const { title, items } = Astro.props;
 
 <section class="bg-brand py-18 text-white lg:py-25">
   <Container>
-    <h2 class="text-h2">{title}</h2>
+    <h2 data-animate="rise" class="text-h2">
+      {title}
+    </h2>
     <ol class="mt-6 grid gap-6.5 md:grid-cols-2 md:gap-x-6 md:gap-y-12 lg:mt-25 xl:grid-cols-4">
       {items.map(({ name, text }) => (
-        <li class="border-azure border-t-2 pt-4 lg:pt-6.5">
+        <li
+          data-animate="rise"
+          data-distance="90"
+          class="border-azure border-t-2 pt-4 lg:pt-6.5"
+        >
           <h3 class="text-h2">{name}</h3>
           <p class="text-sky mt-1.5 max-w-[19.5em] lg:mt-3 xl:max-w-[15.3em]">
             {text}

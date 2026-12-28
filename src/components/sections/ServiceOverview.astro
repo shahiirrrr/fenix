@@ -12,8 +12,13 @@ const { title } = Astro.props;
 <section class="py-18 lg:pt-32.5 lg:pb-42">
   <Container>
     <div class="grid gap-6 lg:grid-cols-[54.27%_minmax(0,1fr)] lg:gap-0">
-      <h2 class="text-h2 max-w-[8.2em]">{title}</h2>
-      <div class="text-lead text-muted [&_a]:text-brand max-w-[28em] space-y-6 lg:space-y-6.5 lg:pt-2 [&_a]:underline">
+      <h2 data-animate="rise" class="text-h2 max-w-[8.2em]">
+        {title}
+      </h2>
+      <div
+        data-animate="rise"
+        class="text-lead text-muted [&_a]:text-brand max-w-[28em] space-y-6 lg:space-y-6.5 lg:pt-2 [&_a]:underline"
+      >
         <slot />
       </div>
     </div>

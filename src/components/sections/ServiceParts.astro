@@ -23,6 +23,7 @@ const frames = {
 
 <section class="pb-4 lg:pb-23">
   <div
+    data-animate="markers"
     class:list={[
       'relative overflow-hidden',
       windows[focus],
@@ -53,17 +54,19 @@ const frames = {
                   y={`${spot[1]}%`}
                   class="overflow-visible"
                 >
-                  <g class="scale-73 lg:scale-100">
-                    <circle r="29" class="fill-white/45" />
-                    <circle r="22" class="fill-white" />
+                  <g data-marker>
+                    <g class="scale-73 lg:scale-100">
+                      <circle r="29" class="fill-white/45" />
+                      <circle r="22" class="fill-white" />
+                    </g>
+                    <text
+                      dy="0.35em"
+                      text-anchor="middle"
+                      class="fill-brand text-base font-medium"
+                    >
+                      {index + 1}
+                    </text>
                   </g>
-                  <text
-                    dy="0.35em"
-                    text-anchor="middle"
-                    class="fill-brand text-base font-medium"
-                  >
-                    {index + 1}
-                  </text>
                 </svg>
               ),
           )}
@@ -83,7 +86,11 @@ const frames = {
   <Container>
     <ol class="divide-line mt-2 divide-y lg:mt-14 lg:grid lg:grid-cols-4 lg:gap-10 lg:divide-y-0">
       {items.map(({ title: name, text }, index) => (
-        <li class="flex py-4.5 lg:flex-col lg:gap-3 lg:py-0">
+        <li
+          data-animate="rise"
+          data-distance="50"
+          class="flex py-4.5 lg:flex-col lg:gap-3 lg:py-0"
+        >
           {numbered && (
             <span
               aria-hidden="true"

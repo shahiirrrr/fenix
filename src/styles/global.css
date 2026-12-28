@@ -107,7 +107,7 @@
 
   @keyframes settle {
     from {
-      scale: 1.16;
+      scale: var(--settle-from, 1.16);
     }
   }
 }
