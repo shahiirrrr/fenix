@@ -72,10 +72,10 @@ const slides = [
   <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(46%_44%_at_88%_74%,--alpha(var(--color-black)/70%),--alpha(var(--color-black)/52%)_45%,transparent)] lg:block" />
 
   <div class="px-gutter mt-auto flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:gap-x-10 pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
-    {/* The company name is the large text. The title of the page is the small line, at the right from lg up. */}
+    {/* The company name is the large text, sized to stay on two lines. The title of the page is the small line, at the right from lg up. */}
     <p
       data-flight-name
-      class="not-noscript:motion-safe:animate-await font-heading max-w-[10em] text-[clamp(1.75rem,0.7rem+3.1vw,5.5rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase"
+      class="not-noscript:motion-safe:animate-await font-heading max-w-[17em] text-[clamp(1.125rem,min(6.1vw,0.7rem+3.1vw),5.5rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase"
     >
       {site.legalName}
     </p>
