@@ -333,9 +333,9 @@
   }
 
   /*
-   * The soft look: round buttons, rounder cards and lighter headings. Only the
-   * home page uses it, through the `look` prop of BaseLayout. To use it on every
-   * page, move these values to the tokens above.
+   * The soft look: round buttons, rounder cards and lighter headings. The home
+   * and about pages use it, through the `look` prop of BaseLayout. To use it on
+   * every page, move these values to the tokens above.
    */
   [data-look='soft'] {
     --radius-lg: clamp(1.75rem, 2.8vw, 3.25rem);

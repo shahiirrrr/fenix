@@ -5,42 +5,41 @@ import Photo from '@/components/ui/Photo.astro';
 import { routes } from '@/config/navigation';
 ---
 
-<section class="overflow-x-clip grid items-center gap-12 py-18 lg:grid-cols-2 lg:gap-0 lg:py-30">
-  <div class="px-gutter flex flex-col items-start gap-5.5 lg:gap-7.5 lg:pr-6">
-    <h2 data-animate="rise" data-distance="70" class="text-h2 max-w-[9.5em]">
-      Healthcare infrastructure specialists in Kochi
-    </h2>
-    <p
-      data-animate="rise"
-      data-distance="70"
-      class="text-lead text-muted max-w-[25em]"
-    >
-      We were set up to deliver medical gas pipelines, modular operation
-      theatres and stainless steel furniture as complete, turnkey projects.
-    </p>
-    <p
-      data-animate="rise"
-      data-distance="70"
-      class="text-lead text-muted max-w-[25em]"
-    >
-      Careful planning, advanced engineering and strict quality control go into
-      each one, because clinicians and patients depend on the result.
-    </p>
-    <div data-animate="rise" data-distance="70">
-      <Button href={routes.services}>See our services</Button>
-    </div>
-  </div>
-  {/* Runs to the right edge of the screen */}
+{/* The home page has its photo on the right, so this one is on the left */}
+<section class="px-gutter grid gap-8 pt-12 md:grid-cols-2 md:gap-10 lg:min-h-dvh lg:grid-cols-[52%_minmax(0,1fr)] lg:gap-[clamp(2.5rem,5vw,7rem)] lg:py-[clamp(2.25rem,7.4dvh,6rem)]">
   <div
-    data-animate="slide"
-    class="ml-gutter relative h-80 overflow-hidden rounded-l-lg sm:h-[62vw] lg:ml-0 lg:aspect-square lg:h-auto"
+    data-animate="rise"
+    data-distance="90"
+    class="relative order-last min-h-80 overflow-hidden rounded-lg md:order-first"
   >
     <Photo
       src={corridor}
-      sizes="(min-width: 1024px) 86vw, 160vw"
+      sizes="(min-width: 1024px) 80vw, 160vw"
       data-animate="drift"
-      data-distance="46"
-      class="absolute inset-x-0 -top-12 h-[calc(100%+6rem)] w-full object-cover lg:object-[52%_50%]"
+      class="absolute inset-x-0 -top-6 h-[calc(100%+3rem)] w-full object-cover object-[52%_50%]"
     />
+  </div>
+  <div class="flex flex-col gap-8 lg:justify-between lg:py-2">
+    <h2
+      data-animate="rise"
+      class="text-[clamp(2.125rem,1.3rem+3vw,6rem)] leading-[1.12] tracking-[-0.034em] lg:text-[clamp(2.125rem,min(1.1rem+2.35vw,3.5vw,7.4dvh),5rem)]"
+    >
+      Healthcare infrastructure specialists in Kochi
+    </h2>
+    <div class="text-lead text-muted flex max-w-[27em] flex-col items-start gap-4 lg:gap-5">
+      <p data-animate="rise">
+        We were set up to deliver medical gas pipelines, modular operation
+        theatres and stainless steel furniture as complete, turnkey projects.
+      </p>
+      <p data-animate="rise">
+        Careful planning, advanced engineering and strict quality control go
+        into each one, because clinicians and patients depend on the result.
+      </p>
+      <div data-animate="rise" class="mt-1 lg:mt-3">
+        <Button href={routes.services} size="small">
+          See our services
+        </Button>
+      </div>
+    </div>
   </div>
 </section>

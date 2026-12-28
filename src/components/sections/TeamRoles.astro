@@ -1,47 +1,74 @@
 ---
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
-import SectionHead from '@/components/ui/SectionHead.astro';
 
 // The design shows named people. Use them once the client sends names and
-// photos (see docs/client-questions.md).
+// photos (see docs/client-questions.md). Do not use the AI generated people
+// here, because they would look like real staff.
 const roles = [
-  {
-    icon: 'pencil-ruler',
-    title: 'Engineers',
-    text: 'More than 10 years of experience in healthcare construction.',
-  },
   {
     icon: 'wrench',
     title: 'Site technicians',
     text: 'Qualified staff who supervise the installation on site.',
+    tone: 'bg-sky',
   },
   {
     icon: 'headset',
     title: 'Support and field service',
     text: 'A dedicated team for preventive maintenance and repairs.',
+    tone: 'bg-ice',
   },
 ] as const;
+
+const tile =
+  'flex min-h-60 flex-col justify-between gap-8 rounded-lg p-6 lg:min-h-[clamp(20rem,27vw,36rem)] lg:p-[clamp(1.5rem,2.2vw,3rem)]';
 ---
 
-<section class="bg-ice py-18 lg:pt-27.5 lg:pb-31">
+<section class="pt-18 lg:pt-36">
   <Container>
-    <SectionHead
-      title="The people behind the work"
-      intro="Our team covers your project from the first survey to long-term support."
-    />
-    <ul class="mt-7 grid gap-3 md:grid-cols-3 lg:mt-17.5 lg:gap-5">
-      {roles.map(({ icon, title, text }) => (
-        <li
-          data-animate="rise"
-          data-distance="100"
-          class="bg-sky flex min-h-55 flex-col rounded-lg p-5.5 lg:min-h-[clamp(18rem,23.6vw,36rem)] lg:p-7"
+    <div class="lg:text-center">
+      <h2 data-animate="rise" class="text-h2">
+        The people behind the work
+      </h2>
+      <p
+        data-animate="rise"
+        class="text-lead text-muted mt-3 max-w-[26em] lg:mx-auto lg:mt-4 lg:max-w-none"
+      >
+        Our team covers your project from the first survey to long-term support.
+      </p>
+    </div>
+
+    <ul class="mt-9 grid gap-3 md:grid-cols-2 lg:mt-[clamp(2rem,5.5dvh,4rem)] lg:grid-cols-[42%_minmax(0,1fr)_minmax(0,1fr)] lg:gap-4">
+      <li
+        data-animate="rise"
+        data-distance="90"
+        class:list={[
+          tile,
+          'bg-night bg-[radial-gradient(90%_130%_at_0_0,var(--color-brand-bright),var(--color-brand)_45%,transparent)] text-white md:col-span-2 lg:col-span-1',
+        ]}
+      >
+        <p
+          aria-hidden="true"
+          class="font-heading text-[clamp(4.5rem,3rem+6.4vw,13rem)] leading-[0.9] tracking-[-0.05em]"
         >
-          <span class="text-brand flex size-12 items-center justify-center rounded-sm bg-white lg:size-14">
-            <Icon name={icon} class="size-6 lg:size-7" />
+          10+
+        </p>
+        <div>
+          <h3 class="text-h3">Engineers</h3>
+          <p class="text-lead text-sky mt-1.5 max-w-[22em]">
+            More than 10 years of experience in healthcare construction.
+          </p>
+        </div>
+      </li>
+      {roles.map(({ icon, title, text, tone }) => (
+        <li data-animate="rise" data-distance="90" class:list={[tile, tone]}>
+          <span class="text-brand flex size-14 items-center justify-center rounded-full bg-white lg:size-[clamp(3.5rem,4.6vw,5.5rem)]">
+            <Icon name={icon} class="size-6 lg:size-[42%]" />
           </span>
-          <h3 class="text-h3 mt-auto pt-8">{title}</h3>
-          <p class="text-muted mt-1.5 max-w-[20.5em] lg:mt-2">{text}</p>
+          <div>
+            <h3 class="text-h3">{title}</h3>
+            <p class="text-lead text-muted mt-1.5 max-w-[20em]">{text}</p>
+          </div>
         </li>
       ))}
     </ul>

@@ -1,12 +1,10 @@
 ---
-import heroDesktop from '@/assets/images/hero-about.webp';
-import heroMobile from '@/assets/images/hero-about-mobile.webp';
+import AboutHero from '@/components/sections/AboutHero.astro';
 import AboutIntro from '@/components/sections/AboutIntro.astro';
-import PageHeader from '@/components/sections/PageHeader.astro';
 import Reasons from '@/components/sections/Reasons.astro';
+import SupportPanel from '@/components/sections/SupportPanel.astro';
 import TeamRoles from '@/components/sections/TeamRoles.astro';
 import VisionMission from '@/components/sections/VisionMission.astro';
-import Button from '@/components/ui/Button.astro';
 import { routes } from '@/config/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '@/lib/schema';
@@ -21,23 +19,19 @@ const crumbs = [
   title="About Fenix Health Technologies | Kochi, Kerala"
   description="Meet Fenix Health Technologies, a Kochi company that plans, installs and supports medical gas pipelines, modular operation theatres and CSSD for hospitals."
   schema={[breadcrumbSchema(crumbs)]}
+  look="soft"
 >
-  <PageHeader
+  <AboutHero
     title="Raising the standard of patient care"
-    titleSize="display"
     intro="Fenix Health Technologies plans, builds and looks after the clinical spaces that hospitals rely on."
-    image={{ desktop: heroDesktop, mobile: heroMobile }}
-    entrance
-  >
-    <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:320ms]">
-      <Button href={routes.contact} variant="arrow">
-        Discuss a project
-      </Button>
-    </div>
-  </PageHeader>
+  />
 
-  <AboutIntro />
-  <VisionMission />
-  <Reasons />
-  <TeamRoles />
+  {/* A white sheet with round corners that slides over the hero */}
+  <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
+    <AboutIntro />
+    <VisionMission />
+    <Reasons />
+    <TeamRoles />
+    <SupportPanel />
+  </div>
 </BaseLayout>

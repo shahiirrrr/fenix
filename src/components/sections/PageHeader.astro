@@ -8,8 +8,6 @@ import type { Crumb } from '@/lib/schema';
 
 interface Props {
   title: string;
-  /** Long titles use `h2` unless this says otherwise, so they fit one screen. */
-  titleSize?: 'display' | 'h2';
   intro?: string;
   crumbs?: Crumb[];
   /** The backdrop of the `media` slot. `pale` has dark text. */
@@ -22,7 +20,6 @@ interface Props {
 
 const {
   title,
-  titleSize = title.length > 32 ? 'h2' : 'display',
   intro,
   crumbs,
   mediaTone = 'blue',
@@ -36,8 +33,9 @@ const isDark = Boolean(image) || (hasMedia && mediaTone === 'blue');
 
 const backdrops = { blue: 'bg-studio-gradient', pale: 'bg-pale-gradient' };
 
+// Long titles are smaller, so they fit one screen
 const titleClass =
-  titleSize === 'h2' ? 'text-h2 max-w-[14.9em]' : 'text-display max-w-[9.8em]';
+  title.length > 32 ? 'text-h2 max-w-[14.9em]' : 'text-display max-w-[9.8em]';
 
 const desktop =
   image &&
