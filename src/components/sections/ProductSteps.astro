@@ -15,17 +15,29 @@ const { title, image, steps } = Astro.props;
 <section class="py-18 lg:py-30">
   <Container>
     <div class="grid lg:grid-cols-[7fr_8fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-[8.5%]">
-      <h2 class="text-h2 lg:col-start-2 lg:row-start-2">{title}</h2>
-      <div class="relative mt-6.5 aspect-[35/34] overflow-hidden rounded-lg md:aspect-[16/11] lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:aspect-[28/33]">
+      <h2 data-animate="rise" class="text-h2 lg:col-start-2 lg:row-start-2">
+        {title}
+      </h2>
+      <div
+        data-animate="rise"
+        data-distance="120"
+        class="relative mt-6.5 aspect-[35/34] overflow-hidden rounded-lg md:aspect-[16/11] lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:aspect-[28/33]"
+      >
         <Photo
           src={image}
-          sizes="(min-width: 1024px) 50vw, 105vw"
-          class="absolute inset-x-0 top-[-4.5%] h-[109%] w-full object-cover"
+          sizes="(min-width: 1024px) 50vw, 112vw"
+          data-animate="drift"
+          data-distance="26"
+          class="absolute inset-x-0 -top-7 h-[calc(100%+3.5rem)] w-full object-cover"
         />
       </div>
       <ol class="mt-6.5 lg:col-start-2 lg:row-start-3 lg:mt-9">
         {steps.map(({ name, text }) => (
-          <li class="border-line border-t py-4 md:grid md:grid-cols-[31.25%_1fr] lg:py-6.5">
+          <li
+            data-animate="rise"
+            data-distance="50"
+            class="border-line border-t py-4 md:grid md:grid-cols-[31.25%_1fr] lg:py-6.5"
+          >
             <h3 class="text-h3 text-brand">{name}</h3>
             <p class="text-lead text-muted mt-1 max-w-[21.5em] md:mt-0">
               {text}

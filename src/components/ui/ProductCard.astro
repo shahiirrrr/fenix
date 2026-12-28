@@ -12,7 +12,7 @@ interface Props {
 const { name, text, image, href } = Astro.props;
 ---
 
-<li data-animate="reveal" class="group/card relative">
+<li data-animate="rise" data-distance="110" class="group/card relative">
   <div class="bg-product aspect-[169/190] w-full overflow-hidden rounded-md lg:aspect-[313/340] lg:rounded-lg">
     <Photo
       src={image}

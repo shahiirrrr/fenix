@@ -34,12 +34,12 @@ const shown = {
 };
 ---
 
-<section class="bg-ice relative flex flex-col-reverse lg:block lg:min-h-svh">
+<section class="bg-ice overflow-x-clip relative flex flex-col-reverse lg:block lg:min-h-svh">
   <Container>
     <div class="flex flex-col items-start gap-4 pt-6.5 pb-10 lg:w-[45%] lg:gap-6.5 lg:pt-[clamp(9.5rem,13.2vw,18rem)] lg:pb-20">
       <a
         href={routes.products}
-        class="group/back text-label text-brand flex items-center gap-2.5 font-medium underline-offset-4 hover:underline"
+        class="group/back motion-safe:animate-rise-in text-label text-brand flex items-center gap-2.5 font-medium underline-offset-4 hover:underline"
       >
         <Icon
           name="arrow-right"
@@ -48,14 +48,16 @@ const shown = {
         All products
       </a>
       <h1 class="text-display max-w-[5em]">{title}</h1>
-      <p class="text-lead text-muted max-w-[22.5em]">{text}</p>
-      <Button href={routes.contact} class="mt-2">
-        {button}
-      </Button>
+      <p class="motion-safe:animate-rise-in text-lead text-muted max-w-[22.5em] motion-safe:[animation-delay:320ms]">
+        {text}
+      </p>
+      <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:480ms]">
+        <Button href={routes.contact}>{button}</Button>
+      </div>
     </div>
   </Container>
 
-  <div class="group/gallery bg-pale relative isolate h-[min(110vw,62svh)] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52.8%]">
+  <div class="group/gallery motion-safe:animate-slide-in [--slide-from:120px] lg:[--slide-from:300px] bg-pale relative isolate h-[min(110vw,62svh)] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52.8%]">
     {/* The edges fade into the backdrop */}
     <Image
       src={front.image}

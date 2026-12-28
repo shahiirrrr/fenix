@@ -83,6 +83,9 @@
   --animate-drop-in: drop-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) 150ms backwards;
   --animate-settle: settle 3.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
+  --animate-slide-in: slide-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) 100ms
+    backwards;
+
   @keyframes rise-in {
     from {
       opacity: 0;
@@ -102,6 +105,13 @@
 
     70% {
       opacity: 1;
+    }
+  }
+
+  /* Set --slide-from on the element, and clip its section */
+  @keyframes slide-in {
+    from {
+      transform: translateX(var(--slide-from, 100px));
     }
   }
 
