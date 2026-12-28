@@ -29,11 +29,12 @@ export function initEffects() {
       drift(factor);
       slide(factor);
       stack();
-      stages(factor);
       markers();
       ticks();
       wipe();
       words();
+      // Hands back its clean-up, so keep it last
+      return stages(Boolean(conditions.desktop));
     },
   );
 }

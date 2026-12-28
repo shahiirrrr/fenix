@@ -1,61 +1,85 @@
 ---
-import engineer from '@/assets/photos/engineer.webp';
-import plans from '@/assets/photos/plans.webp';
-import service from '@/assets/photos/service.webp';
-import theatreWide from '@/assets/photos/theatre-wide.webp';
+import Design from '@/assets/illustrations/stage-design.svg';
+import Handover from '@/assets/illustrations/stage-handover.svg';
+import Install from '@/assets/illustrations/stage-install.svg';
+import Survey from '@/assets/illustrations/stage-survey.svg';
 import Container from '@/components/ui/Container.astro';
-import Photo from '@/components/ui/Photo.astro';
-import SectionHead from '@/components/ui/SectionHead.astro';
 
 const stages = [
   {
-    name: 'Survey',
-    text: 'We visit the site, analyse the load and check gaps against regulations.',
-    image: engineer,
-    position: 'object-[50%_28%]',
+    name: 'We visit',
+    text: 'We look around your site, work out the load and note anything that falls short of regulations.',
+    Drawing: Survey,
   },
   {
-    name: 'Design',
-    text: 'We draw layouts in AutoCAD, designed to HTM 02-01, NFPA 99 and NABH standards.',
-    image: plans,
+    name: 'We design',
+    text: 'We draw your layouts in AutoCAD, designed to HTM 02-01, NFPA 99 and NABH standards.',
+    Drawing: Design,
   },
   {
-    name: 'Install',
-    text: 'Qualified technicians supervise the work on site.',
-    image: service,
+    name: 'We install',
+    text: 'Our qualified technicians are on site to supervise the work.',
+    Drawing: Install,
   },
   {
-    name: 'Handover',
-    text: 'We test, arrange third-party inspection and hand over full documents.',
-    image: theatreWide,
+    name: 'We hand over',
+    text: 'We test everything, arrange a third-party inspection and give you the full documents.',
+    Drawing: Handover,
   },
 ];
+
+// Uncovers the inked layer from left to right. See src/scripts/animations.
+const inked =
+  '[clip-path:inset(0_calc(100%-var(--progress,1)*100%)_0_0)] motion-reduce:[clip-path:none]';
+const drawing = 'absolute inset-0 size-full';
 ---
 
-<section class="pt-18 lg:pt-36">
+<section class="pt-18 lg:pt-20">
   <Container>
-    <SectionHead
-      title="How a project runs"
-      intro="The same team stays responsible for your project through all four stages."
-      split
-    />
-    <ol class="mt-7.5 lg:mt-20">
-      {stages.map(({ name, text, image, position }) => (
-        <li
-          data-animate="stage"
-          class="border-line grid grid-cols-[1fr_auto] items-center gap-y-2.5 border-t py-5 lg:grid-cols-[50%_minmax(0,1fr)_15.25%]"
+    <div class="lg:flex lg:min-h-[max(38rem,calc(100dvh-5rem))] lg:flex-col lg:pb-[clamp(1.5rem,6dvh,4rem)]">
+      <div class="lg:text-center">
+        <h2 data-animate="rise" class="text-h2">
+          One team, from first visit to handover
+        </h2>
+        <p
+          data-animate="rise"
+          class="text-lead text-muted mt-3 max-w-[24em] lg:mx-auto lg:mt-4 lg:max-w-none"
         >
-          <h3 class="text-statement">{name}</h3>
-          <p class="text-lead text-muted order-last col-span-2 max-w-[20em] lg:order-none lg:col-span-1 lg:pr-6">
-            {text}
-          </p>
-          <Photo
-            src={image}
-            sizes="(min-width: 1024px) 18vw, 140px"
-            class={`aspect-[200/124] w-29 rounded-md object-cover lg:w-full ${position ?? ''}`}
-          />
-        </li>
-      ))}
-    </ol>
+          You work with the same people at every step, so you always know who to
+          ask.
+        </p>
+      </div>
+
+      <ol
+        data-animate="stages"
+        class="mt-9 grid gap-x-5 gap-y-11 sm:grid-cols-2 lg:my-auto lg:grid-cols-4 lg:pt-[clamp(2rem,5dvh,4rem)]"
+      >
+        {stages.map(({ name, text, Drawing }, index) => (
+          <li class="group/stage">
+            <div class="bg-ice relative aspect-square">
+              {/* A pale sketch with the inked drawing on top of it */}
+              <div class="absolute inset-x-[11%] top-[15%] bottom-[9%]">
+                <Drawing
+                  aria-hidden="true"
+                  class={`${drawing} text-[#c3d5ef]`}
+                />
+                <Drawing
+                  aria-hidden="true"
+                  class={`${drawing} text-brand ${inked}`}
+                />
+              </div>
+              <p
+                aria-hidden="true"
+                class="font-heading text-h4 text-brand group-data-pending/stage:text-soft absolute top-4 left-5 leading-none transition-colors duration-500 lg:top-5"
+              >
+                {index + 1}
+              </p>
+            </div>
+            <h3 class="text-h4 mt-5">{name}</h3>
+            <p class="text-muted mt-1.5 max-w-[22em] lg:pr-4">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </Container>
 </section>
