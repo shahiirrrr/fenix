@@ -257,6 +257,16 @@
     var(--color-night);
 }
 
+/* Shade at the top of a photo, so the white links in the header stay readable */
+@utility header-shade {
+  @apply pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-52 lg:block;
+  background: linear-gradient(
+    --alpha(var(--color-tint) / 72%),
+    --alpha(var(--color-tint) / 62%) 25%,
+    transparent
+  );
+}
+
 /* Large white text on dark blue that brightens from left to right */
 @utility text-dawn {
   @apply bg-linear-to-r from-[#a9bbe2] to-white to-55% bg-clip-text text-transparent;
