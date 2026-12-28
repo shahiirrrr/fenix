@@ -1,72 +1,78 @@
 ---
-import gasPipes from '@/assets/photos/gas-pipes.webp';
+import manifold from '@/assets/photos/cutout-manifold.webp';
 import plans from '@/assets/photos/plans.webp';
-import theatre from '@/assets/photos/theatre.webp';
 import Container from '@/components/ui/Container.astro';
 import Photo from '@/components/ui/Photo.astro';
 
-// Each photo is larger than the one before it
-const reasons = [
-  {
-    title: 'One accountable team',
-    text: 'You deal with a single source, from concept to commissioning.',
-    image: plans,
-    shape: 'aspect-[230/180] w-[65.7%] md:aspect-[424/230]',
-    sizes: '(min-width: 768px) 30vw, 60vw',
-  },
-  {
-    title: '100+ projects',
-    text: 'Medical gas and modular theatre projects delivered by our team members.',
-    image: theatre,
-    shape: 'aspect-[290/200] w-[82.9%] md:aspect-[424/340]',
-    sizes: '(min-width: 768px) 34vw, 78vw',
-  },
-  {
-    title: 'Safety designed in',
-    text: 'Full risk assessments and fail-safe design features.',
-    image: gasPipes,
-    shape: 'aspect-[350/220] w-full md:aspect-[424/480]',
-    sizes: '(min-width: 768px) 66vw, 114vw',
-  },
-];
+const pad = 'p-6 lg:p-[clamp(1.5rem,2.2vw,3rem)]';
 ---
 
-<section class="py-18 lg:py-30">
+<section class="pt-18 lg:pt-36">
   <Container>
-    <div class="relative md:pt-15">
-      <h2
+    <h2 data-animate="rise" class="text-h2 lg:text-center">
+      Why hospitals choose us
+    </h2>
+
+    <ul class="mt-9 grid gap-3 md:grid-cols-2 lg:mt-[clamp(2rem,5.5dvh,4rem)] lg:min-h-[clamp(36rem,44vw,58rem)] lg:grid-cols-[42%_minmax(0,1fr)] lg:grid-rows-2 lg:gap-4">
+      <li
         data-animate="rise"
-        class="text-h2 max-w-[6.9em] md:absolute md:top-0 md:left-0"
+        data-distance="90"
+        class:list={[
+          pad,
+          'bg-ice flex flex-col rounded-lg md:col-span-2 lg:col-span-1 lg:row-span-2',
+        ]}
       >
-        Why hospitals choose us
-      </h2>
-      <ul class="mt-7 grid gap-7 md:mt-0 md:grid-cols-3 md:grid-rows-[1fr_auto] md:gap-x-5 md:gap-y-5.5">
-        {reasons.map(({ title, text, image, shape, sizes }) => (
-          <li
-            data-animate="rise"
-            data-distance="140"
-            class="grid gap-3.5 md:row-span-2 md:grid-rows-subgrid"
-          >
-            <div
-              class:list={[
-                'relative overflow-hidden rounded-lg md:w-full md:self-end',
-                shape,
-              ]}
-            >
-              <Photo
-                src={image}
-                sizes={sizes}
-                data-animate="drift"
-                class="absolute inset-x-0 -top-6 h-[calc(100%+3rem)] w-full object-cover"
-              />
-            </div>
-            <div>
-              <h3 class="text-h3">{title}</h3>
-              <p class="text-muted mt-1 max-w-[20.5em] lg:mt-2">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+        <div class="relative min-h-64 flex-1 overflow-hidden rounded-md md:min-h-96 lg:min-h-0">
+          <Photo
+            src={plans}
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            class="absolute inset-0 size-full object-cover object-[50%_70%]"
+          />
+        </div>
+        <h3 class="text-h3 mt-5 lg:mt-7">One accountable team</h3>
+        <p class="text-lead text-muted mt-1.5 max-w-[24em]">
+          You deal with a single source, from concept to commissioning.
+        </p>
+      </li>
+
+      <li
+        data-animate="rise"
+        data-distance="90"
+        class:list={[
+          pad,
+          'bg-brand-gradient flex min-h-64 flex-col justify-between gap-6 rounded-lg text-white',
+        ]}
+      >
+        <h3 class="text-[clamp(4.5rem,3rem+6.4vw,13rem)] leading-[0.9] tracking-[-0.05em]">
+          100+ <span class="sr-only">projects</span>
+        </h3>
+        <p class="text-lead text-sky max-w-[21em]">
+          Medical gas and modular theatre projects delivered by our team
+          members.
+        </p>
+      </li>
+
+      <li
+        data-animate="rise"
+        data-distance="90"
+        class:list={[
+          pad,
+          'bg-sky relative flex min-h-80 flex-col justify-end overflow-hidden rounded-lg lg:min-h-0',
+        ]}
+      >
+        <Photo
+          src={manifold}
+          sizes="(min-width: 1024px) 26vw, 50vw"
+          class="absolute top-5 right-5 h-[56%] w-auto lg:top-auto lg:right-[6%] lg:bottom-[9%] lg:h-[56%] xl:h-[82%]"
+        />
+        <div class="relative">
+          <h3 class="text-h3">Safety designed in</h3>
+          <p class="text-lead text-muted mt-1.5 max-w-[15em]">
+            Full risk assessments and{' '}
+            <span class="whitespace-nowrap">fail-safe</span> design features.
+          </p>
+        </div>
+      </li>
+    </ul>
   </Container>
 </section>

@@ -1,0 +1,57 @@
+---
+import { getImage } from 'astro:assets';
+import desktopPhoto from '@/assets/images/hero-about.webp';
+import mobilePhoto from '@/assets/images/hero-about-mobile.webp';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/config/navigation';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+
+const [desktop, mobile] = await Promise.all(
+  [desktopPhoto, mobilePhoto].map((src) =>
+    getImage({ src, widths: photoWidths(src), quality: photoQuality }),
+  ),
+);
+---
+
+{/*
+  Works like the hero of the home page: it fills the screen, and the white page
+  slides over it. The extra --radius-lg is the part under the round corners.
+*/}
+<section class="bg-night relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+  <picture>
+    <source
+      media="(max-width: 47.99rem)"
+      srcset={mobile?.srcSet.attribute}
+      sizes="100vw"
+    />
+    <img
+      src={desktop?.src}
+      srcset={desktop?.srcSet.attribute}
+      sizes="100vw"
+      alt=""
+      fetchpriority="high"
+      class="motion-safe:animate-settle absolute inset-0 -z-10 size-full object-cover"
+    />
+  </picture>
+  <div class="header-shade"></div>
+  <div class="from-night via-night/70 absolute inset-x-0 bottom-0 -z-10 h-[78%] bg-linear-to-t via-38% to-transparent lg:h-[72%]"></div>
+
+  <div class="px-gutter mt-auto flex flex-col items-start pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    <h1 class="text-dawn max-w-[12em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
+      {title}
+    </h1>
+    <div class="motion-safe:animate-rise-in mt-3 flex w-full flex-col items-start gap-6 lg:mt-5 lg:flex-row lg:items-end lg:justify-between">
+      <p class="text-lead max-w-[28em] text-white/90">{intro}</p>
+      <Button href={routes.contact} variant="glass" size="small">
+        Discuss a project
+      </Button>
+    </div>
+  </div>
+</section>
