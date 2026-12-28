@@ -15,16 +15,8 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Sofia Sans Semi Condensed',
-      cssVariable: '--font-sofia-sans',
-      weights: [500],
-      styles: ['normal'],
-      subsets: ['latin'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'DM Sans',
-      cssVariable: '--font-dm-sans',
+      name: 'Manrope',
+      cssVariable: '--font-manrope',
       weights: [400, 500],
       styles: ['normal'],
       subsets: ['latin'],

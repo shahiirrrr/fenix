@@ -54,7 +54,12 @@ const { title, text, button, narrow = false, image } = Astro.props;
         />
         All services
       </a>
-      <h1 class:list={['text-display max-w-[6em]', narrow && 'lg:max-w-[5em]']}>
+      <h1
+        class:list={[
+          'text-display max-w-[6.9em]',
+          narrow && 'lg:max-w-[5.8em]',
+        ]}
+      >
         {title}
       </h1>
       <p class="motion-safe:animate-rise-in text-lead max-w-[23em] motion-safe:[animation-delay:320ms]">
