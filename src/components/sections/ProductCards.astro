@@ -1,75 +1,183 @@
 ---
-import autoclave from '@/assets/photos/product-autoclave.webp';
-import gas from '@/assets/photos/product-gas.webp';
-import steel from '@/assets/photos/product-steel.webp';
-import ArrowBadge from '@/components/ui/ArrowBadge.astro';
-import Button from '@/components/ui/Button.astro';
+import airPlant from '@/assets/photos/scene-air-plant.webp';
+import autoclave from '@/assets/photos/scene-autoclave.webp';
+import crashCart from '@/assets/photos/scene-crash-cart.webp';
+import manifold from '@/assets/photos/scene-manifold.webp';
+import storageRack from '@/assets/photos/scene-storage-rack.webp';
+import washer from '@/assets/photos/scene-washer.webp';
 import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Photo from '@/components/ui/Photo.astro';
-import { productUrl, routes } from '@/config/navigation';
+import { productRanges, productUrl, routes } from '@/config/navigation';
+import { products } from '@/lib/products';
 
-const products = [
+const slides = [
+  { product: products.airPlant, range: 'gas', image: airPlant },
+  { product: products.manifold, range: 'gas', image: manifold },
+  { product: products.autoclave, range: 'sterilisation', image: autoclave },
   {
-    title: 'Medical gas equipment',
-    text: 'Manifolds, zone valves, gas alarms, terminal units, air and vacuum plants',
-    image: gas,
-    href: productUrl('gas'),
+    product: products.washerDisinfector,
+    range: 'sterilisation',
+    image: washer,
   },
-  {
-    title: 'Sterilisation equipment',
-    text: 'HPHV autoclaves, washer disinfectors, ultrasonic cleaners, drying cabinets',
-    image: autoclave,
-    href: productUrl('sterilisation'),
-  },
-  {
-    title: 'Stainless steel furniture',
-    text: 'Wash tables, theatre trolleys, crash carts, storage and pharmacy racks',
-    image: steel,
-    href: productUrl('steel'),
-  },
-];
+  { product: products.crashCart, range: 'steel', image: crashCart },
+  { product: products.storageRack, range: 'steel', image: storageRack },
+] as const;
+
+/** Shown under the counter while a product of that range is in front. */
+const notes = {
+  gas: 'Plant, valves and outlets for medical gas pipeline systems.',
+  sterilisation:
+    'Equipment for sterile supply departments, from washing to storage.',
+  steel: 'Hygienic furniture for theatres, CSSD, pharmacy and patient rooms.',
+};
+const total = String(slides.length).padStart(2, '0');
+
+const slideClass =
+  'group/card relative isolate flex h-[min(27rem,72svh)] w-[82%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-lg p-5.5 text-white sm:w-[46%] lg:h-auto lg:w-[calc((100%-1.25rem)/2)] lg:p-[clamp(1.5rem,2vw,2.5rem)]';
+const linkClass =
+  'after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-white';
+const arrowClass =
+  'flex size-13 cursor-pointer items-center justify-center rounded-control transition-[color,background-color,opacity] aria-disabled:cursor-default aria-disabled:opacity-35 lg:size-[clamp(3.25rem,4vw,4.5rem)]';
 ---
 
-<section id="products" class="pt-18 lg:pt-36">
+<section id="products" class="pt-18 lg:pt-20">
   <Container>
-    <div class="flex flex-wrap items-start justify-between gap-y-7.5 lg:gap-y-12">
-      <h2 data-animate="rise" class="text-h2 w-full lg:w-auto">
-        Products we supply
-      </h2>
-      <div data-animate="rise" class="order-last lg:order-none lg:mt-2">
-        <Button href={routes.contact}>Request product details</Button>
+    <div
+      data-slider
+      class="lg:flex lg:min-h-[max(38rem,calc(100dvh-5rem))] lg:flex-col lg:pb-[clamp(1.5rem,6dvh,4rem)]"
+    >
+      {/* The columns match the cards below, so the intro starts at the second */}
+      <div class="grid gap-y-5 lg:grid-cols-[30%_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-5">
+        <div data-animate="rise" class="lg:col-span-2">
+          <h2 class="text-h2">
+            Equipment we supply, <br class="hidden sm:block" />
+            install and service
+          </h2>
+        </div>
+        <p
+          data-animate="rise"
+          class="text-lead text-muted max-w-[24em] lg:pt-2"
+        >
+          Medical gas equipment, sterilisation equipment and stainless steel
+          furniture for hospitals.
+        </p>
       </div>
-      {/* Swipes sideways on small screens */}
-      <ul class="-mx-gutter px-gutter scroll-px-gutter flex w-screen snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto lg:mx-0 lg:grid lg:w-full lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
-        {products.map(({ title, text, image, href }) => (
-          <li
-            data-animate="rise"
-            data-distance="130"
-            class="group/card bg-product relative flex w-75 shrink-0 snap-start flex-col overflow-hidden rounded-lg lg:w-auto"
-          >
-            <h3 class="text-h3 max-w-[8.6em] p-5.5 pb-0 lg:p-7 lg:pb-0">
-              <a
-                href={href}
-                class="after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4"
-              >
-                {title}
-              </a>
-            </h3>
-            <div class="before:from-product after:from-product relative mt-6 before:absolute before:inset-x-0 before:-top-px before:z-1 before:h-15 before:bg-linear-to-b after:absolute after:inset-x-0 after:-bottom-px after:h-15 after:bg-linear-to-t lg:mt-9">
-              <Photo
-                src={image}
-                data-animate="grow"
-                sizes="(min-width: 1024px) 34vw, 340px"
-                class="aspect-4/3 w-full object-cover transition-[scale] duration-500 group-hover/card:scale-103 motion-reduce:transition-none"
-              />
-            </div>
-            <p class="text-muted mt-auto max-w-[23em] p-5.5 pt-6 lg:p-7 lg:pt-18">
-              {text}
+
+      <div class="mt-8 flex flex-col gap-6 lg:mt-[clamp(1.75rem,5dvh,3.5rem)] lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[30%_minmax(0,1fr)] lg:gap-5">
+        <div
+          data-slider-controls
+          class="invisible order-last flex items-end justify-between gap-6 lg:order-none lg:flex-col lg:items-start"
+        >
+          <div>
+            <p class="font-heading text-brand text-[3.5rem] leading-none tracking-[-0.05em] lg:text-[clamp(4.5rem,6.4vw,8rem)]">
+              <span data-slider-count class="tabular-nums">
+                01
+              </span>
+              <span class="text-soft text-[0.42em] tracking-[-0.02em]">
+                /{total}
+              </span>
             </p>
-            <ArrowBadge />
-          </li>
-        ))}
-      </ul>
+            {/* All notes share one place, and only the active one shows */}
+            <div class="mt-3 hidden lg:mt-5 lg:grid">
+              {Object.entries(notes).map(([range, note]) => (
+                <p
+                  data-slider-note={range}
+                  class="text-muted invisible col-start-1 row-start-1 max-w-[17em] opacity-0 transition-[opacity,visibility] duration-300 data-active:visible data-active:opacity-100"
+                >
+                  {note}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div class="flex gap-2.5">
+            <button
+              type="button"
+              data-slider-previous
+              aria-label="Previous product"
+              class:list={[
+                arrowClass,
+                'bg-ice text-brand not-aria-disabled:hover:bg-sky',
+              ]}
+            >
+              <Icon name="arrow-right" class="size-5 rotate-180" />
+            </button>
+            <button
+              type="button"
+              data-slider-next
+              aria-label="Next product"
+              class:list={[
+                arrowClass,
+                'bg-brand not-aria-disabled:hover:bg-ink text-white',
+              ]}
+            >
+              <Icon name="arrow-right" class="size-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Runs to the edge of the screen, so the next card shows a little */}
+        <div data-animate="rise" class="-mx-gutter min-w-0 lg:ml-0 lg:flex">
+          <ul
+            data-slider-track
+            class="px-gutter scroll-px-gutter relative flex w-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:scroll-pl-0 lg:gap-5 lg:pl-0"
+          >
+            {slides.map(({ product, range, image }) => (
+              <li data-slide={range} class={slideClass}>
+                <Photo
+                  src={image}
+                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw"
+                  class="absolute inset-0 -z-2 size-full object-cover object-top transition-[scale] duration-700 group-hover/card:scale-104 motion-reduce:transition-none"
+                />
+                {/* The photo melts into dark blue behind the text */}
+                <div class="absolute inset-x-0 bottom-0 -z-1 h-1/2 mask-[linear-gradient(to_top,#000_40%,transparent)] backdrop-blur-lg" />
+                <div class="from-shade/90 via-shade/55 absolute inset-x-0 bottom-0 -z-1 h-1/2 bg-linear-to-t via-45% to-transparent" />
+                <p class="text-small text-ink w-fit rounded-control bg-white/80 px-4 py-1.5 backdrop-blur-md">
+                  {productRanges[range].label}
+                </p>
+                <div>
+                  <h3 class="text-h4">
+                    <a
+                      href={
+                        'href' in product ? product.href : productUrl(range)
+                      }
+                      class={linkClass}
+                    >
+                      {product.name}
+                    </a>
+                  </h3>
+                  <p class="mt-1.5 text-white/85">{product.text}</p>
+                </div>
+              </li>
+            ))}
+            {/* Sits beside the last product, so the counter can reach it */}
+            <li class:list={[slideClass, 'bg-brand-gradient']}>
+              <span class="text-brand flex size-13 items-center justify-center self-end rounded-control bg-white">
+                <Icon
+                  name="arrow-right"
+                  class="size-5 transition-transform group-hover/card:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </span>
+              <div>
+                <h3 class="text-h4">
+                  <a href={routes.products} class={linkClass}>
+                    View all products
+                  </a>
+                </h3>
+                <p class="mt-1.5 text-white/85">
+                  Terminal units, vacuum plants, drying cabinets, wash tables
+                  and more
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </Container>
 </section>
+
+<script>
+  import { initSliders } from '@/scripts/slider';
+  initSliders();
+</script>
