@@ -21,70 +21,72 @@ const frames = {
 };
 ---
 
-<section class="pb-4 lg:pb-23">
-  <div
-    data-animate="markers"
-    class:list={[
-      'relative overflow-hidden',
-      windows[focus],
-      showTitle ? 'lg:aspect-[144/77]' : 'lg:aspect-[36/17]',
-    ]}
-  >
+<section>
+  <div class="px-3 lg:px-5">
     <div
+      data-animate="markers"
       class:list={[
-        'absolute aspect-video h-full lg:inset-x-0 lg:top-1/2 lg:h-auto lg:-translate-y-1/2',
-        frames[focus],
+        'relative overflow-hidden rounded-lg',
+        windows[focus],
+        showTitle ? 'lg:aspect-[144/77]' : 'lg:aspect-[36/17]',
       ]}
     >
-      <Photo
-        src={image}
-        sizes={focus === 'all' ? '100vw' : '(min-width: 1024px) 100vw, 156vw'}
-        class="size-full object-cover"
-      />
-      {numbered && (
-        <svg
-          aria-hidden="true"
-          class="absolute inset-0 size-full overflow-visible"
-        >
-          {items.map(
-            ({ spot }, index) =>
-              spot && (
-                <svg
-                  x={`${spot[0]}%`}
-                  y={`${spot[1]}%`}
-                  class="overflow-visible"
-                >
-                  <g data-marker>
-                    <g class="scale-73 lg:scale-100">
-                      <circle r="29" class="fill-white/45" />
-                      <circle r="22" class="fill-white" />
+      <div
+        class:list={[
+          'absolute aspect-video h-full lg:inset-x-0 lg:top-1/2 lg:h-auto lg:-translate-y-1/2',
+          frames[focus],
+        ]}
+      >
+        <Photo
+          src={image}
+          sizes={focus === 'all' ? '100vw' : '(min-width: 1024px) 100vw, 156vw'}
+          class="size-full object-cover"
+        />
+        {numbered && (
+          <svg
+            aria-hidden="true"
+            class="absolute inset-0 size-full overflow-visible"
+          >
+            {items.map(
+              ({ spot }, index) =>
+                spot && (
+                  <svg
+                    x={`${spot[0]}%`}
+                    y={`${spot[1]}%`}
+                    class="overflow-visible"
+                  >
+                    <g data-marker>
+                      <g class="scale-73 lg:scale-100">
+                        <circle r="29" class="fill-white/45" />
+                        <circle r="22" class="fill-white" />
+                      </g>
+                      <text
+                        dy="0.35em"
+                        text-anchor="middle"
+                        class="fill-brand text-base font-medium"
+                      >
+                        {index + 1}
+                      </text>
                     </g>
-                    <text
-                      dy="0.35em"
-                      text-anchor="middle"
-                      class="fill-brand text-base font-medium"
-                    >
-                      {index + 1}
-                    </text>
-                  </g>
-                </svg>
-              ),
-          )}
-        </svg>
-      )}
+                  </svg>
+                ),
+            )}
+          </svg>
+        )}
+      </div>
+      <h2
+        class:list={[
+          'sr-only',
+          showTitle &&
+            'lg:not-sr-only lg:text-h2 lg:absolute lg:left-[calc(var(--spacing-gutter)-1.25rem)] lg:top-[12%] lg:max-w-[5.8em] xl:max-w-[7.6em] lg:text-white',
+        ]}
+      >
+        {title}
+      </h2>
     </div>
-    <h2
-      class:list={[
-        'sr-only',
-        showTitle &&
-          'lg:not-sr-only lg:text-h2 lg:left-gutter lg:absolute lg:top-[12%] lg:max-w-[5.8em] xl:max-w-[7.6em] lg:text-white',
-      ]}
-    >
-      {title}
-    </h2>
   </div>
   <Container>
-    <ol class="divide-line mt-2 divide-y lg:mt-14 lg:grid lg:grid-cols-4 lg:gap-10 lg:divide-y-0">
+    <ol class="divide-line mt-3 divide-y lg:mt-12 lg:grid lg:grid-cols-4 lg:gap-10 lg:divide-y-0">
       {items.map(({ title: name, text }, index) => (
         <li
           data-animate="rise"
@@ -94,7 +96,7 @@ const frames = {
           {numbered && (
             <span
               aria-hidden="true"
-              class="font-heading text-h4 lg:text-h3 text-azure w-10.5 shrink-0 font-medium"
+              class="font-heading text-h4 lg:text-h3 text-brand w-10.5 shrink-0"
             >
               {index + 1}
             </span>

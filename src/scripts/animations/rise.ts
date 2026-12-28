@@ -19,10 +19,18 @@ export function rise(factor: number) {
   ScrollTrigger.batch(targets, {
     interval: 0.05,
     once: true,
-    // Measured from where the element will end up. clamp() keeps the last
-    // elements of the page within reach.
-    start: (self) =>
-      `clamp(top-=${self.trigger ? distance(self.trigger) : 0} ${START})`,
+    start: ({ trigger }) => {
+      if (!trigger) return 0;
+      // Measured from where the element will end up
+      const top =
+        trigger.getBoundingClientRect().top +
+        window.scrollY -
+        distance(trigger);
+      const start = top - window.innerHeight * (parseFloat(START) / 100);
+      // Keeps the last elements within reach. The 2px are for page heights
+      // that are not whole numbers, where the very end is never reached.
+      return Math.max(0, Math.min(start, ScrollTrigger.maxScroll(window) - 2));
+    },
     onEnter: (batch) => {
       // After a jump to a section, everything above it is simply shown
       const passed = batch.filter(

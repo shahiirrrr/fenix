@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import building from '@/assets/images/hero-services.webp';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/config/navigation';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+---
+
+{/*
+  Works like the heroes of the home and about pages: it fills the screen, and the
+  white page slides over it. The extra --radius-lg is the part under the round corners.
+*/}
+<section class="bg-studio-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+  {/* The edges fade into the backdrop. On phones and upright tablets the picture sits above the text. */}
+  <Image
+    src={building}
+    alt=""
+    widths={photoWidths(building)}
+    quality={photoQuality}
+    loading="eager"
+    fetchpriority="high"
+    sizes="(min-width: 1024px) and (orientation: landscape) 88vw, (min-width: 768px) 125vw, 157vw"
+    class="motion-safe:animate-settle absolute top-[9%] right-0 -z-10 h-auto w-[156%] max-w-none mask-y-from-88% [--settle-from:1.1] md:w-[125%] lg:landscape:top-[5%] lg:landscape:w-[88%] lg:landscape:mask-y-from-91% lg:landscape:mask-l-from-66%"
+  />
+  <div class="header-shade"></div>
+  {/* Dark under the text, clear over the building */}
+  <div class="from-night via-night/75 absolute inset-x-0 bottom-0 -z-10 h-[72%] bg-linear-to-t via-45% to-transparent lg:landscape:hidden"></div>
+  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(75%_105%_at_0%_100%,var(--color-night),--alpha(var(--color-night)/72%)_38%,transparent)] lg:landscape:block"></div>
+
+  <div class="px-gutter mt-auto flex flex-col items-start pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    <h1 class="text-dawn max-w-[9.5em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
+      {title}
+    </h1>
+    <div class="motion-safe:animate-rise-in mt-3 flex flex-col items-start gap-6 lg:mt-5 lg:gap-8">
+      <p class="text-lead max-w-[23em] text-white/90">{intro}</p>
+      <Button href={routes.contact} variant="glass" size="small">
+        Discuss a project
+      </Button>
+    </div>
+  </div>
+</section>
