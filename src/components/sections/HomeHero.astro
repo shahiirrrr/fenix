@@ -43,14 +43,14 @@ const slides = [
 */}
 <section
   data-hero-slider
-  class="group/hero bg-night-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0"
+  class="group/hero bg-neutral-950 relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0"
 >
-  {/* Each picture fades into the blue on every open side */}
+  {/* On phones each picture fades into the dark area behind the title */}
   {slides.map(({ image, crop, sizes }, index) => (
     <div
       data-hero-slide
       data-active={index === 0 ? '' : undefined}
-      class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] opacity-0 transition-opacity duration-1200 data-active:opacity-100 motion-reduce:transition-none lg:inset-0 lg:h-auto lg:mask-[linear-gradient(to_right,transparent_8%,black_52%)]"
+      class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] opacity-0 transition-opacity duration-1200 data-active:opacity-100 motion-reduce:transition-none lg:inset-0 lg:h-auto lg:mask-none"
     >
       <Image
         src={image}
@@ -68,12 +68,12 @@ const slides = [
         ]}
       />
       {/* The pictures are bright, and the header lies on them */}
-      <div class="from-shade via-shade/70 absolute inset-x-0 top-0 h-36 bg-linear-to-b to-transparent lg:h-48" />
+      <div class="absolute inset-x-0 top-0 h-36 bg-linear-to-b from-black/70 via-black/40 to-transparent lg:h-48" />
     </div>
   ))}
-  <div class="from-night absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-neutral-950 to-transparent lg:from-black/70"></div>
   {/* Keeps the title readable where a picture is bright behind it */}
-  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-night)/78%),--alpha(var(--color-night)/52%)_45%,transparent)] lg:block" />
+  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-black)/65%),--alpha(var(--color-black)/45%)_45%,transparent)] lg:block" />
 
   <div class="px-gutter mt-auto flex flex-col pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
     <h1 class="text-dawn max-w-[16em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">

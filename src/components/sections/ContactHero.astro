@@ -2,7 +2,8 @@
 import { getImage } from 'astro:assets';
 import heroDesktop from '@/assets/images/hero-home.webp';
 import heroMobile from '@/assets/images/hero-home-mobile.webp';
-import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/config/site';
 import { photoQuality, photoWidths } from '@/lib/photos';
 
@@ -14,9 +15,9 @@ interface Props {
 const { title, intro } = Astro.props;
 const [phone] = site.phones;
 const direct = [
-  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'Phone', value: phone.display, href: phone.href },
-];
+  { icon: 'phone', text: phone.display, href: phone.href },
+  { icon: 'mail', text: site.email, href: `mailto:${site.email}` },
+] as const;
 
 const [desktop, mobile] = await Promise.all(
   [heroDesktop, heroMobile].map((src) =>
@@ -25,10 +26,15 @@ const [desktop, mobile] = await Promise.all(
 );
 ---
 
-{/* The default slot is the white card, normally the enquiry form */}
-<section class="bg-ice relative isolate text-white [--focus-ring:white] lg:min-h-svh">
-  {/* Up to 1024px the photo fades into the pale page behind the form */}
-  <div class="absolute inset-x-0 top-0 -z-10 h-211 max-h-full overflow-hidden lg:h-full">
+{/*
+  The default slot is the white card, normally the enquiry form. The white page
+  below overlaps the hero, but the hero scrolls away as normal: the form can be
+  taller than the screen, so a fixed hero would hide its button. The extra
+  --radius-lg is the part under the round corners.
+*/}
+<section class="bg-night relative isolate overflow-clip text-white [--focus-ring:white]">
+  {/* Up to 1024px the photo fades into dark blue behind the form */}
+  <div class="absolute inset-x-0 top-0 -z-10 h-180 lg:h-full">
     <picture>
       <source
         media="(max-width: 47.99rem)"
@@ -38,46 +44,38 @@ const [desktop, mobile] = await Promise.all(
       <img
         src={desktop.src}
         srcset={desktop.srcSet.attribute || undefined}
-        sizes="(min-width: 1024px) 100vw, 1500px"
+        sizes="(min-width: 1024px) max(100vw, 178vh), 1280px"
         alt=""
         fetchpriority="high"
-        class="motion-safe:animate-settle absolute inset-x-0 top-0 h-211 w-full object-cover lg:h-full"
+        class="motion-safe:animate-settle absolute inset-0 size-full object-cover object-[70%_50%]"
       />
     </picture>
-    <div class="from-tint/75 via-tint/55 to-tint/0 absolute inset-x-0 top-0 h-211 bg-linear-to-b via-38% to-72% lg:hidden" />
-    <div class="from-ice to-ice/0 absolute inset-x-0 -bottom-px h-[28%] bg-linear-to-t lg:hidden" />
-    <div class="from-tint/75 via-tint/55 to-tint/10 absolute inset-0 hidden bg-linear-to-r via-40% to-75% lg:block" />
-    {/* Keeps the email and phone readable over the pale floor */}
-    <div class="from-tint/60 to-tint/0 absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t lg:block" />
+    <div class="from-night via-night/80 to-night/10 absolute inset-0 bg-linear-to-t via-45% lg:hidden"></div>
+    <div class="absolute inset-0 hidden bg-[radial-gradient(82%_120%_at_0%_100%,var(--color-night),--alpha(var(--color-night)/80%)_42%,transparent)] lg:block"></div>
   </div>
-  <div class="header-shade" />
+  <div class="header-shade"></div>
 
-  <Container>
-    <div class="grid gap-7.5 pt-27 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_clamp(29.5rem,41.67vw,56rem)] lg:gap-6 lg:pt-[clamp(8.5rem,9.45vw,10.5rem)] lg:pb-11">
-      <div class="flex flex-col items-start gap-4 lg:gap-6.5 lg:pt-[clamp(2rem,3.33vw,5rem)]">
-        <h1 class="text-display max-w-[6.4em]">{title}</h1>
-        <p class="motion-safe:animate-rise-in text-lead max-w-[25em]">
-          {intro}
-        </p>
-        <ul class="motion-safe:animate-rise-in motion-safe:[animation-delay:320ms] mt-auto hidden flex-wrap gap-x-14 gap-y-5 pb-5 lg:flex">
-          {direct.map(({ label, value, href }) => (
-            <li>
-              <a
-                href={href}
-                class="block space-y-1.5 underline-offset-4 hover:underline"
-              >
-                <span class="text-small block">{label}</span>
-                <span class="font-heading text-h4 block font-medium">
-                  {value}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="text-ink -mx-1 self-start [--focus-ring:var(--color-brand)] lg:mx-0">
-        <slot />
-      </div>
+  <div class="px-gutter grid gap-9 pt-[calc(var(--header-height)+7rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:min-h-[calc(100dvh+var(--radius-lg))] lg:grid-cols-[minmax(0,1fr)_clamp(29.5rem,41.67vw,56rem)] lg:gap-10 lg:pt-[calc(var(--header-height)+2.5rem)] lg:pb-[calc(var(--radius-lg)+2.5rem)]">
+    <div class="flex flex-col items-start lg:justify-end lg:pb-8">
+      <h1 class="text-dawn max-w-[9.5em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
+        {title}
+      </h1>
+      <p class="motion-safe:animate-rise-in text-lead mt-3 max-w-[25em] text-white/90 lg:mt-5">
+        {intro}
+      </p>
+      <ul class="motion-safe:animate-rise-in mt-6 flex flex-wrap gap-2.5 motion-safe:[animation-delay:320ms] lg:mt-8">
+        {direct.map(({ icon, text, href }) => (
+          <li>
+            <Button href={href} variant="glass" size="small" class="gap-2.5">
+              <Icon name={icon} class="size-4.5" />
+              {text}
+            </Button>
+          </li>
+        ))}
+      </ul>
     </div>
-  </Container>
+    <div class="text-ink -mx-2 [--focus-ring:var(--color-brand)] lg:mx-0 lg:self-center">
+      <slot />
+    </div>
+  </div>
 </section>

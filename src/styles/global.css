@@ -248,24 +248,6 @@
   background: linear-gradient(#cbe6fb, #d3ecfd 60%, #cfe9fb);
 }
 
-/* Dark blue with light falling in from the top left */
-@utility bg-night-gradient {
-  background:
-    radial-gradient(
-      58% 78% at 0% 0%,
-      rgb(112 152 236 / 80%),
-      rgb(64 110 218 / 60%) 34%,
-      transparent
-    ),
-    radial-gradient(
-      92% 120% at 8% 0%,
-      var(--color-brand-bright),
-      var(--color-brand) 42%,
-      transparent 86%
-    ),
-    var(--color-night);
-}
-
 /* Shade at the top of a photo, so the white links in the header stay readable */
 @utility header-shade {
   @apply pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-52 lg:block;
@@ -333,9 +315,10 @@
   }
 
   /*
-   * The soft look: round buttons, rounder cards and lighter headings. The home,
-   * about, service and product pages use it, through the `look` prop of BaseLayout. To use
-   * it on every page, move these values to the tokens above.
+   * The soft look: round buttons, rounder cards and lighter headings. All main
+   * pages use it, through the `look` prop of BaseLayout. The small pages, such
+   * as the privacy policy, do not yet. To use it on every page, move these
+   * values to the tokens above.
    */
   [data-look='soft'] {
     --radius-lg: clamp(1.75rem, 2.8vw, 3.25rem);

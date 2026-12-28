@@ -7,6 +7,8 @@ interface Props {
   variant?: 'primary' | 'white' | 'glass' | 'arrow';
   /** `arrow` has one size only. */
   size?: 'default' | 'small';
+  /** Opens the link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
   class?: string;
 }
 
@@ -14,6 +16,7 @@ const {
   href,
   variant = 'primary',
   size = 'default',
+  newTab = false,
   class: className,
 } = Astro.props;
 const Tag = href ? 'a' : 'button';
@@ -32,6 +35,8 @@ const variants = {
 <Tag
   href={href}
   type={href ? undefined : 'submit'}
+  target={newTab ? '_blank' : undefined}
+  rel={newTab ? 'noopener' : undefined}
   class:list={[
     'inline-flex cursor-pointer items-center justify-center rounded-control font-medium transition-colors',
     variants[variant],
@@ -40,6 +45,7 @@ const variants = {
   ]}
 >
   <slot />
+  {newTab && <span class="sr-only"> (opens in a new tab)</span>}
   {variant === 'arrow' && (
     <span class="bg-brand group-hover/button:bg-ink flex size-11 shrink-0 items-center justify-center rounded-control-inner text-white transition-colors">
       <Icon
