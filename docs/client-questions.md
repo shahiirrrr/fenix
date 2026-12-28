@@ -23,3 +23,4 @@
 21. Which companies host the website and your email? The policy should name them.
 22. Can you promise to answer privacy requests within 90 days, and confirm you never use enquiry details for marketing? The design suggests both. They are left out until you agree.
 23. Does this match what happens after an enquiry: you read it, talk it through by phone or email, then visit the site? The thank you page says so.
+24. Can an engineer check the products page? Its pictures are AI generated, so gauges, outlet colours and shapes may not match what you supply.

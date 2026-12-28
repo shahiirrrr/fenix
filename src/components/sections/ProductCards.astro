@@ -6,26 +6,26 @@ import ArrowBadge from '@/components/ui/ArrowBadge.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import Photo from '@/components/ui/Photo.astro';
-import { routes, serviceUrl } from '@/config/navigation';
+import { productUrl, routes } from '@/config/navigation';
 
 const products = [
   {
     title: 'Medical gas equipment',
     text: 'Manifolds, zone valves, gas alarms, terminal units, air and vacuum plants',
     image: gas,
-    href: serviceUrl('medical-gas-pipeline-system'),
+    href: productUrl('gas'),
   },
   {
     title: 'Sterilisation equipment',
     text: 'HPHV autoclaves, washer disinfectors, ultrasonic cleaners, drying cabinets',
     image: autoclave,
-    href: serviceUrl('cssd-planning-design'),
+    href: productUrl('sterilisation'),
   },
   {
     title: 'Stainless steel furniture',
     text: 'Wash tables, theatre trolleys, crash carts, storage and pharmacy racks',
     image: steel,
-    href: serviceUrl('hospital-steel-furniture'),
+    href: productUrl('steel'),
   },
 ];
 ---

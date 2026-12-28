@@ -108,10 +108,16 @@
   }
 }
 
+/* Matches the backdrop of the picture on the products page */
+@utility bg-pale-gradient {
+  background: linear-gradient(#cbe6fb, #d3ecfd 60%, #cfe9fb);
+}
+
 @layer base {
   html {
-    /* Keeps linked sections clear of the fixed header */
-    @apply scroll-pt-32 scroll-smooth motion-reduce:scroll-auto;
+    /* Keeps linked sections clear of the fixed header. Do not add scroll-smooth:
+       ScrollTrigger cancels it on load, so links from other pages miss. */
+    @apply scroll-pt-32;
   }
 
   html:has(dialog[open]) {

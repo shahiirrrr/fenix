@@ -16,6 +16,7 @@ Static marketing site for a hospital infrastructure company in Kochi, Kerala. Bu
 | `/about/`           | `src/pages/about.astro`           |
 | `/services/`        | `src/pages/services/index.astro`  |
 | `/services/[slug]/` | `src/pages/services/[slug].astro` |
+| `/products/`        | `src/pages/products.astro`        |
 | `/contact/`         | `src/pages/contact.astro`         |
 | `/thank-you/`       | `src/pages/thank-you.astro`       |
 | `/privacy-policy/`  | `src/pages/privacy-policy.astro`  |

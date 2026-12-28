@@ -12,6 +12,8 @@ interface Props {
   titleSize?: 'display' | 'h2';
   intro?: string;
   crumbs?: Crumb[];
+  /** The backdrop of the `media` slot. `pale` has dark text. */
+  mediaTone?: 'blue' | 'pale';
   /** Fills the screen behind the text. Without it the header is pale with dark text. */
   image?: { desktop: ImageMetadata; mobile?: ImageMetadata };
 }
@@ -21,11 +23,15 @@ const {
   titleSize = title.length > 32 ? 'h2' : 'display',
   intro,
   crumbs,
+  mediaTone = 'blue',
   image,
 } = Astro.props;
 
-// The `media` slot is for a cut-out picture on the light blue backdrop
+// The `media` slot is for a cut-out picture on a blue or pale backdrop
 const hasMedia = Astro.slots.has('media');
+const isDark = Boolean(image) || (hasMedia && mediaTone === 'blue');
+
+const backdrops = { blue: 'bg-studio-gradient', pale: 'bg-pale-gradient' };
 
 const titleClass =
   titleSize === 'h2' ? 'text-h2 max-w-[13em]' : 'text-display max-w-[8.5em]';
@@ -49,9 +55,10 @@ const mobile =
 <section
   class:list={[
     'relative isolate flex flex-col',
-    image || hasMedia ? 'text-white [--focus-ring:white]' : 'bg-ice',
+    isDark ? 'text-white [--focus-ring:white]' : !hasMedia && 'bg-ice',
     image && 'bg-tint min-h-svh',
-    hasMedia && 'bg-studio-gradient min-h-svh',
+    hasMedia && 'min-h-svh',
+    hasMedia && backdrops[mediaTone],
   ]}
 >
   {desktop && (
@@ -97,7 +104,8 @@ const mobile =
           class:list={[
             'text-lead',
             hasMedia ? 'max-w-[20em]' : 'max-w-[25.5em]',
-            !image && !hasMedia && 'text-muted',
+            hasMedia && mediaTone === 'pale' && 'min-[90rem]:max-w-[26.5em]',
+            !isDark && 'text-muted',
           ]}
         >
           {intro}

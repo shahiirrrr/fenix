@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import hero from '@/assets/images/hero-products.webp';
+import airPlant from '@/assets/photos/product-air-plant.webp';
+import autoclave from '@/assets/photos/product-hphv-autoclave.webp';
+import crashCart from '@/assets/photos/product-crash-cart.webp';
+import dryingCabinet from '@/assets/photos/product-drying-cabinet.webp';
+import manifold from '@/assets/photos/product-manifold.webp';
+import storageRack from '@/assets/photos/product-storage-rack.webp';
+import terminalUnit from '@/assets/photos/product-terminal-unit.webp';
+import theatreTrolley from '@/assets/photos/product-theatre-trolley.webp';
+import ultrasonicCleaner from '@/assets/photos/product-ultrasonic-cleaner.webp';
+import vacuumPlant from '@/assets/photos/product-vacuum-plant.webp';
+import washTable from '@/assets/photos/product-wash-table.webp';
+import washerDisinfector from '@/assets/photos/product-washer-disinfector.webp';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ProductRange from '@/components/sections/ProductRange.astro';
+import ProductTabs from '@/components/sections/ProductTabs.astro';
+import Button from '@/components/ui/Button.astro';
+import { productRanges, routes } from '@/config/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+const crumbs = [
+  { label: 'Home', href: routes.home },
+  { label: 'Products', href: routes.products },
+];
+const { gas, sterilisation, steel } = productRanges;
+---
+
+<BaseLayout
+  title="Medical Gas & CSSD Equipment Supplier in Kerala | Fenix"
+  description="Hospital equipment from Fenix in Kochi, Kerala: medical air and vacuum plants, manifolds, terminal units, autoclaves, washer disinfectors and steel furniture."
+  schema={[breadcrumbSchema(crumbs)]}
+  solidHeader
+>
+  <PageHeader
+    title="Products for clinical rooms"
+    intro="Medical gas equipment, sterilisation equipment and stainless steel furniture, supplied by the team that installs and services them."
+    mediaTone="pale"
+  >
+    {/* The edges fade into the backdrop */}
+    <Image
+      slot="media"
+      src={hero}
+      alt=""
+      widths={photoWidths(hero)}
+      sizes="(min-width: 1024px) 87vw, (min-width: 768px) 100vw, 143vw"
+      quality={photoQuality}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute right-0 bottom-0 h-auto w-[142.86%] max-w-none mask-t-from-80% md:w-full lg:-right-[0.7%] lg:w-[86.1%] lg:mask-t-from-83% lg:mask-l-from-86%"
+    />
+    <Button href={routes.contact} class="mt-2">
+      Request product details
+    </Button>
+  </PageHeader>
+  <ProductTabs tabs={[gas, sterilisation, steel]} />
+  <ProductRange
+    id={gas.id}
+    title="Medical gas equipment"
+    text="Plant, valves and outlets for centralised medical gas pipeline systems."
+    products={[
+      {
+        name: 'Medical air plant',
+        text: 'Supplies medical air to the pipeline',
+        image: airPlant,
+      },
+      {
+        name: 'Medical vacuum plant',
+        text: 'Suction for theatres and wards',
+        image: vacuumPlant,
+      },
+      {
+        name: 'Gas manifold assemblies',
+        text: 'Connect and control cylinder supply',
+        image: manifold,
+      },
+      {
+        name: 'Terminal units',
+        text: 'Gas outlets at the point of care',
+        image: terminalUnit,
+      },
+    ]}
+    also={[
+      'Medical-grade copper piping',
+      'Zone valves',
+      'Gas alarms',
+      'Accessories',
+    ]}
+  />
+  <ProductRange
+    id={sterilisation.id}
+    tone="ice"
+    title="Sterilisation equipment"
+    text="Equipment for sterile supply departments, from washing to storage."
+    products={[
+      {
+        name: 'HPHV autoclaves',
+        text: 'Steam sterilising for wrapped packs',
+        image: autoclave,
+      },
+      {
+        name: 'Washer disinfectors',
+        text: 'Clean and disinfect used instruments',
+        image: washerDisinfector,
+      },
+      {
+        name: 'Ultrasonic cleaners',
+        text: 'Reach joints and fine details',
+        image: ultrasonicCleaner,
+      },
+      {
+        name: 'Thermal drying cabinets',
+        text: 'Dry instruments and tubing',
+        image: dryingCabinet,
+      },
+    ]}
+    also={[
+      'ETO machines',
+      'Sealing machines',
+      'Storage cabinets',
+      'Pass-through windows',
+    ]}
+  />
+  <ProductRange
+    id={steel.id}
+    title="Stainless steel furniture"
+    text="Durable, hygienic furniture for theatres, CSSD, pharmacy and patient rooms."
+    products={[
+      {
+        name: 'Instrument wash tables',
+        text: 'For cleaning used instruments',
+        image: washTable,
+      },
+      {
+        name: 'Theatre trolleys',
+        text: 'For instruments and supplies',
+        image: theatreTrolley,
+      },
+      {
+        name: 'Crash carts',
+        text: 'Emergency supplies in one place',
+        image: crashCart,
+      },
+      {
+        name: 'Storage racks',
+        text: 'Open shelving for stores',
+        image: storageRack,
+      },
+    ]}
+    also={[
+      'CSSD furniture',
+      'Catheter wash tables',
+      'Patient room lockers',
+      'Patient room trolleys',
+      'Pharmacy racks',
+      'Accessories',
+    ]}
+  />
+</BaseLayout>
