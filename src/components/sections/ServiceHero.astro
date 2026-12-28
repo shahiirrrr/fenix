@@ -20,7 +20,7 @@ const { title, text, button, image } = Astro.props;
   Works like the heroes of the home and about pages: it fills the screen, and the
   white page slides over it. The extra --radius-lg is the part under the round corners.
 */}
-<section class="bg-wall relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+<section class="bg-wall relative isolate flex min-h-[calc(100svh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
   {/* On phones the photo ends behind the title, so more of it fits */}
   <Image
     src={image}

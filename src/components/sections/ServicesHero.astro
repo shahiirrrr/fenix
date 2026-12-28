@@ -17,7 +17,7 @@ const { title, intro } = Astro.props;
   Works like the heroes of the home and about pages: it fills the screen, and the
   white page slides over it. The extra --radius-lg is the part under the round corners.
 */}
-<section class="bg-studio-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+<section class="bg-studio-gradient relative isolate flex min-h-[calc(100svh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
   {/* The edges fade into the backdrop. On phones and upright tablets the picture sits above the text. */}
   <Image
     src={building}

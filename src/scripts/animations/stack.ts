@@ -1,4 +1,4 @@
-import { gsap } from './helpers';
+import { gsap, ownLayer } from './helpers';
 
 /**
  * In a [data-stack] the content of each item shrinks and fades a little while
@@ -22,6 +22,7 @@ export function stack() {
           start: 'top bottom',
           end: 'top top',
           scrub: true,
+          ...ownLayer(content),
         },
       });
     });
