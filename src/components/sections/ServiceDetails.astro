@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Container from '@/components/ui/Container.astro';
+import Photo from '@/components/ui/Photo.astro';
+
+interface Props {
+  details: CollectionEntry<'services'>['data']['details'];
+}
+
+const { details } = Astro.props;
+
+// A wide photo, then a tall one that starts lower
+const layout = [
+  { item: '', photo: 'lg:aspect-[76/56]', text: 'max-w-[26em]' },
+  {
+    item: 'lg:mt-[clamp(6rem,11.1vw,18rem)]',
+    photo: 'lg:aspect-[52/64]',
+    text: 'max-w-[24em]',
+  },
+] as const;
+---
+
+<section class="py-14 lg:pt-15 lg:pb-31">
+  <Container>
+    <div class="grid gap-11 lg:grid-cols-[minmax(0,76fr)_minmax(0,52fr)] lg:gap-8">
+      {details.map(({ title, text, image }, index) => {
+        const place = layout[index % layout.length]!;
+        return (
+          <div data-animate="reveal" class={place.item}>
+            <div
+              class:list={[
+                'relative aspect-[35/26] overflow-hidden rounded-lg',
+                place.photo,
+              ]}
+            >
+              <Photo
+                src={image}
+                sizes="(min-width: 1024px) 82vw, 150vw"
+                class="absolute inset-x-0 top-[-5.5%] h-[111%] w-full object-cover"
+              />
+            </div>
+            <h3 class="text-h3 mt-4 lg:mt-6">{title}</h3>
+            <p
+              class:list={['text-lead text-muted mt-1.5 lg:mt-2.5', place.text]}
+            >
+              {text}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  </Container>
+</section>

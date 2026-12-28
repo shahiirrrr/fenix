@@ -1,0 +1,65 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/config/navigation';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+  text: string;
+  button: string;
+  narrow?: boolean;
+  image: ImageMetadata;
+}
+
+const { title, text, button, narrow = false, image } = Astro.props;
+---
+
+<section class="bg-wall relative isolate min-h-svh overflow-hidden text-white [--focus-ring:white]">
+  {/* Up to 1024px the photo sits below the text and fades into the blue */}
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-[min(128vw,62svh)] lg:inset-y-[-3.4%] lg:h-auto">
+    <Image
+      src={image}
+      alt=""
+      widths={photoWidths(image)}
+      sizes="(min-width: 1024px) 119vw, 228vw"
+      format="webp"
+      quality={photoQuality}
+      loading="eager"
+      fetchpriority="high"
+      class:list={[
+        'size-full object-cover object-[95%_50%]',
+        narrow ? 'lg:object-[15%_50%] xl:object-center' : 'lg:object-center',
+      ]}
+    />
+    <div class="from-wall via-wall/92 to-wall/0 absolute inset-x-0 -top-px h-[50%] bg-linear-to-b via-50% lg:hidden" />
+  </div>
+  <div class="from-tint/55 to-tint/0 absolute inset-0 -z-10 hidden bg-linear-to-b to-32% lg:block" />
+  <div class="from-tint/60 to-tint/0 absolute inset-0 -z-10 hidden bg-linear-to-r to-62% lg:block" />
+  {/* On short laptop screens the text can reach a pale floor */}
+  <div class="from-tint/75 via-tint/60 to-tint/0 absolute top-1/2 -left-1/5 -z-10 hidden h-3/5 w-7/10 bg-radial via-45% to-70% lg:[@media(max-height:52rem)]:block" />
+  <Container>
+    <div class="flex flex-col items-start gap-4 pt-27 pb-[min(64vw,38svh)] lg:gap-6.5 lg:pt-[clamp(9rem,min(12.8vw,17svh),16rem)] lg:pb-20">
+      <a
+        href={routes.services}
+        class="group/back text-label flex items-center gap-2.5 font-medium underline-offset-4 hover:underline"
+      >
+        <Icon
+          name="arrow-right"
+          class="size-4.5 rotate-180 transition-transform group-hover/back:-translate-x-0.5 motion-reduce:transition-none"
+        />
+        All services
+      </a>
+      <h1 class:list={['text-display max-w-[6em]', narrow && 'lg:max-w-[5em]']}>
+        {title}
+      </h1>
+      <p class="text-lead max-w-[23em]">{text}</p>
+      <Button href={routes.contact} variant="arrow" class="mt-2">
+        {button}
+      </Button>
+    </div>
+  </Container>
+</section>

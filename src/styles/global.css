@@ -12,6 +12,8 @@
   --color-azure: #2aa5f5;
   --color-tint: #083380;
   --color-shade: #01174a;
+  /* Matches the blue walls in the service photos */
+  --color-wall: #2c6caa;
 
   --color-ice: #f0f6fe;
   --color-sky: #dcebfd;
@@ -54,6 +56,10 @@
   --text-h3: clamp(1.75rem, 1.643rem + 0.952vw, 3.25rem);
   --text-h3--line-height: 1.06;
   --text-h3--letter-spacing: -0.016em;
+  /* 30px up to 1440, then larger */
+  --text-h4: clamp(1.875rem, 0.975rem + 1vw, 2.625rem);
+  --text-h4--line-height: 1.08;
+  --text-h4--letter-spacing: -0.014em;
   /* 17px to 20px */
   --text-lead: clamp(1.0625rem, 0.993rem + 0.286vw, 1.5rem);
   --text-lead--line-height: 1.5;
