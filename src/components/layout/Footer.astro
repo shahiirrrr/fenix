@@ -99,15 +99,18 @@ const linkClass =
         &copy; {new Date().getFullYear()} {site.legalName}
       </p>
     </div>
-    <img
-      data-animate="rise"
-      data-distance="200"
-      src={wordmark.src}
-      alt=""
-      width={wordmark.width}
-      height={wordmark.height}
-      loading="lazy"
-      class="h-auto w-full lg:col-span-3"
-    />
+    {/* Faint, like a watermark. On a wrapper, because the animation sets the opacity of the image. */}
+    <div class="opacity-30 lg:col-span-3">
+      <img
+        data-animate="rise"
+        data-distance="200"
+        src={wordmark.src}
+        alt=""
+        width={wordmark.width}
+        height={wordmark.height}
+        loading="lazy"
+        class="h-auto w-full"
+      />
+    </div>
   </div>
 </footer>
