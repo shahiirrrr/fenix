@@ -1,21 +1,76 @@
 ---
-import { fullAddress, site } from '@/config/site';
+import Container from '@/components/ui/Container.astro';
+import { mapUrl, site } from '@/config/site';
+
+const { address } = site;
+const rows = [
+  {
+    label: 'Email',
+    lines: [{ text: site.email }],
+    action: 'Write an email',
+    href: `mailto:${site.email}`,
+  },
+  {
+    label: 'Phone',
+    lines: site.phones.map(({ display, href }) => ({ text: display, href })),
+    action: 'Call us',
+    href: site.phones[0].href,
+  },
+  {
+    label: 'Office',
+    lines: [
+      { text: `${address.building},` },
+      {
+        text: `${address.area}, ${address.city}, ${address.region} ${address.postalCode}`,
+      },
+    ],
+    action: 'Open in Maps',
+    href: mapUrl,
+    newTab: true,
+  },
+];
 ---
 
-<address class="space-y-3 not-italic">
-  <ul class="space-y-2">
-    {site.phones.map(({ display, href }) => (
-      <li>
-        <a href={href} class="underline">
-          {display}
-        </a>
-      </li>
-    ))}
-  </ul>
-  <p>
-    <a href={`mailto:${site.email}`} class="underline">
-      {site.email}
-    </a>
-  </p>
-  <p>{fullAddress}</p>
-</address>
+<section class="bg-ice pt-12 pb-14 lg:bg-white lg:py-27.5">
+  <Container>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_57.9%]">
+      <h2 class="text-h2">Prefer to talk?</h2>
+      <address class="not-italic">
+        <ul>
+          {rows.map(({ label, lines, action, href, newTab }) => (
+            <li
+              data-animate="reveal"
+              class="border-sky lg:border-line relative flex flex-col items-start gap-1.5 border-t py-5 lg:grid lg:grid-cols-[15.8%_minmax(0,1fr)_auto] lg:items-center lg:gap-0 lg:py-7"
+            >
+              <p class="text-small text-muted">{label}</p>
+              <div class="text-title">
+                {lines.map((line) =>
+                  'href' in line ? (
+                    <a
+                      href={line.href}
+                      class="hover:text-brand relative z-10 block w-fit transition-colors"
+                    >
+                      {line.text}
+                    </a>
+                  ) : (
+                    <p>{line.text}</p>
+                  ),
+                )}
+              </div>
+              {/* The link covers the whole row */}
+              <a
+                href={href}
+                target={newTab ? '_blank' : undefined}
+                rel={newTab ? 'noopener' : undefined}
+                class="text-label text-brand font-medium underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:rounded-sm focus-visible:after:outline-2 lg:pl-6"
+              >
+                {action}
+                {newTab && <span class="sr-only"> (opens in a new tab)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </address>
+    </div>
+  </Container>
+</section>

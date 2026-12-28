@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets';
+import heroDesktop from '@/assets/images/hero-home.webp';
+import heroMobile from '@/assets/images/hero-home-mobile.webp';
+import Container from '@/components/ui/Container.astro';
+import { site } from '@/config/site';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+const [phone] = site.phones;
+const direct = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'Phone', value: phone.display, href: phone.href },
+];
+
+const [desktop, mobile] = await Promise.all(
+  [heroDesktop, heroMobile].map((src) =>
+    getImage({ src, widths: photoWidths(src), quality: photoQuality }),
+  ),
+);
+---
+
+{/* The default slot is the white card, normally the enquiry form */}
+<section class="bg-ice relative isolate text-white [--focus-ring:white] lg:min-h-svh">
+  {/* Up to 1024px the photo fades into the pale page behind the form */}
+  <div class="absolute inset-x-0 top-0 -z-10 h-211 max-h-full overflow-hidden lg:h-full">
+    <picture>
+      <source
+        media="(max-width: 47.99rem)"
+        srcset={mobile.srcSet.attribute || mobile.src}
+        sizes="100vw"
+      />
+      <img
+        src={desktop.src}
+        srcset={desktop.srcSet.attribute || undefined}
+        sizes="(min-width: 1024px) 100vw, 1500px"
+        alt=""
+        fetchpriority="high"
+        class="absolute inset-x-0 top-0 h-211 w-full object-cover lg:h-full"
+      />
+    </picture>
+    <div class="from-tint/75 via-tint/55 to-tint/0 absolute inset-x-0 top-0 h-211 bg-linear-to-b via-38% to-72% lg:hidden" />
+    <div class="from-ice to-ice/0 absolute inset-x-0 -bottom-px h-[28%] bg-linear-to-t lg:hidden" />
+    <div class="from-tint/75 via-tint/55 to-tint/10 absolute inset-0 hidden bg-linear-to-r via-40% to-75% lg:block" />
+    {/* Keeps the email and phone readable over the pale floor */}
+    <div class="from-tint/60 to-tint/0 absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t lg:block" />
+  </div>
+
+  <Container>
+    <div class="grid gap-7.5 pt-27 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_clamp(29.5rem,41.67vw,56rem)] lg:gap-6 lg:pt-[clamp(8.5rem,9.45vw,10.5rem)] lg:pb-11">
+      <div class="flex flex-col items-start gap-4 lg:gap-6.5 lg:pt-[clamp(2rem,3.33vw,5rem)]">
+        <h1 class="text-display max-w-[5.6em]">{title}</h1>
+        <p class="text-lead max-w-[25em]">{intro}</p>
+        <ul class="mt-auto hidden flex-wrap gap-x-14 gap-y-5 pb-5 lg:flex">
+          {direct.map(({ label, value, href }) => (
+            <li>
+              <a
+                href={href}
+                class="block space-y-1.5 underline-offset-4 hover:underline"
+              >
+                <span class="text-small block">{label}</span>
+                <span class="font-heading text-h4 block font-medium">
+                  {value}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="text-ink -mx-1 self-start [--focus-ring:var(--color-brand)] lg:mx-0">
+        <slot />
+      </div>
+    </div>
+  </Container>
+</section>

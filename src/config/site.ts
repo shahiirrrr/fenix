@@ -25,3 +25,11 @@ export const site = {
 } as const;
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
+
+/** Opens the office in Google Maps. */
+export const mapUrl = `https://www.google.com/maps/search/?${new URLSearchParams(
+  {
+    api: '1',
+    query: `Valamkottil Towers, ${site.address.area}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
+  },
+)}`;

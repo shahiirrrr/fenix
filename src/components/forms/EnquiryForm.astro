@@ -2,6 +2,7 @@
 import { PUBLIC_WEB3FORMS_KEY } from 'astro:env/client';
 import Button from '@/components/ui/Button.astro';
 import Field from '@/components/ui/Field.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { routes } from '@/config/navigation';
 import { site } from '@/config/site';
 
@@ -10,6 +11,8 @@ interface Props {
 }
 
 const { serviceOptions } = Astro.props;
+// The local server shows the form without a key, so the design can be checked
+const showForm = Boolean(PUBLIC_WEB3FORMS_KEY) || import.meta.env.DEV;
 const fields = [
   {
     name: 'name',
@@ -47,11 +50,11 @@ const fields = [
 ] as const;
 ---
 
-{PUBLIC_WEB3FORMS_KEY ? (
+{showForm ? (
   <form
     action="https://api.web3forms.com/submit"
     method="POST"
-    class="border-line grid gap-4 rounded-lg border bg-white p-5 sm:grid-cols-2 sm:gap-y-4.5 sm:p-9"
+    class="grid gap-4 rounded-lg bg-white p-5 sm:grid-cols-2 sm:gap-y-4.5 sm:p-9 lg:max-xl:gap-x-3 lg:max-xl:p-6"
   >
     <input type="hidden" name="access_key" value={PUBLIC_WEB3FORMS_KEY} />
     <input type="hidden" name="subject" value="New website enquiry" />
@@ -98,17 +101,27 @@ const fields = [
       />
     </div>
 
-    <label class="text-small flex gap-3 sm:col-span-2">
-      <input
-        type="checkbox"
-        name="consent"
-        value="yes"
-        required
-        class="accent-brand size-5 shrink-0"
-      />
+    <label class="text-small text-muted flex cursor-pointer gap-3 sm:col-span-2">
+      <span class="relative mt-px size-5.5 shrink-0">
+        <input
+          type="checkbox"
+          name="consent"
+          value="yes"
+          required
+          class="peer border-soft checked:border-brand checked:bg-brand user-invalid:border-error block size-full cursor-pointer appearance-none rounded-[6px] border-[1.5px] bg-white transition-colors"
+        />
+        <Icon
+          name="check"
+          class="pointer-events-none absolute inset-0 size-full text-white opacity-0 peer-checked:opacity-100"
+        />
+      </span>
       <span>
-        I agree to be contacted about this enquiry. See the{' '}
-        <a href={routes.privacy} class="underline">
+        I agree that Fenix Health may use these details to reply to me, as set
+        out in the{' '}
+        <a
+          href={routes.privacy}
+          class="text-brand underline underline-offset-2"
+        >
           privacy policy
         </a>
         .
@@ -118,7 +131,14 @@ const fields = [
     <Button class="w-full sm:col-span-2">Send message</Button>
   </form>
 ) : (
-  <p class="bg-ice rounded-lg p-6 lg:p-9">
-    Please call or email us with your project location and the service you need.
-  </p>
+  <div class="flex flex-col items-start gap-5 rounded-lg bg-white p-5 sm:p-9">
+    <h2 class="text-h3">Call or email us</h2>
+    <p class="text-muted">
+      Tell us your project location and the service you need.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <Button href={site.phones[0].href}>{site.phones[0].display}</Button>
+      <Button href={`mailto:${site.email}`}>{site.email}</Button>
+    </div>
+  </div>
 )}
