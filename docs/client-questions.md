@@ -24,3 +24,5 @@
 22. Can you promise to answer privacy requests within 90 days, and confirm you never use enquiry details for marketing? The design suggests both. They are left out until you agree.
 23. Does this match what happens after an enquiry: you read it, talk it through by phone or email, then visit the site? The thank you page says so.
 24. Can an engineer check the products page? Its pictures are AI generated, so gauges, outlet colours and shapes may not match what you supply.
+25. Can you send the HPHV autoclave specification: chamber volume, door type, sterilising temperature, outside dimensions, power supply and standards? The design leaves them blank, so the page says "On request".
+26. Can an engineer check the autoclave page, both the vacuum, steam and dry steps and the pictures? The front view shows a square door, but the open one shows a round chamber.

@@ -3,6 +3,7 @@ export const routes = {
   about: '/about/',
   services: '/services/',
   products: '/products/',
+  autoclave: '/products/hphv-autoclave/',
   contact: '/contact/',
   thankYou: '/thank-you/',
   privacy: '/privacy-policy/',

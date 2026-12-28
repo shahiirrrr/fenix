@@ -1,0 +1,44 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { routes } from '@/config/navigation';
+
+interface Props {
+  text: string;
+  button: string;
+  /** Leave out a value until the client confirms it. The page then says "On request". */
+  specs: { name: string; value?: string }[];
+}
+
+const { text, button, specs } = Astro.props;
+---
+
+<section class="bg-ice py-18 lg:py-27.5">
+  <Container>
+    <div class="grid lg:grid-cols-[7fr_8fr] lg:grid-rows-[auto_1fr] lg:gap-x-[8.5%]">
+      <div>
+        <h2 class="text-h2">Specification</h2>
+        <p class="text-lead text-muted mt-3.5 max-w-[20em] lg:mt-4">{text}</p>
+      </div>
+      <dl class="mt-3.5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+        {specs.map(({ name, value = 'On request' }) => (
+          <div class="border-sky flex items-center justify-between gap-4 border-t py-4 lg:py-5.5">
+            <dt class="text-label lg:text-title font-medium lg:font-normal">
+              {name}
+            </dt>
+            <dd class="text-small lg:text-body text-muted text-right">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <Button
+        href={routes.contact}
+        variant="white"
+        class="mt-3.5 self-start justify-self-start lg:mt-8"
+      >
+        {button}
+      </Button>
+    </div>
+  </Container>
+</section>

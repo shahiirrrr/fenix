@@ -18,6 +18,8 @@
   --color-ice: #f0f6fe;
   --color-sky: #dcebfd;
   --color-product: #e0f0fe;
+  /* Matches the backdrop of the autoclave picture */
+  --color-pale: #d8eefc;
 
   --color-ink: #0c1a3a;
   --color-muted: #46557a;

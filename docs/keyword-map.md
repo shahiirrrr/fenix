@@ -12,7 +12,8 @@
 | CSSD            | CSSD planning and design (C)                       | CSSD design (A), CSSD equipment (B)                                                          |
 | Steel furniture | stainless steel hospital furniture (A)             | OT trolley (C), crash cart (C)                                                               |
 | Maintenance     | medical gas pipeline maintenance (C)               | MGPS AMC Kerala (C)                                                                          |
-| Products        | medical gas and CSSD equipment supplier Kerala (C) | medical air plant (C), HPHV autoclave (C)                                                    |
+| Products        | medical gas and CSSD equipment supplier Kerala (C) | medical air plant (C), CSSD equipment supplier (C)                                           |
+| HPHV autoclave  | HPHV autoclave Kerala (C)                          | hospital steam steriliser (C), CSSD autoclave (C)                                            |
 | About, Contact  | brand name                                         | Kakkanad, Kochi                                                                              |
 
 "Hospital furniture manufacturers in Kerala" and "modular operation theatre manufacturers" are both A. Use them only if the client confirms they manufacture.
