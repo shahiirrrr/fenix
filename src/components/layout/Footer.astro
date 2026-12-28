@@ -1,102 +1,116 @@
 ---
-import Button from '@/components/ui/Button.astro';
+import symbol from '@/assets/logos/symbol-white.svg';
+import wordmark from '@/assets/logos/wordmark-white.svg';
 import Logo from '@/components/ui/Logo.astro';
 import { footerNav, routes } from '@/config/navigation';
-import { site } from '@/config/site';
+import { mapUrl, site } from '@/config/site';
 
-// The contact page is where the usual button leads, so it gets its own text.
-const content =
-  Astro.url.pathname === routes.contact
-    ? {
-        title: ['Engineering', 'better hospitals'],
-        label: 'See our services',
-        href: routes.services,
-      }
-    : {
-        title: ['Planning a', 'hospital project?'],
-        label: 'Talk to our engineers',
-        href: routes.contact,
-      };
 const { building, area, city, region, postalCode } = site.address;
-const linkClass = 'underline-offset-4 hover:underline';
+const titleClass = 'text-label font-medium';
+const listClass = 'mt-3 space-y-2.5 text-small lg:mt-4';
+const linkClass =
+  'text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline';
 ---
 
+{/*
+  From lg up both rows share one grid, so the links start at the F of the big
+  name and the contact column ends at its X.
+*/}
 <footer
   data-footer
-  class="overflow-clip bg-brand-gradient px-gutter pt-16 pb-6 text-white [--focus-ring:white] lg:pt-21"
+  class="bg-shade px-gutter overflow-clip pt-12 pb-5 text-white [--focus-ring:white] lg:pt-14 lg:pb-8"
 >
-  <div class="flex flex-col justify-between gap-x-12 gap-y-9 xl:flex-row">
-    <div>
-      <h2 data-animate="rise" data-distance="100" class="text-display">
-        {content.title[0]}
-        <br />
-        {content.title[1]}
-      </h2>
-      <div data-animate="rise" data-distance="100" class="mt-6.5 lg:mt-9">
-        <Button href={content.href} variant="arrow">
-          {content.label}
-        </Button>
-      </div>
+  <div class="grid gap-y-9 lg:grid-cols-4">
+    <div data-animate="rise" data-distance="60" class="lg:pr-10">
+      <a
+        href={routes.home}
+        aria-label={`${site.name} home`}
+        class="inline-block"
+      >
+        <Logo
+          variant="white"
+          loading="lazy"
+          class="h-auto w-[139px] lg:w-[clamp(10.25rem,11.4vw,13rem)]"
+        />
+      </a>
+      <p class="text-small mt-5 max-w-[23em] text-white/80 lg:mt-6 lg:max-w-[17em]">
+        We design and install medical gas pipelines, modular operation theatres
+        and CSSD for hospitals in Kerala.
+      </p>
     </div>
 
-    <div class="flex flex-wrap gap-x-9 gap-y-7.5 sm:gap-x-22 xl:flex-nowrap xl:pt-3">
-      <nav aria-label="Footer" data-animate="rise" data-distance="60">
-        <p class="text-small text-on-dark-muted">Explore</p>
-        <ul class="mt-3 space-y-3">
-          {footerNav.map(({ label, href }) => (
+    <div class="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-[1fr_1fr_auto] lg:col-span-3 lg:-mt-1">
+      <nav aria-label="Footer" class="contents">
+        {footerNav.map(({ title, links }) => (
+          <div data-animate="rise" data-distance="60">
+            <h2 class={titleClass}>{title}</h2>
+            <ul class={listClass}>
+              {links.map(({ label, href }) => (
+                <li>
+                  <a href={href} class={linkClass}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <address
+        data-animate="rise"
+        data-distance="60"
+        class="col-span-full not-italic sm:col-auto"
+      >
+        <h2 class={titleClass}>Get in touch</h2>
+        <ul class={listClass}>
+          <li>
+            <a href={`mailto:${site.email}`} class={linkClass}>
+              {site.email}
+            </a>
+          </li>
+          {site.phones.map(({ display, href }) => (
             <li>
               <a href={href} class={linkClass}>
-                {label}
+                {display}
               </a>
             </li>
           ))}
+          <li>
+            <a href={mapUrl} class:list={[linkClass, 'block space-y-2.5']}>
+              <span class="block">{building}</span>
+              <span class="block">
+                {area}, {city}, {region} {postalCode}
+              </span>
+            </a>
+          </li>
         </ul>
-      </nav>
-      <address class="contents not-italic xl:flex xl:flex-col xl:gap-10">
-        <div data-animate="rise" data-distance="60">
-          <p class="text-small text-on-dark-muted">Enquiries and support</p>
-          <ul class="mt-3 space-y-3">
-            <li>
-              <a href={`mailto:${site.email}`} class={linkClass}>
-                {site.email}
-              </a>
-            </li>
-            {site.phones.map(({ display, href }) => (
-              <li>
-                <a href={href} class={linkClass}>
-                  {display}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div data-animate="rise" data-distance="60">
-          <p class="text-small text-on-dark-muted">Registered office</p>
-          <p class="mt-3">{building}</p>
-          <p class="mt-3">
-            {area}, {city}, {region} {postalCode}
-          </p>
-        </div>
       </address>
     </div>
   </div>
 
-  <div data-animate="rise" data-distance="200" class="mt-9 lg:mt-7.5 lg:px-4">
-    <Logo variant="white" loading="lazy" class="h-auto w-full" />
-  </div>
-
-  <div class="text-small text-on-dark-muted mt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 lg:mt-6.5">
-    <p>
-      &copy; {new Date().getFullYear()} {site.legalName}
-    </p>
-    <div class="flex flex-wrap gap-x-8 gap-y-2">
-      <a href={routes.privacy} class="underline-offset-4 hover:underline">
-        Privacy policy
-      </a>
-      <a href={routes.sitemap} class="underline-offset-4 hover:underline">
-        Sitemap
-      </a>
-      <p class="hidden lg:block">{new URL(site.url).host}</p>
+  <div class="mt-10 grid gap-y-6 lg:mt-14 lg:grid-cols-4">
+    <div class="flex items-center gap-5 lg:flex-col lg:items-start lg:justify-between lg:gap-3">
+      <img
+        src={symbol.src}
+        alt=""
+        width={symbol.width}
+        height={symbol.height}
+        loading="lazy"
+        class="h-auto w-10 lg:w-[4.6vw]"
+      />
+      <p class="text-small text-on-dark-muted lg:-mb-1.5 lg:max-w-[14em]">
+        &copy; {new Date().getFullYear()} {site.legalName}
+      </p>
     </div>
+    <img
+      data-animate="rise"
+      data-distance="200"
+      src={wordmark.src}
+      alt=""
+      width={wordmark.width}
+      height={wordmark.height}
+      loading="lazy"
+      class="h-auto w-full lg:col-span-3"
+    />
   </div>
 </footer>
