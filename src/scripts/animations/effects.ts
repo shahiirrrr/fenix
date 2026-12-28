@@ -5,9 +5,11 @@ import { markers } from './markers';
 import { reveal } from './reveal';
 import { rise } from './rise';
 import { slide } from './slide';
+import { stack } from './stack';
 import { stages } from './stages';
 import { ticks } from './ticks';
 import { wipe } from './wipe';
+import { words } from './words';
 
 /** Below the lg breakpoint things move 60% as far. */
 const SMALL_SCREEN = 0.6;
@@ -26,10 +28,12 @@ export function initEffects() {
       grow();
       drift(factor);
       slide(factor);
+      stack();
       stages(factor);
       markers();
       ticks();
       wipe();
+      words();
     },
   );
 }

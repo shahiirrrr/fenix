@@ -6,7 +6,7 @@ import HomeIntro from '@/components/sections/HomeIntro.astro';
 import ProductCards from '@/components/sections/ProductCards.astro';
 import ProjectStages from '@/components/sections/ProjectStages.astro';
 import QualityProof from '@/components/sections/QualityProof.astro';
-import ServiceBento from '@/components/sections/ServiceBento.astro';
+import ServiceStack from '@/components/sections/ServiceStack.astro';
 import SupportPanel from '@/components/sections/SupportPanel.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getServices } from '@/lib/services';
@@ -27,7 +27,7 @@ const services = await getServices('modular-operation-theatre');
     <HomeIntro>
       <ClientLogos />
     </HomeIntro>
-    <ServiceBento services={services} />
+    <ServiceStack services={services} />
     <HomeFacts />
     <ProductCards />
     <ProjectStages />
