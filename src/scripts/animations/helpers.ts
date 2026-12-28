@@ -19,4 +19,14 @@ export const belowFold = (name: string) =>
 export const numberFrom = (value: string | undefined, fallback: number) =>
   value === undefined ? fallback : Number(value);
 
+/**
+ * Gives an element its own layer while it follows the scrollbar, so the browser
+ * moves a finished picture of it and does not draw it again in every frame.
+ */
+export const ownLayer = (el: Element) => ({
+  onToggle: ({ isActive }: ScrollTrigger) => {
+    (el as HTMLElement).style.willChange = isActive ? 'transform, opacity' : '';
+  },
+});
+
 export { gsap, ScrollTrigger };

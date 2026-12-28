@@ -1,4 +1,4 @@
-import { gsap, numberFrom, START } from './helpers';
+import { gsap, numberFrom, ownLayer, START } from './helpers';
 
 /**
  * [data-animate="drift"] moves a photo slowly inside its frame while the page
@@ -24,6 +24,7 @@ export function drift(factor: number) {
           start: 'top bottom',
           end: 'bottom top',
           scrub: true,
+          ...ownLayer(target),
         },
       },
     );

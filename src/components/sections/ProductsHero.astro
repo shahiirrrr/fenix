@@ -18,7 +18,7 @@ const { title, intro } = Astro.props;
   page slides over it. This one is pale, like the product photos. The extra
   --radius-lg is the part under the round corners.
 */}
-<section class="bg-pale-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
+<section class="bg-pale-gradient relative isolate flex min-h-[calc(100svh+var(--radius-lg))] flex-col overflow-clip lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0">
   {/* The edges fade into the backdrop. On phones and upright tablets the picture sits above the text. */}
   <Image
     src={equipment}
