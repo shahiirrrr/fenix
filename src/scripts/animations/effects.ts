@@ -7,7 +7,6 @@ import { rise } from './rise';
 import { slide } from './slide';
 import { stack } from './stack';
 import { stages } from './stages';
-import { ticks } from './ticks';
 import { wipe } from './wipe';
 import { words } from './words';
 
@@ -30,7 +29,6 @@ export function initEffects() {
       slide(factor);
       stack();
       markers();
-      ticks();
       wipe();
       words();
       // Hands back its clean-up, so keep it last

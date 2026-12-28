@@ -1,58 +1,42 @@
 ---
-import service from '@/assets/photos/service.webp';
+import technician from '@/assets/photos/cutout-technician.webp';
+import trolley from '@/assets/photos/cutout-tool-trolley.webp';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { routes } from '@/config/navigation';
-
-const items = [
-  'Genuine spare parts',
-  'Technical support and training',
-  'Maintenance and repair',
-  'Service contracts and extended warranties',
-  'Upgrades and retrofits',
-];
 ---
 
-<section id="support" class="py-18 lg:pt-25 lg:pb-30">
+<section id="support" class="pt-18 pb-18 lg:pt-36 lg:pb-30">
   <Container>
-    <div
-      data-animate="grow"
-      data-from="0.94"
-      class="bg-ice overflow-hidden rounded-lg lg:grid lg:grid-cols-[33.5%_minmax(0,1fr)]"
-    >
-      <Photo
-        src={service}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        class="h-47.5 w-full object-cover object-[50%_30%] sm:h-80 lg:h-full lg:min-h-95 lg:object-[35%_50%]"
-      />
-      <div class="flex flex-col gap-7.5 px-5.5 pt-5.5 pb-6.5 lg:px-10 lg:py-12.5 xl:flex-row xl:items-center xl:justify-between xl:pl-15">
-        <div>
-          <h2
-            data-animate="rise"
-            data-distance="40"
-            class="text-h2 max-w-[6.4em]"
-          >
-            Support after handover
-          </h2>
-          <p
-            data-animate="rise"
-            data-distance="40"
-            class="text-muted mt-4 max-w-[18.5em]"
-          >
-            Our service team helps keep your systems running with less downtime.
+    <div data-animate="rise" data-distance="110">
+      <div class="bg-brand-gradient relative rounded-lg text-white [--focus-ring:white] lg:flex lg:min-h-[clamp(26rem,33vw,46rem)] lg:items-center">
+        <div class="p-6 pt-8 lg:w-[50%] lg:p-[clamp(2.5rem,4.6vw,7rem)]">
+          <h2 class="text-h2 max-w-[9em]">We’re still here after handover</h2>
+          <p class="text-lead text-sky mt-4 max-w-[25em] lg:mt-6">
+            Our service team helps keep your systems running, with genuine spare
+            parts, training, repairs and service contracts.
           </p>
-          <div data-animate="rise" data-distance="40" class="mt-4">
-            <Button href={routes.contact}>Request support</Button>
+          <div class="mt-6 lg:mt-9">
+            <Button href={routes.contact} variant="white">
+              Request support
+            </Button>
           </div>
         </div>
-        <ul class="divide-sky text-label divide-y font-medium xl:w-[43%] xl:shrink-0">
-          {items.map((item) => (
-            <li data-animate="rise" data-distance="30" class="py-3.75">
-              {item}
-            </li>
-          ))}
-        </ul>
+        {/* Taller than the panel, so the technician rises above its edge */}
+        <div class="relative h-[min(92vw,30rem)] overflow-hidden rounded-b-lg sm:ml-auto sm:max-w-[34rem] sm:rounded-bl-none lg:max-w-none lg:absolute lg:right-0 lg:bottom-0 lg:h-[116%] lg:w-[54%] lg:rounded-bl-none">
+          <Photo
+            src={technician}
+            sizes="(min-width: 1024px) 44vw, 90vw"
+            class="absolute right-0 bottom-0 h-[92%] w-auto max-w-none lg:h-full"
+          />
+          {/* Only the top of the trolley shows */}
+          <Photo
+            src={trolley}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="absolute right-0 -bottom-[9%] w-[104%] max-w-none sm:w-[97%] lg:-bottom-[15%] lg:w-[94%]"
+          />
+        </div>
       </div>
     </div>
   </Container>
