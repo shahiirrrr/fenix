@@ -1,0 +1,37 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Prose from '@/components/ui/Prose.astro';
+
+interface Props {
+  headings: { slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<section class="pt-13 pb-24 lg:pt-26 lg:pb-42">
+  <Container>
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_57.9%]">
+      <nav
+        aria-labelledby="on-this-page"
+        class="sticky top-36 hidden self-start lg:block"
+      >
+        <p id="on-this-page" class="text-small text-muted">
+          On this page
+        </p>
+        <ul class="text-label text-brand mt-3.5 space-y-3.5 font-medium">
+          {headings.map(({ slug, text }) => (
+            <li>
+              <a href={`#${slug}`} class="underline-offset-4 hover:underline">
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <Prose>
+        <slot />
+      </Prose>
+    </div>
+  </Container>
+</section>

@@ -5,6 +5,12 @@ import Logo from '@/components/ui/Logo.astro';
 import { mainNav, routes } from '@/config/navigation';
 import { site } from '@/config/site';
 
+interface Props {
+  /** Always white, for pages with a pale top. */
+  solid?: boolean;
+}
+
+const { solid = false } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === routes.home ? path === href : path.startsWith(href);
@@ -15,12 +21,14 @@ const cta =
 ---
 
 {/*
-  Glass over the hero, solid white after scrolling. The script in
+  Glass over the hero, solid white after scrolling or with `solid`. The script in
   src/scripts/header.ts sets data-ready and data-scrolled. Without JavaScript
   the header stays at the top of the page, over the hero.
 */}
 <header
   data-header
+  data-solid={solid ? '' : undefined}
+  data-scrolled={solid ? '' : undefined}
   class="group/header lg:inset-x-gutter data-scrolled:border-line absolute inset-x-4 top-3.5 z-40 flex h-16 items-center justify-between rounded-sm border border-white/28 bg-white/16 pr-2 pl-4 backdrop-blur-[13px] transition-colors duration-300 [--focus-ring:white] data-ready:fixed data-scrolled:bg-white/96 data-scrolled:[--focus-ring:var(--color-brand)] lg:top-7 lg:h-[clamp(5.25rem,5.833vw,6.5rem)] lg:rounded-md lg:pr-4 lg:pl-7"
 >
   <a

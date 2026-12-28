@@ -1,7 +1,5 @@
 ---
-import PageHeader from '@/components/sections/PageHeader.astro';
-import Button from '@/components/ui/Button.astro';
-import { routes } from '@/config/navigation';
+import NotFound from '@/components/sections/NotFound.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
@@ -9,18 +7,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   title="Page Not Found | Fenix Health Technologies"
   description="The page you are looking for does not exist or has moved."
   noindex
+  footer={false}
 >
-  <PageHeader
-    title="Page not found"
-    intro="This page does not exist or has moved."
-  >
-    <div class="flex flex-wrap items-center gap-4 pt-2">
-      <Button href={routes.home} variant="arrow">
-        Back to home
-      </Button>
-      <Button href={routes.services} variant="white">
-        View services
-      </Button>
-    </div>
-  </PageHeader>
+  <NotFound
+    title="This page isn’t connected"
+    text="The link may be old, or the page may have moved."
+  />
 </BaseLayout>

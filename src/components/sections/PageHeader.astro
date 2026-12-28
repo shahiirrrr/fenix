@@ -12,7 +12,7 @@ interface Props {
   titleSize?: 'display' | 'h2';
   intro?: string;
   crumbs?: Crumb[];
-  /** Fills the screen behind the text. Without it the blue gradient shows. */
+  /** Fills the screen behind the text. Without it the header is pale with dark text. */
   image?: { desktop: ImageMetadata; mobile?: ImageMetadata };
 }
 
@@ -48,10 +48,10 @@ const mobile =
 
 <section
   class:list={[
-    'relative isolate flex flex-col text-white [--focus-ring:white]',
+    'relative isolate flex flex-col',
+    image || hasMedia ? 'text-white [--focus-ring:white]' : 'bg-ice',
     image && 'bg-tint min-h-svh',
     hasMedia && 'bg-studio-gradient min-h-svh',
-    !image && !hasMedia && 'bg-brand-gradient',
   ]}
 >
   {desktop && (
@@ -97,6 +97,7 @@ const mobile =
           class:list={[
             'text-lead',
             hasMedia ? 'max-w-[20em]' : 'max-w-[25.5em]',
+            !image && !hasMedia && 'text-muted',
           ]}
         >
           {intro}

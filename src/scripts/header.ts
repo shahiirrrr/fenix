@@ -5,7 +5,10 @@ export function initHeader() {
   if (!header || !menu) return;
 
   const update = () => {
-    header.toggleAttribute('data-scrolled', window.scrollY > 24);
+    header.toggleAttribute(
+      'data-scrolled',
+      header.hasAttribute('data-solid') || window.scrollY > 24,
+    );
   };
   update();
   header.toggleAttribute('data-ready', true);

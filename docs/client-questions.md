@@ -18,3 +18,8 @@
 16. The website photos are AI generated. Can you supply real photos of your projects and team?
 17. Can you send names, job titles and photos for the team section? The design shows four people on the About page.
 18. Does the company own the website code and design under a written agreement? The `LICENSE` file names it as the copyright owner.
+19. How long do you keep enquiry details? The privacy policy now says "as long as we need them", because the design leaves this blank.
+20. Who is responsible for privacy requests (name and role)? The design asks for this in the policy.
+21. Which companies host the website and your email? The policy should name them.
+22. Can you promise to answer privacy requests within 90 days, and confirm you never use enquiry details for marketing? The design suggests both. They are left out until you agree.
+23. Does this match what happens after an enquiry: you read it, talk it through by phone or email, then visit the site? The thank you page says so.

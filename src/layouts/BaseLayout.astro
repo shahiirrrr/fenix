@@ -6,7 +6,14 @@ import Header from '@/components/layout/Header.astro';
 import Seo from '@/components/seo/Seo.astro';
 import type { ComponentProps } from 'astro/types';
 
-type Props = ComponentProps<typeof Seo>;
+type Props = ComponentProps<typeof Seo> & {
+  /** Pages with a pale top need the solid white header. */
+  solidHeader?: boolean;
+  /** Short pages, such as the 404, fill the screen without a footer. */
+  footer?: boolean;
+};
+
+const { solidHeader, footer = true, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,7 +26,7 @@ type Props = ComponentProps<typeof Seo>;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-sofia-sans" preload />
     <Font cssVariable="--font-dm-sans" preload />
-    <Seo {...Astro.props} />
+    <Seo {...seo} />
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -28,11 +35,11 @@ type Props = ComponentProps<typeof Seo>;
     >
       Skip to content
     </a>
-    <Header />
+    <Header solid={solidHeader} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    {footer && <Footer />}
     <script>
       import { initAnimations } from '@/scripts/animations';
       import { initHeader } from '@/scripts/header';

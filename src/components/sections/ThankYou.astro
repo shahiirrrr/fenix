@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import lamp from '@/assets/images/hero-thank-you.webp';
+import Tick from '@/assets/illustrations/tick.svg';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { routes } from '@/config/navigation';
+import { photoQuality, photoWidths } from '@/lib/photos';
+
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+const steps = [
+  {
+    name: 'We read your message',
+    text: 'Our team looks at the service and the site you describe.',
+  },
+  {
+    name: 'We talk it through',
+    text: 'By phone or email, to understand your site and timeline.',
+  },
+  {
+    name: 'We visit the site',
+    text: 'A survey gives us what we need to plan and quote.',
+  },
+];
+---
+
+<section class="bg-ice relative isolate overflow-hidden">
+  {/* Up to 1024px the photo starts below the text and fades into the page */}
+  <div class="absolute inset-x-0 top-75 bottom-0 -z-10 lg:top-0">
+    <Image
+      src={lamp}
+      alt=""
+      widths={photoWidths(lamp)}
+      sizes="(min-width: 1024px) 119vw, 1400px"
+      format="webp"
+      quality={photoQuality}
+      loading="eager"
+      fetchpriority="high"
+      class="size-full object-cover object-[85%_50%] lg:object-center"
+    />
+    <div class="from-ice via-ice/80 to-ice/0 absolute inset-x-0 -top-px h-50 bg-linear-to-b via-40% lg:hidden" />
+  </div>
+  <Container>
+    <div class="flex min-h-svh flex-col pt-28 pb-4 lg:pt-[clamp(9.25rem,12.2vw,15rem)] lg:pb-12">
+      <div class="flex flex-col items-start gap-4 lg:gap-6">
+        <Tick aria-hidden="true" class="size-14 lg:size-18" />
+        <h1 class="text-display">{title}</h1>
+        <p class="text-lead text-muted max-w-[23em]">{text}</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <Button href={routes.home}>Back to home</Button>
+          <Button href={routes.about} variant="white">
+            About Fenix
+          </Button>
+        </div>
+      </div>
+
+      <div class="-mx-1 mt-auto pt-47.5 lg:mx-0 lg:pt-10">
+        <div class="shadow-shade/8 grid gap-4.5 rounded-lg bg-white px-5.5 py-6 shadow-[0_16px_40px_var(--color-shade)] lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,3fr))] lg:gap-7 lg:px-9 lg:py-8.5 xl:gap-10">
+          <h2 class="text-h3 text-brand lg:max-w-[5em]">What happens next</h2>
+          <ol class="contents">
+            {steps.map((step) => (
+              <li class="space-y-0.5 lg:space-y-1.5">
+                <h3 class="text-title font-sans font-normal">{step.name}</h3>
+                <p class="text-small lg:text-body text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

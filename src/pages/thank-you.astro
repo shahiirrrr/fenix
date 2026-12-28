@@ -1,8 +1,5 @@
 ---
-import PageHeader from '@/components/sections/PageHeader.astro';
-import Button from '@/components/ui/Button.astro';
-import { routes } from '@/config/navigation';
-import { site } from '@/config/site';
+import ThankYou from '@/components/sections/ThankYou.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
@@ -10,15 +7,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   title="Thank You | Fenix Health Technologies"
   description="Your enquiry has been sent to Fenix Health Technologies."
   noindex
+  solidHeader
+  footer={false}
 >
-  <PageHeader
-    title="Thank you for your enquiry"
-    intro={`Our team will contact you. If it is urgent, call ${site.phones[0].display}.`}
-  >
-    <div class="pt-2">
-      <Button href={routes.home} variant="arrow">
-        Back to home
-      </Button>
-    </div>
-  </PageHeader>
+  <ThankYou
+    title="Thank you"
+    text="Your message has reached us. Our team will contact you by phone or email."
+  />
 </BaseLayout>
