@@ -27,3 +27,4 @@
 25. Which clients can we show on the home page? The design has a row of five logos under the hero. Please send each logo as SVG with written permission. The row stays hidden on the live site until then.
 26. Can you send the HPHV autoclave specification: chamber volume, door type, sterilising temperature, outside dimensions, power supply and standards? The design leaves them blank, so the page says "On request".
 27. Can an engineer check the autoclave page, both the vacuum, steam and dry steps and the pictures? The front view shows a square door, but the open one shows a round chamber.
+28. Can an engineer check the medical gas picture and text on the home page? The picture is AI generated and shows a green oxygen, yellow air and white vacuum outlet. Do those colours match what you install, given that you design to HTM 02-01? Do you install all seven systems it names?

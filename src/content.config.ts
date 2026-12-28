@@ -27,6 +27,14 @@ const services = defineCollection({
         /** Leave out to use the card photo. */
         image: image().optional(),
       }),
+      /** Changes to the panel for the home page, where each service fills the screen. */
+      home: z
+        .object({
+          image: image().optional(),
+          /** One sentence in larger type, above the text. */
+          lead: z.string().optional(),
+        })
+        .optional(),
       /** The photo other service pages use for this one. Leave out to use the panel photo. */
       thumb: image().optional(),
 

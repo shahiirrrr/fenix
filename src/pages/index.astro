@@ -11,8 +11,7 @@ import SupportPanel from '@/components/sections/SupportPanel.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getServices } from '@/lib/services';
 
-// Modular theatres lead the home page. The rest keep their menu order.
-const services = await getServices('modular-operation-theatre');
+const services = await getServices();
 ---
 
 <BaseLayout

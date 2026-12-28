@@ -36,7 +36,7 @@ const { services } = Astro.props;
     would move every service when the address bar hides.
   */}
   <ol data-stack class="mt-4 lg:mt-6">
-    {services.map(({ id, data: { card, panel } }, index) => (
+    {services.map(({ id, data: { card, panel, home } }, index) => (
       <li class="group/card relative overflow-clip bg-white [@media(min-height:32rem)]:sticky [@media(min-height:32rem)]:top-0 [@media(min-height:32rem)]:h-svh lg:[@media(min-height:32rem)]:h-dvh">
         <div
           data-stack-content
@@ -60,7 +60,7 @@ const { services } = Astro.props;
           </div>
           <div class="bg-sky relative order-3 min-h-60 flex-1 overflow-hidden lg:order-none lg:col-start-2 lg:min-h-0">
             <Photo
-              src={panel.image ?? card.image}
+              src={home?.image ?? panel.image ?? card.image}
               sizes="(min-width: 1024px) 58vw, 130vw"
               class="absolute inset-0 size-full object-cover object-[74%_50%] transition-[scale] duration-700 group-hover/card:scale-103 motion-reduce:transition-none"
             />
@@ -73,9 +73,14 @@ const { services } = Astro.props;
             >
               {String(index + 1).padStart(2, '0')}
             </p>
-            <p class="text-lead text-muted order-4 max-w-[21em]">
-              {panel.text}
-            </p>
+            <div class="order-4">
+              {home?.lead && (
+                <p class="text-lead mb-3 max-w-[21em] lg:mb-[clamp(0.75rem,2.6dvh,1.75rem)] lg:text-[clamp(1.375rem,1.75vw,2.5rem)] lg:leading-[1.36]">
+                  {home.lead}
+                </p>
+              )}
+              <p class="text-lead text-muted max-w-[21em]">{panel.text}</p>
+            </div>
           </div>
         </div>
       </li>
