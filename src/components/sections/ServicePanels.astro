@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { serviceUrl } from '@/config/navigation';
 
@@ -14,7 +15,7 @@ const { services } = Astro.props;
 const tones = [
   { panel: 'bg-ice', text: 'text-muted', button: 'primary' },
   {
-    panel: 'bg-brand text-white [--focus-ring:white]',
+    panel: 'bg-brand-gradient text-white [--focus-ring:white]',
     text: 'text-sky',
     button: 'white',
   },
@@ -22,55 +23,77 @@ const tones = [
 ] as const;
 ---
 
-{services.map(({ id, data: { card, panel, scope } }, index) => {
-  const tone = tones[index % tones.length]!;
-  return (
-    <section id={id} class:list={['lg:grid lg:grid-cols-2', tone.panel]}>
-      <div
-        class:list={[
-          'relative h-67.5 overflow-hidden sm:h-[56vw] lg:h-auto',
-          index % 2 === 1 && 'lg:order-last',
-        ]}
-      >
-        <Photo
-          src={panel.image ?? card.image}
-          sizes="(min-width: 1024px) 88vw, 150vw"
-          data-animate="drift"
-          data-distance="34"
-          data-settle
-          class="absolute inset-x-0 -top-9 h-[calc(100%+4.5rem)] w-full object-cover"
-        />
-      </div>
-      <div class="px-gutter flex flex-col items-start justify-center gap-4 pt-8 pb-11 lg:min-h-[clamp(38.75rem,43vw,72rem)] lg:gap-6 lg:py-12 lg:pl-[5vw]">
-        <h2
-          data-animate="rise"
-          data-distance="60"
-          class="text-h2 max-w-[9.7em]"
-        >
-          {panel.title}
-        </h2>
-        <p
-          data-animate="rise"
-          data-distance="60"
-          class:list={['text-lead max-w-[26em]', tone.text]}
-        >
-          {panel.text}
-        </p>
-        <ul
-          data-animate="rise"
-          data-distance="60"
-          class="text-small lg:text-label grid w-full max-w-[36.5em] grid-cols-2 gap-x-4 gap-y-2.5 py-1 lg:gap-x-8 lg:gap-y-3 lg:font-medium"
-        >
-          {scope.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        <div data-animate="rise" data-distance="60">
-          <Button href={serviceUrl(id)} variant={tone.button}>
-            See details <span class="sr-only">for {panel.title}</span>
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
-})}
+<div class="pt-10 pb-18 lg:pt-[clamp(2.5rem,7dvh,5rem)] lg:pb-30">
+  <Container>
+    <div class="grid gap-3 lg:gap-4">
+      {services.map(({ id, data: { card, panel, scope } }, index) => {
+        const tone = tones[index % tones.length]!;
+        const photoRight = index % 2 === 1;
+        return (
+          <section id={id} class="scroll-mt-4">
+            {/* The link target stays still, so the links land in the right place */}
+            <div
+              data-animate="rise"
+              data-distance="90"
+              class:list={[
+                'grid rounded-lg p-3 lg:min-h-[clamp(34rem,43vw,62rem)] lg:p-4',
+                photoRight
+                  ? 'lg:grid-cols-[minmax(0,1fr)_55%]'
+                  : 'lg:grid-cols-[55%_minmax(0,1fr)]',
+                tone.panel,
+              ]}
+            >
+              {/* The radius is smaller than the panel’s, so the two curves run parallel */}
+              <div
+                class:list={[
+                  'relative h-[62vw] overflow-hidden rounded-[calc(var(--radius-lg)-0.75rem)] lg:h-auto lg:rounded-[calc(var(--radius-lg)-1rem)]',
+                  photoRight && 'lg:order-last',
+                ]}
+              >
+                <Photo
+                  src={panel.image ?? card.image}
+                  sizes="(min-width: 1024px) 80vw, 125vw"
+                  data-animate="drift"
+                  data-distance="34"
+                  data-settle
+                  class="absolute inset-x-0 -top-9 h-[calc(100%+4.5rem)] w-full object-cover object-[100%_60%]"
+                />
+              </div>
+              <div class="flex flex-col items-start gap-7 px-3 pt-7 pb-5 lg:justify-between lg:gap-10 lg:p-[clamp(1.5rem,2.6vw,3.5rem)]">
+                <div>
+                  <h2 class="max-w-[10em] text-[clamp(1.875rem,1.2rem+2vw,4.25rem)] leading-[1.12] tracking-[-0.032em]">
+                    {panel.title}
+                  </h2>
+                  <p
+                    class:list={[
+                      'text-lead mt-3.5 max-w-[25em] lg:mt-5',
+                      tone.text,
+                    ]}
+                  >
+                    {panel.text}
+                  </p>
+                </div>
+                <div class="w-full">
+                  <ul class="text-small grid grid-cols-2 gap-x-5 gap-y-2.5 lg:gap-x-6 lg:gap-y-3">
+                    {scope.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <div class="mt-7 lg:mt-9">
+                    <Button
+                      href={serviceUrl(id)}
+                      variant={tone.button}
+                      size="small"
+                    >
+                      See details <span class="sr-only">for {panel.title}</span>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </Container>
+</div>

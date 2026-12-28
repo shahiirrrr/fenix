@@ -1,14 +1,10 @@
 ---
-import { Image } from 'astro:assets';
-import building from '@/assets/images/hero-services.webp';
-import PageHeader from '@/components/sections/PageHeader.astro';
 import ServiceIndex from '@/components/sections/ServiceIndex.astro';
 import ServicePanels from '@/components/sections/ServicePanels.astro';
-import Button from '@/components/ui/Button.astro';
+import ServicesHero from '@/components/sections/ServicesHero.astro';
 import { routes } from '@/config/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '@/lib/schema';
-import { photoQuality, photoWidths } from '@/lib/photos';
 import { getServices } from '@/lib/services';
 
 // A project starts with planning, so that service leads this page
@@ -23,30 +19,16 @@ const crumbs = [
   title="Hospital Infrastructure Services in Kerala | Fenix Health"
   description="Explore our hospital services in Kerala: medical gas pipeline design and installation, modular OT, CSSD planning, steel furniture and maintenance support."
   schema={[breadcrumbSchema(crumbs)]}
+  look="soft"
 >
-  <PageHeader
+  <ServicesHero
     title="Hospital infrastructure services"
     intro="From the gas plant in the basement to the lights in the theatre, one team plans it, builds it and looks after it."
-    entrance
-  >
-    {/* The edges fade into the backdrop */}
-    <Image
-      slot="media"
-      src={building}
-      alt=""
-      widths={photoWidths(building)}
-      sizes="(min-width: 1024px) 80vw, (min-width: 768px) 100vw, 157vw"
-      quality={photoQuality}
-      loading="eager"
-      fetchpriority="high"
-      class="motion-safe:animate-settle absolute right-0 bottom-[3.5%] [--settle-from:1.1] h-auto w-[156.25%] max-w-none mask-y-from-88% md:w-full lg:bottom-0 lg:w-[80%] lg:mask-t-from-91% lg:mask-b-from-100% lg:mask-l-from-66%"
-    />
-    <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:320ms]">
-      <Button href={routes.contact} variant="arrow">
-        Discuss a project
-      </Button>
-    </div>
-  </PageHeader>
-  <ServiceIndex services={services} />
-  <ServicePanels services={services} />
+  />
+
+  {/* A white sheet with round corners that slides over the hero */}
+  <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
+    <ServiceIndex services={services} />
+    <ServicePanels services={services} />
+  </div>
 </BaseLayout>
