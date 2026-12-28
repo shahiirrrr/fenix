@@ -1,33 +1,33 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
 
 interface Props {
-  services: CollectionEntry<'services'>[];
+  title: string;
+  links: { id: string; label: string }[];
 }
 
-const { services } = Astro.props;
+const { title, links } = Astro.props;
 ---
 
-{/* Each link jumps to that service in ServicePanels */}
+{/* Each link jumps to the element with that id further down the page */}
 <section class="pt-12 lg:pt-[clamp(3.5rem,10dvh,7rem)]">
   <Container>
-    <div class="grid gap-6 lg:grid-cols-[30%_minmax(0,1fr)] lg:gap-0">
-      <h2 data-animate="rise" class="text-h2">
-        What we do
+    <div class="grid gap-6 lg:grid-cols-[minmax(30%,auto)_minmax(0,1fr)] lg:gap-x-10">
+      <h2 data-animate="rise" class="text-h2 lg:whitespace-nowrap">
+        {title}
       </h2>
       <ul
         data-animate="rise"
         class="flex flex-wrap gap-2 lg:gap-[clamp(0.625rem,0.9vw,1rem)] lg:pt-2"
       >
-        {services.map(({ id, data: { card } }) => (
+        {links.map(({ id, label }) => (
           <li>
             <a
               href={`#${id}`}
               class="group/link text-label lg:text-lead bg-ice hover:bg-brand inline-flex items-center gap-2.5 rounded-full py-2.5 pr-4 pl-5 transition-colors hover:text-white lg:gap-3 lg:py-3.5 lg:pr-5 lg:pl-6.5"
             >
-              {card.title}
+              {label}
               <Icon
                 name="arrow-right"
                 class="text-brand size-4.5 rotate-90 transition group-hover/link:translate-y-0.5 group-hover/link:text-white motion-reduce:transition-none"

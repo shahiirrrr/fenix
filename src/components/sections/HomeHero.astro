@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import gasOutlets from '@/assets/images/hero-gas-outlets.webp';
 import oxygenOutlet from '@/assets/images/hero-oxygen-outlet.webp';
-import gasPlant from '@/assets/photos/gas-plant.webp';
+import Phoenix from '@/assets/logos/phoenix.svg';
 import Button from '@/components/ui/Button.astro';
 import { routes } from '@/config/navigation';
+import { site } from '@/config/site';
 import { photoQuality, photoWidths } from '@/lib/photos';
 
 interface Props {
@@ -19,12 +20,6 @@ const slides = [
     image: gasOutlets,
     crop: 'object-[68%_50%] lg:object-[100%_62%]',
     sizes: '(min-width: 1024px) 100vw, 180vw',
-  },
-  {
-    name: 'medical gas plant',
-    image: gasPlant,
-    crop: 'object-[60%_50%] lg:object-right',
-    sizes: '(min-width: 1024px) 115vw, 260vw',
   },
   {
     name: 'oxygen outlet',
@@ -43,14 +38,14 @@ const slides = [
 */}
 <section
   data-hero-slider
-  class="group/hero bg-night-gradient relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0"
+  class="group/hero bg-neutral-950 relative isolate flex min-h-[calc(100dvh+var(--radius-lg))] flex-col overflow-clip text-white [--focus-ring:white] lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-0"
 >
-  {/* Each picture fades into the blue on every open side */}
+  {/* On phones each picture fades into the dark area behind the title */}
   {slides.map(({ image, crop, sizes }, index) => (
     <div
       data-hero-slide
       data-active={index === 0 ? '' : undefined}
-      class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] opacity-0 transition-opacity duration-1200 data-active:opacity-100 motion-reduce:transition-none lg:inset-0 lg:h-auto lg:mask-[linear-gradient(to_right,transparent_8%,black_52%)]"
+      class="absolute inset-x-0 top-0 -z-10 h-[62svh] mask-[linear-gradient(to_top,transparent,black_60%)] opacity-0 transition-opacity duration-1200 data-active:opacity-100 motion-reduce:transition-none lg:inset-0 lg:h-auto lg:mask-none"
     >
       <Image
         src={image}
@@ -67,22 +62,27 @@ const slides = [
           index === 0 && 'motion-safe:animate-settle',
         ]}
       />
-      {/* The pictures are bright, and the header lies on them */}
-      <div class="from-shade via-shade/70 absolute inset-x-0 top-0 h-36 bg-linear-to-b to-transparent lg:h-48" />
     </div>
   ))}
-  <div class="from-night absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t to-transparent"></div>
-  {/* Keeps the title readable where a picture is bright behind it */}
-  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-night)/78%),--alpha(var(--color-night)/52%)_45%,transparent)] lg:block" />
+  {/* The pictures are bright, and the header lies on them */}
+  <div class="absolute inset-x-0 top-0 -z-10 h-36 bg-linear-to-b from-black/70 via-black/40 to-transparent lg:h-48"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-neutral-950 to-transparent lg:from-black/70"></div>
+  {/* Keep the title and the company name readable where a picture is bright behind them */}
+  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(56%_52%_at_18%_74%,--alpha(var(--color-black)/72%),--alpha(var(--color-black)/55%)_45%,transparent)] lg:block" />
+  <div class="absolute inset-0 -z-10 hidden bg-[radial-gradient(46%_44%_at_88%_74%,--alpha(var(--color-black)/70%),--alpha(var(--color-black)/52%)_45%,transparent)] lg:block" />
 
-  <div class="px-gutter mt-auto flex flex-col pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
-    <h1 class="text-dawn max-w-[16em] text-[clamp(1.75rem,1.2rem+2.2vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase">
+  <div class="px-gutter mt-auto flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:gap-x-10 pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
+    {/* The company name is the large text. The title of the page is the small line, at the right from lg up. */}
+    <p
+      data-flight-name
+      class="not-noscript:motion-safe:animate-await font-heading max-w-[10em] text-[clamp(1.75rem,0.7rem+3.1vw,5.5rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase"
+    >
+      {site.legalName}
+    </p>
+    <h1 class="motion-safe:animate-rise-in mt-3 max-w-[19em] text-[clamp(0.8125rem,0.55rem+0.5vw,1.25rem)] leading-[1.5] font-bold tracking-[0.03em] uppercase lg:mt-0 lg:self-end lg:pb-[0.35em] lg:text-right">
       {title}
     </h1>
-    <div class="motion-safe:animate-rise-in mt-6 flex items-center justify-between gap-4 lg:mt-10">
-      <Button href={routes.services} variant="glass" size="small">
-        View services
-      </Button>
+    <div class="motion-safe:animate-rise-in mt-6 flex items-center justify-between gap-4 lg:col-span-2 lg:mt-10">
       {/* Shown by the script, because the pictures only change with it */}
       <div
         data-hero-controls
@@ -103,11 +103,27 @@ const slides = [
           </button>
         ))}
       </div>
+      <Button href={routes.services} variant="glass" size="small">
+        View services
+      </Button>
     </div>
+  </div>
+
+  {/* The bird of the logo flies through here once, see phoenix-flight.ts */}
+  <div
+    data-flight
+    hidden
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-10"
+  >
+    <canvas class="absolute inset-0 size-full"></canvas>
+    <Phoenix class="absolute top-0 left-0 h-auto overflow-visible drop-shadow-[0_0_22px_rgb(142_214_255/75%)]" />
   </div>
 </section>
 
 <script>
   import { initHeroSlider } from '@/scripts/hero-slider';
+  import { initPhoenixFlight } from '@/scripts/phoenix-flight';
   initHeroSlider();
+  initPhoenixFlight();
 </script>

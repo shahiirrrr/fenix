@@ -1,14 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import hero from '@/assets/images/hero-products.webp';
-import PageHeader from '@/components/sections/PageHeader.astro';
+import JumpLinks from '@/components/sections/JumpLinks.astro';
 import ProductRange from '@/components/sections/ProductRange.astro';
-import ProductTabs from '@/components/sections/ProductTabs.astro';
-import Button from '@/components/ui/Button.astro';
+import ProductsHero from '@/components/sections/ProductsHero.astro';
+import SupportPanel from '@/components/sections/SupportPanel.astro';
 import { productRanges, routes } from '@/config/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '@/lib/schema';
-import { photoQuality, photoWidths } from '@/lib/photos';
 import { products } from '@/lib/products';
 
 const crumbs = [
@@ -23,82 +20,72 @@ const { gas, sterilisation, steel } = productRanges;
   description="Hospital equipment from Fenix in Kochi, Kerala: medical air and vacuum plants, manifolds, terminal units, autoclaves, washer disinfectors and steel furniture."
   schema={[breadcrumbSchema(crumbs)]}
   paleTop
+  look="soft"
 >
-  <PageHeader
+  <ProductsHero
     title="Products for clinical rooms"
     intro="Medical gas equipment, sterilisation equipment and stainless steel furniture, supplied by the team that installs and services them."
-    mediaTone="pale"
-    entrance
-  >
-    {/* The edges fade into the backdrop */}
-    <Image
-      slot="media"
-      src={hero}
-      alt=""
-      widths={photoWidths(hero)}
-      sizes="(min-width: 1024px) 87vw, (min-width: 768px) 100vw, 143vw"
-      quality={photoQuality}
-      loading="eager"
-      fetchpriority="high"
-      class="motion-safe:animate-slide-in [--slide-from:60px] lg:[--slide-from:160px] absolute right-0 bottom-0 h-auto w-[142.86%] max-w-none mask-t-from-80% md:w-full lg:-right-[0.7%] lg:w-[86.1%] lg:mask-t-from-83% lg:mask-l-from-86%"
-    />
-    <div class="motion-safe:animate-rise-in mt-2 motion-safe:[animation-delay:320ms]">
-      <Button href={routes.contact}>Request product details</Button>
+  />
+
+  {/* A white sheet with round corners that slides over the hero */}
+  <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
+    <JumpLinks title="What we supply" links={[gas, sterilisation, steel]} />
+    <div class="grid gap-3 pt-10 lg:gap-4 lg:pt-[clamp(2.5rem,7dvh,5rem)]">
+      <ProductRange
+        id={gas.id}
+        title="Medical gas equipment"
+        text="Plant, valves and outlets for centralised medical gas pipeline systems."
+        products={[
+          products.airPlant,
+          products.vacuumPlant,
+          products.manifold,
+          products.terminalUnit,
+        ]}
+        also={[
+          'Medical-grade copper piping',
+          'Zone valves',
+          'Gas alarms',
+          'Accessories',
+        ]}
+      />
+      <ProductRange
+        id={sterilisation.id}
+        tone="blue"
+        title="Sterilisation equipment"
+        text="Equipment for sterile supply departments, from washing to storage."
+        products={[
+          products.autoclave,
+          products.washerDisinfector,
+          products.ultrasonicCleaner,
+          products.dryingCabinet,
+        ]}
+        also={[
+          'ETO machines',
+          'Sealing machines',
+          'Storage cabinets',
+          'Pass-through windows',
+        ]}
+      />
+      <ProductRange
+        id={steel.id}
+        title="Stainless steel furniture"
+        text="Durable, hygienic furniture for theatres, CSSD, pharmacy and patient rooms."
+        products={[
+          products.washTable,
+          products.theatreTrolley,
+          products.crashCart,
+          products.storageRack,
+        ]}
+        also={[
+          'CSSD furniture',
+          'Catheter wash tables',
+          'Patient room lockers',
+          'Patient room trolleys',
+          'Pharmacy racks',
+          'Accessories',
+        ]}
+      />
     </div>
-  </PageHeader>
-  <ProductTabs tabs={[gas, sterilisation, steel]} />
-  <ProductRange
-    id={gas.id}
-    title="Medical gas equipment"
-    text="Plant, valves and outlets for centralised medical gas pipeline systems."
-    products={[
-      products.airPlant,
-      products.vacuumPlant,
-      products.manifold,
-      products.terminalUnit,
-    ]}
-    also={[
-      'Medical-grade copper piping',
-      'Zone valves',
-      'Gas alarms',
-      'Accessories',
-    ]}
-  />
-  <ProductRange
-    id={sterilisation.id}
-    tone="ice"
-    title="Sterilisation equipment"
-    text="Equipment for sterile supply departments, from washing to storage."
-    products={[
-      products.autoclave,
-      products.washerDisinfector,
-      products.ultrasonicCleaner,
-      products.dryingCabinet,
-    ]}
-    also={[
-      'ETO machines',
-      'Sealing machines',
-      'Storage cabinets',
-      'Pass-through windows',
-    ]}
-  />
-  <ProductRange
-    id={steel.id}
-    title="Stainless steel furniture"
-    text="Durable, hygienic furniture for theatres, CSSD, pharmacy and patient rooms."
-    products={[
-      products.washTable,
-      products.theatreTrolley,
-      products.crashCart,
-      products.storageRack,
-    ]}
-    also={[
-      'CSSD furniture',
-      'Catheter wash tables',
-      'Patient room lockers',
-      'Patient room trolleys',
-      'Pharmacy racks',
-      'Accessories',
-    ]}
-  />
+    <SupportPanel />
+  </div>
 </BaseLayout>
