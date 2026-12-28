@@ -7,7 +7,6 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 export default defineConfig({
   site: 'https://www.fenixhealthtech.com',
   output: 'static',
-  trailingSlash: 'always',
   integrations: [
     mdx(),
     sitemap({ filter: (page) => !page.includes('/thank-you/') }),
