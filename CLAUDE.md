@@ -56,6 +56,7 @@ Done from Figma: tokens, fonts, `ui/`, `layout/`, `PageHeader`, the enquiry form
 ## SEO
 
 - One H1, a unique title (max 60) and description (110 to 160) per page. Tests enforce this.
+- The site targets hospitals across India, not only Kerala. Kochi, Kerala is the office address.
 - Page keywords are in `docs/keyword-map.md`. One primary keyword per page.
 - Never create near-identical city pages.
 

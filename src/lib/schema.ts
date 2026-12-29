@@ -45,7 +45,7 @@ export function serviceSchema(
     description,
     url: new URL(path, site.url).href,
     provider: { '@id': businessId },
-    areaServed: { '@type': 'State', name: 'Kerala' },
+    areaServed: { '@type': 'Country', name: 'India' },
   };
 }
 

@@ -2,7 +2,7 @@
 
 1. Which products do you manufacture, and which do you supply?
 2. Do you validate MGPS systems for other companies, or arrange third-party validation of your own?
-3. Which districts do you serve? Any work outside Kerala?
+3. The website now targets hospitals across India. Which states do you serve, and have you delivered work outside Kerala?
 4. Can you share approved project names and photos?
 5. Do you have certificates, registrations or brand partnerships, with documents?
 6. Do you own or license the brochure photos?
