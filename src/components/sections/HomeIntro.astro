@@ -31,12 +31,12 @@ const facts = [
 ---
 
 {/*
-  Fills one screen. The photo and the tiles take the height that is left, so the
-  section only grows past the screen when the text needs it. The slot is for the
-  client logos.
+  The tiles set their own height, and on desktop the photo is as tall as the text
+  and the tiles together. Tablets fill one screen, and the photo takes the height
+  that is left.
 */}
-<section class="flex min-h-svh flex-col overflow-x-clip pt-12 pb-6 lg:pt-[clamp(2.25rem,7.4dvh,6rem)] lg:pb-[clamp(1rem,2.8dvh,2rem)]">
-  <div class="px-gutter flex flex-1 flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_39%] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-[clamp(1.5rem,3.4vw,5rem)] lg:gap-y-[clamp(1.25rem,4.4dvh,3.5rem)]">
+<section class="flex flex-col overflow-x-clip md:max-lg:min-h-svh pt-12 pb-6 lg:pt-[clamp(2.25rem,7.4dvh,6rem)] lg:pb-[clamp(1.5rem,4dvh,3rem)]">
+  <div class="px-gutter flex flex-1 flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_39%] lg:grid-rows-[auto_auto] lg:gap-x-[clamp(1.5rem,3.4vw,5rem)] lg:gap-y-[clamp(1.25rem,4.4dvh,3.5rem)]">
     <div>
       <h2
         data-animate="rise"
@@ -75,13 +75,13 @@ const facts = [
       </div>
     </div>
 
-    <ul class="grid flex-1 grid-cols-2 gap-3 md:flex-none md:grid-cols-3 lg:gap-4">
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
       {facts.map(({ value, text, tile, number, note }) => (
         <li
           data-animate="rise"
           data-distance="70"
           class:list={[
-            'flex min-h-32 flex-col justify-between gap-3 rounded-lg p-5 md:min-h-48 lg:min-h-0 lg:p-[clamp(1rem,1.6vw,2rem)]',
+            'flex min-h-44 flex-col justify-between gap-3 rounded-lg p-5 md:min-h-48 lg:min-h-[clamp(13rem,29dvh,20rem)] lg:p-[clamp(1rem,1.6vw,2rem)]',
             tile,
           ]}
         >
@@ -98,5 +98,4 @@ const facts = [
       ))}
     </ul>
   </div>
-  <slot />
 </section>
