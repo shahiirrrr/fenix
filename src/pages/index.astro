@@ -23,9 +23,8 @@ const services = await getServices();
 
   {/* A white sheet with round corners that slides over the hero */}
   <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
-    <HomeIntro>
-      <ClientLogos />
-    </HomeIntro>
+    <HomeIntro />
+    <ClientLogos />
     <ServiceStack services={services} />
     <HomeFacts />
     <ProductCards />
