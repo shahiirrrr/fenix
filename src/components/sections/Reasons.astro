@@ -1,8 +1,7 @@
 ---
-import manifold from '@/assets/photos/cutout-manifold.webp';
-import plans from '@/assets/photos/plans.webp';
+import Safety from '@/assets/illustrations/reason-safety.svg';
+import Team from '@/assets/illustrations/reason-team.svg';
 import Container from '@/components/ui/Container.astro';
-import Photo from '@/components/ui/Photo.astro';
 
 const pad = 'p-6 lg:p-[clamp(1.5rem,2.2vw,3rem)]';
 ---
@@ -22,11 +21,10 @@ const pad = 'p-6 lg:p-[clamp(1.5rem,2.2vw,3rem)]';
           'bg-ice flex flex-col rounded-lg md:col-span-2 lg:col-span-1 lg:row-span-2',
         ]}
       >
-        <div class="relative min-h-64 flex-1 overflow-hidden rounded-md md:min-h-96 lg:min-h-0">
-          <Photo
-            src={plans}
-            sizes="(min-width: 1024px) 40vw, 92vw"
-            class="absolute inset-0 size-full object-cover object-[50%_70%]"
+        <div class="bg-sky relative min-h-64 flex-1 rounded-md md:min-h-96 lg:min-h-0">
+          <Team
+            aria-hidden="true"
+            class="text-brand absolute inset-0 m-auto h-[80%] w-[80%]"
           />
         </div>
         <h3 class="text-h3 mt-5 lg:mt-7">One accountable team</h3>
@@ -60,10 +58,9 @@ const pad = 'p-6 lg:p-[clamp(1.5rem,2.2vw,3rem)]';
           'bg-sky relative flex min-h-80 flex-col justify-end overflow-hidden rounded-lg lg:min-h-0',
         ]}
       >
-        <Photo
-          src={manifold}
-          sizes="(min-width: 1024px) 26vw, 50vw"
-          class="absolute top-5 right-5 h-[56%] w-auto lg:top-auto lg:right-[6%] lg:bottom-[9%] lg:h-[56%] xl:h-[82%]"
+        <Safety
+          aria-hidden="true"
+          class="text-brand absolute top-5 right-5 h-[56%] w-auto lg:top-auto lg:right-[6%] lg:bottom-[9%] lg:h-[56%] xl:h-[82%]"
         />
         <div class="relative">
           <h3 class="text-h3">Safety designed in</h3>

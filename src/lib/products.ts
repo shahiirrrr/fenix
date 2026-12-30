@@ -15,15 +15,12 @@ import doors from '@/assets/photos/product-doors.webp';
 import otLight from '@/assets/photos/product-ot-light.webp';
 import pendant from '@/assets/photos/product-pendant.webp';
 import vinylFlooring from '@/assets/photos/product-vinyl-flooring.webp';
-import { routes } from '@/config/navigation';
 import type { ImageMetadata } from 'astro';
 
 export interface Product {
   name: string;
   text: string;
   image: ImageMetadata;
-  /** Leave out when the product has no page of its own. */
-  href?: string;
 }
 
 /** The products shown with a picture. */
@@ -77,7 +74,6 @@ export const products = {
     name: 'HPHV autoclaves',
     text: 'Steam sterilising for wrapped packs',
     image: autoclave,
-    href: routes.autoclave,
   },
   washerDisinfector: {
     name: 'Washer disinfectors',

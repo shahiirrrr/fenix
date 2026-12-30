@@ -1,27 +1,22 @@
 ---
 import type { ImageMetadata } from 'astro';
-import ArrowBadge from '@/components/ui/ArrowBadge.astro';
 import Photo from '@/components/ui/Photo.astro';
 
 interface Props {
   name: string;
   text: string;
   image: ImageMetadata;
-  href?: string;
   /** Takes two columns, until all cards fit in one row at `xl`. */
   wide?: boolean;
 }
 
-const { name, text, image, href, wide = false } = Astro.props;
+const { name, text, image, wide = false } = Astro.props;
 ---
 
 <li
   data-animate="rise"
   data-distance="70"
-  class:list={[
-    'group/card relative',
-    wide && '@container col-span-2 xl:col-span-1',
-  ]}
+  class:list={[wide && '@container col-span-2 xl:col-span-1']}
 >
   {/* A wide picture is as tall as the one beside it: half the width without the gap, in the same shape */}
   <div
@@ -39,28 +34,10 @@ const { name, text, image, href, wide = false } = Astro.props;
           ? '(min-width: 1280px) 25vw, (min-width: 768px) 66vw, 100vw'
           : '(min-width: 768px) 33vw, 52vw'
       }
-      class:list={[
-        'size-full object-cover',
-        href &&
-          'transition-transform duration-500 group-hover/card:scale-103 motion-reduce:transition-none',
-      ]}
+      class="size-full object-cover"
     />
   </div>
-  {href && (
-    <ArrowBadge class="group-hover/card:bg-brand transition-colors group-hover/card:text-white" />
-  )}
-  <h3 class="text-title mt-3.5 px-1 font-sans lg:mt-5">
-    {href ? (
-      <a
-        href={href}
-        class="after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4"
-      >
-        {name}
-      </a>
-    ) : (
-      name
-    )}
-  </h3>
+  <h3 class="text-title mt-3.5 px-1 font-sans lg:mt-5">{name}</h3>
   <p class="text-small lg:text-label text-muted in-data-[tone=blue]:text-sky mt-0.5 px-1 lg:mt-1">
     {text}
   </p>

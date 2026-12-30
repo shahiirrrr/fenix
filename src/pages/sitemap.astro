@@ -3,7 +3,6 @@ import PageHeader from '@/components/sections/PageHeader.astro';
 import SitemapLinks from '@/components/sections/SitemapLinks.astro';
 import { routes, serviceUrl } from '@/config/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { products, type Product } from '@/lib/products';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getServices } from '@/lib/services';
 
@@ -12,7 +11,7 @@ const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Sitemap', href: routes.sitemap },
 ];
-// Services and products add themselves. Add other new pages here.
+// Services add themselves. Add other new pages here.
 const groups = [
   {
     title: 'Company',
@@ -35,12 +34,7 @@ const groups = [
   },
   {
     title: 'Products',
-    links: [
-      { label: 'All products', href: routes.products },
-      ...Object.values<Product>(products).flatMap(({ name, href }) =>
-        href ? [{ label: name, href }] : [],
-      ),
-    ],
+    links: [{ label: 'All products', href: routes.products }],
   },
 ];
 ---

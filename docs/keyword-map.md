@@ -12,8 +12,7 @@
 | CSSD            | CSSD planning and design (C)                             | CSSD design (A), CSSD equipment (B)                                                                           |
 | Steel furniture | stainless steel hospital furniture (A)                   | OT trolley (C), crash cart (C)                                                                                |
 | Maintenance     | medical gas pipeline maintenance (C)                     | MGPS AMC (C)                                                                                                  |
-| Products        | medical gas and CSSD equipment supplier in India (C)     | medical air plant (C), CSSD equipment supplier (C)                                                            |
-| HPHV autoclave  | HPHV autoclave in India (C)                              | hospital steam steriliser (C), CSSD autoclave (A)                                                             |
+| Products        | medical gas and CSSD equipment supplier in India (C)     | medical air plant (C), CSSD equipment supplier (C), CSSD autoclave (A), HPHV autoclave in India (C)           |
 | About, Contact  | brand name                                               | Kakkanad, Kochi                                                                                               |
 | Sitemap         | none                                                     | Helps visitors and search engines find every page                                                             |
 
