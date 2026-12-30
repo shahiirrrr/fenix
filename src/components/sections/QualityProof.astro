@@ -1,11 +1,10 @@
 ---
-import autoclave from '@/assets/photos/cutout-autoclave.webp';
-import engineer from '@/assets/photos/cutout-engineer.webp';
-import manifold from '@/assets/photos/cutout-manifold.webp';
-import theatre from '@/assets/photos/theatre.webp';
+import FiveChecks from '@/assets/illustrations/check-five.svg';
+import Handover from '@/assets/illustrations/check-handover.svg';
+import Inspect from '@/assets/illustrations/check-inspect.svg';
+import Tests from '@/assets/illustrations/check-tests.svg';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import Photo from '@/components/ui/Photo.astro';
 import { routes } from '@/config/navigation';
 
 const tile = 'bg-ice relative rounded-lg';
@@ -40,11 +39,10 @@ const quiet = 'text-ink/55';
             'flex flex-col md:col-span-2 lg:col-span-1 lg:row-span-2',
           ]}
         >
-          <div class="relative min-h-56 flex-1 overflow-hidden rounded-md md:min-h-80 lg:min-h-0">
-            <Photo
-              src={theatre}
-              sizes="(min-width: 1024px) 40vw, 110vw"
-              class="absolute inset-0 size-full object-cover object-[50%_20%]"
+          <div class="bg-sky relative min-h-64 flex-1 rounded-md md:min-h-80 lg:min-h-0">
+            <Inspect
+              aria-hidden="true"
+              class="text-brand absolute inset-0 m-auto h-[76%] w-[76%]"
             />
           </div>
           <h3 class={`mt-5 lg:mt-6 ${statement}`}>
@@ -62,21 +60,13 @@ const quiet = 'text-ink/55';
           data-distance="90"
           class:list={[tile, 'flex flex-col justify-end overflow-hidden']}
         >
-          {/* The gauges, fading out before the text starts */}
-          <div class="relative min-h-40 flex-1 lg:min-h-0">
-            <Photo
-              src={manifold}
-              sizes="(min-width: 1024px) 22vw, 60vw"
-              class="absolute top-4 left-1/2 w-[62%] -translate-x-1/2 lg:top-3 lg:w-[54%]"
+          <div class="relative min-h-44 flex-1 lg:min-h-0">
+            <Tests
+              aria-hidden="true"
+              class="text-brand absolute inset-x-6 top-6 bottom-0 m-auto h-[calc(100%-1.5rem)] w-[calc(100%-3rem)]"
             />
           </div>
-          <h3
-            class:list={[
-              pad,
-              statement,
-              'from-ice via-ice relative bg-linear-to-t via-65% to-transparent pt-12 lg:pt-14',
-            ]}
-          >
+          <h3 class:list={[pad, statement, 'pt-4 lg:pt-3']}>
             Tested at the factory,{' '}
             <span class={quiet}>then again on site.</span>
           </h3>
@@ -90,10 +80,9 @@ const quiet = 'text-ink/55';
             'bg-brand-gradient relative flex min-h-60 flex-col justify-end overflow-hidden rounded-lg text-white lg:min-h-0',
           ]}
         >
-          <Photo
-            src={autoclave}
-            sizes="(min-width: 1024px) 18vw, 50vw"
-            class="absolute right-[6%] bottom-[7%] h-[82%] w-auto lg:h-[56%] xl:h-[82%]"
+          <FiveChecks
+            aria-hidden="true"
+            class="text-brand absolute inset-y-0 right-[6%] my-auto h-[82%] w-auto lg:h-[56%] xl:h-[82%]"
           />
           <h3 class="relative">
             <span class="font-heading block text-[clamp(4rem,5.6vw,8rem)] leading-none tracking-[-0.05em]">
@@ -116,12 +105,10 @@ const quiet = 'text-ink/55';
             Validated by a third party,{' '}
             <span class={quiet}>then handed over with full documents.</span>
           </h3>
-          {/* Taller than its tile, so the head rises above the edge */}
-          <div class="relative h-64 overflow-hidden rounded-br-lg lg:absolute lg:right-0 lg:bottom-0 lg:h-[118%] lg:w-[52%]">
-            <Photo
-              src={engineer}
-              sizes="(min-width: 1024px) 32vw, 80vw"
-              class="absolute top-0 right-[4%] h-[158%] w-auto max-w-none"
+          <div class="relative h-52 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
+            <Handover
+              aria-hidden="true"
+              class="text-brand absolute inset-x-6 top-0 bottom-6 m-auto h-[calc(100%-1.5rem)] w-[calc(100%-3rem)] lg:inset-0 lg:h-[74%] lg:w-[86%]"
             />
           </div>
         </li>
