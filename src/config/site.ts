@@ -11,7 +11,7 @@ export const allowIndexing: boolean = false;
 export const site = {
   name: 'Fenix Health Technologies',
   legalName: 'Fenix Health Technologies Private Limited',
-  tagline: 'Engineering Excellence for Better Patient Care',
+  tagline: 'Engineering excellence for better patient care',
   url: 'https://www.fenixhealthtech.com',
   locale: 'en_IN',
   email: 'info@fenixhealthtech.com',

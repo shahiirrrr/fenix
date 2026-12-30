@@ -1,5 +1,4 @@
 ---
-import symbol from '@/assets/logos/symbol-white.svg';
 import wordmark from '@/assets/logos/wordmark-white.svg';
 import Logo from '@/components/ui/Logo.astro';
 import { footerNav, routes } from '@/config/navigation';
@@ -30,9 +29,8 @@ const linkClass =
           class="h-auto w-[139px] lg:w-[clamp(10.25rem,11.4vw,13rem)]"
         />
       </a>
-      <p class="text-small mt-5 max-w-[23em] text-white/80 lg:mt-6 lg:max-w-[17em]">
-        We design and install medical gas pipelines, modular operation theatres
-        and CSSD for hospitals in India.
+      <p class="text-label mt-5 max-w-[23em] font-medium uppercase lg:mt-6 lg:max-w-[15em]">
+        {site.tagline}
       </p>
     </div>
 
@@ -86,15 +84,11 @@ const linkClass =
   </div>
 
   <div class="mt-10 grid gap-y-6 lg:mt-14 lg:grid-cols-4">
-    <div class="flex items-center gap-5 lg:flex-col lg:items-start lg:justify-between lg:gap-3">
-      <img
-        src={symbol.src}
-        alt=""
-        width={symbol.width}
-        height={symbol.height}
-        loading="lazy"
-        class="h-auto w-10 lg:w-[4.6vw]"
-      />
+    <div class="flex flex-col gap-4 lg:justify-between lg:pr-10">
+      <p class="text-small max-w-[23em] text-white/80 lg:-mt-1.5 lg:max-w-[17em]">
+        We design and install medical gas pipelines, modular operation theatres
+        and CSSD for hospitals in India.
+      </p>
       <p class="text-small text-on-dark-muted lg:-mb-1.5 lg:max-w-[14em]">
         &copy; {new Date().getFullYear()} {site.legalName}
       </p>

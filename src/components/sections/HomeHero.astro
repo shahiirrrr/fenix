@@ -73,12 +73,20 @@ const slides = [
 
   <div class="px-gutter mt-auto flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:gap-x-10 pt-[calc(var(--header-height)+5rem)] pb-[calc(var(--radius-lg)+1.25rem)] lg:pt-[calc(var(--header-height)+4rem)] lg:pb-[calc(var(--radius-lg)+4.5rem)]">
     {/* The company name is the large text, sized to stay on two lines. The title of the page is the small line, at the right from lg up. */}
-    <p
-      data-flight-name
-      class="not-noscript:motion-safe:animate-await font-heading max-w-[17em] text-[clamp(1.125rem,min(6.1vw,0.7rem+3.1vw),5.5rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase"
-    >
-      {site.legalName}
-    </p>
+    <div>
+      <p
+        data-flight-text
+        class="not-noscript:motion-safe:animate-await font-heading max-w-[17em] text-[clamp(1.125rem,min(6.1vw,0.7rem+3.1vw),5.5rem)] leading-[1.12] font-bold tracking-[-0.02em] uppercase"
+      >
+        {site.legalName}
+      </p>
+      <p
+        data-flight-text
+        class="not-noscript:motion-safe:animate-await mt-2 text-[clamp(0.6875rem,min(3.38vw,0.8rem+1.05vw),2.25rem)] leading-[1.35] tracking-[-0.01em] text-white/90 uppercase lg:mt-3"
+      >
+        {site.tagline}
+      </p>
+    </div>
     <h1 class="motion-safe:animate-rise-in mt-3 max-w-[19em] text-[clamp(0.8125rem,0.55rem+0.5vw,1.25rem)] leading-[1.5] font-bold tracking-[0.03em] uppercase lg:mt-0 lg:self-end lg:pb-[0.35em] lg:text-right">
       {title}
     </h1>

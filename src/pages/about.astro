@@ -6,6 +6,7 @@ import SupportPanel from '@/components/sections/SupportPanel.astro';
 import TeamRoles from '@/components/sections/TeamRoles.astro';
 import VisionMission from '@/components/sections/VisionMission.astro';
 import { routes } from '@/config/navigation';
+import { site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '@/lib/schema';
 
@@ -22,7 +23,7 @@ const crumbs = [
   look="soft"
 >
   <AboutHero
-    title="Raising the standard of patient care"
+    title={site.tagline}
     intro="Fenix Health Technologies plans, builds and looks after the clinical spaces that hospitals rely on."
   />
 

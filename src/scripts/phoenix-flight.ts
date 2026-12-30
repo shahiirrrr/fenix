@@ -33,15 +33,15 @@ function curve(points: Point[]) {
 }
 
 /** Copies each letter to its exact place, so the real text stays untouched. */
-function copyLetters(name: HTMLElement, layer: HTMLElement) {
-  const text = [...name.childNodes].find(
+function copyLetters(line: HTMLElement, layer: HTMLElement) {
+  const text = [...line.childNodes].find(
     (node): node is Text => node instanceof Text && node.data.trim() !== '',
   );
   if (!text) return [];
   const origin = layer.getBoundingClientRect();
-  const { font, letterSpacing, textTransform } = getComputedStyle(name);
+  const { color, font, letterSpacing, textTransform } = getComputedStyle(line);
   const range = document.createRange();
-  const letters: { element: HTMLElement; x: number }[] = [];
+  const letters: { element: HTMLElement; x: number; color: string }[] = [];
   for (let i = 0; i < text.length; i++) {
     const character = text.data.charAt(i);
     if (character.trim() === '') continue;
@@ -54,6 +54,7 @@ function copyLetters(name: HTMLElement, layer: HTMLElement) {
       position: 'absolute',
       left: `${box.left - origin.left}px`,
       top: `${box.top - origin.top}px`,
+      color,
       font,
       letterSpacing,
       textTransform,
@@ -61,39 +62,49 @@ function copyLetters(name: HTMLElement, layer: HTMLElement) {
       opacity: '0',
     });
     layer.append(element);
-    letters.push({ element, x: box.left - origin.left + box.width / 2 });
+    letters.push({
+      element,
+      x: box.left - origin.left + box.width / 2,
+      color,
+    });
   }
   return letters;
 }
 
 /**
  * The bird of the logo flies through the hero once. It lights up the company
- * name letter by letter, turns, and lands in the header as part of the logo.
+ * name and the motto letter by letter, turns, and lands in the header as part
+ * of the logo. Each [data-flight-text] follows a little behind the one before.
  * Scrolling or resizing ends it early. It is skipped with reduced motion.
  */
 export async function initPhoenixFlight() {
   const layer = document.querySelector<HTMLElement>('[data-flight]');
-  const name = document.querySelector<HTMLElement>('[data-flight-name]');
+  const lines = [
+    ...document.querySelectorAll<HTMLElement>('[data-flight-text]'),
+  ];
+  const [first] = lines;
   const logo = document.querySelector<HTMLElement>('[data-header] img');
   const canvas = layer?.querySelector('canvas');
   const context = canvas?.getContext('2d');
   const bird = layer?.querySelector('svg');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!layer || !name || !logo || !canvas || !context || !bird || calm) return;
+  if (!layer || !first || !logo || !canvas || !context || !bird || calm) return;
 
   await document.fonts.ready;
-  // CSS shows the name by itself when this script comes too late
-  if (scrollY > 40 || getComputedStyle(name).opacity !== '0') {
-    name.style.animation = 'none';
+  // CSS shows the text by itself when this script comes too late
+  if (scrollY > 40 || getComputedStyle(first).opacity !== '0') {
+    for (const line of lines) line.style.animation = 'none';
     return;
   }
 
   layer.hidden = false;
   const { width, height } = layer.getBoundingClientRect();
   const origin = layer.getBoundingClientRect();
-  const letters = copyLetters(name, layer);
-  name.style.animation = 'none';
-  name.style.opacity = '0';
+  const copies = lines.map((line) => copyLetters(line, layer));
+  for (const line of lines) {
+    line.style.animation = 'none';
+    line.style.opacity = '0';
+  }
   // Hides only the bird of the logo, until this one lands there
   logo.style.clipPath = 'inset(0 0 0 27%)';
 
@@ -111,9 +122,12 @@ export async function initPhoenixFlight() {
   };
   const size = clamp(width * 0.13, 92, 230);
   const landingScale = (64.8 * unit) / size;
-  const box = name.getBoundingClientRect();
-  const lastLetter = Math.max(...letters.map(({ x }) => x));
-  const middle = box.top - origin.top + box.height / 2;
+  const top = first.getBoundingClientRect().top;
+  const bottom = Math.max(
+    ...lines.map((line) => line.getBoundingClientRect().bottom),
+  );
+  const lastLetter = Math.max(...copies.flat().map(({ x }) => x));
+  const middle = (top + bottom) / 2 - origin.top;
   const right = width - size * 0.6;
   const route = curve([
     { x: -size, y: middle + height * 0.1 },
@@ -130,7 +144,13 @@ export async function initPhoenixFlight() {
   const [tail, lowerWing, upperWing] = bird.querySelectorAll('path');
   const embers: Ember[] = [];
   const trail: Point[] = [];
-  let waiting = letters;
+  // The bird turns at `right`, so letters beyond it light up just before that
+  let waiting = copies.flatMap((letters, index) =>
+    letters.map(({ x, ...letter }) => ({
+      ...letter,
+      x: Math.min(x + index * size * 0.45, right - size * 0.1),
+    })),
+  );
   let facing = 1;
   let previous: Point = route.getPointAtLength(0);
   let started = 0;
@@ -153,7 +173,7 @@ export async function initPhoenixFlight() {
     }
   };
 
-  const light = (element: HTMLElement) => {
+  const light = (element: HTMLElement, color: string) => {
     element.animate(
       [
         {
@@ -171,7 +191,7 @@ export async function initPhoenixFlight() {
         },
         {
           opacity: 1,
-          color: '#fff',
+          color,
           textShadow: `0 0 0.6em rgb(${AZURE} / 0)`,
           transform: 'none',
         },
@@ -241,7 +261,7 @@ export async function initPhoenixFlight() {
     cancelAnimationFrame(frame);
     leave.abort();
     layer.remove();
-    name.style.opacity = '';
+    for (const line of lines) line.style.opacity = '';
     logo.style.clipPath = '';
   };
 
@@ -289,9 +309,9 @@ export async function initPhoenixFlight() {
       if (trail.length > 34) trail.shift();
       scatter(point, Math.round(distance / 9), size * 0.3);
 
-      waiting = waiting.filter(({ element, x }) => {
+      waiting = waiting.filter(({ element, x, color }) => {
         if (point.x < x) return true;
-        light(element);
+        light(element, color);
         return false;
       });
       previous = point;
