@@ -4,6 +4,7 @@ import autoclave from '@/assets/photos/scene-autoclave.webp';
 import crashCart from '@/assets/photos/scene-crash-cart.webp';
 import manifold from '@/assets/photos/scene-manifold.webp';
 import storageRack from '@/assets/photos/scene-storage-rack.webp';
+import vacuumPlant from '@/assets/photos/scene-vacuum-plant.webp';
 import washer from '@/assets/photos/scene-washer.webp';
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -14,6 +15,7 @@ import { products } from '@/lib/products';
 const slides = [
   { product: products.airPlant, range: 'gas', image: airPlant },
   { product: products.manifold, range: 'gas', image: manifold },
+  { product: products.vacuumPlant, range: 'gas', image: vacuumPlant },
   { product: products.autoclave, range: 'sterilisation', image: autoclave },
   {
     product: products.washerDisinfector,
@@ -165,8 +167,7 @@ const arrowClass =
                   </a>
                 </h3>
                 <p class="mt-1.5 text-white/85">
-                  Terminal units, vacuum plants, drying cabinets, wash tables
-                  and more
+                  Terminal units, drying cabinets, wash tables and more
                 </p>
               </div>
             </li>
