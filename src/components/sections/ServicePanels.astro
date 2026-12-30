@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { serviceUrl } from '@/config/navigation';
 
@@ -13,13 +14,24 @@ const { services } = Astro.props;
 
 // The panels repeat these three colours in order
 const tones = [
-  { panel: 'bg-ice', text: 'text-muted', button: 'primary' },
+  {
+    panel: 'bg-ice',
+    text: 'text-muted',
+    plus: 'text-brand-bright',
+    button: 'primary',
+  },
   {
     panel: 'bg-brand-gradient text-white [--focus-ring:white]',
     text: 'text-sky',
+    plus: 'text-sky',
     button: 'white',
   },
-  { panel: 'bg-sky', text: 'text-muted', button: 'primary' },
+  {
+    panel: 'bg-sky',
+    text: 'text-muted',
+    plus: 'text-brand-bright',
+    button: 'primary',
+  },
 ] as const;
 ---
 
@@ -76,7 +88,14 @@ const tones = [
                 <div class="w-full">
                   <ul class="text-small grid grid-cols-2 gap-x-5 gap-y-2.5 lg:gap-x-6 lg:gap-y-3">
                     {scope.map((item) => (
-                      <li>{item}</li>
+                      <li class="flex gap-[0.7em]">
+                        {/* The plus from the logo, centred on the first line */}
+                        <Icon
+                          name="plus"
+                          class={`h-lh w-[0.62em] ${tone.plus}`}
+                        />
+                        {item}
+                      </li>
                     ))}
                   </ul>
                   <div class="mt-7 lg:mt-9">
