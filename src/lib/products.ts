@@ -10,6 +10,11 @@ import ultrasonicCleaner from '@/assets/photos/product-ultrasonic-cleaner.webp';
 import vacuumPlant from '@/assets/photos/product-vacuum-plant.webp';
 import washTable from '@/assets/photos/product-wash-table.webp';
 import washerDisinfector from '@/assets/photos/product-washer-disinfector.webp';
+import controlPanel from '@/assets/photos/product-control-panel.webp';
+import doors from '@/assets/photos/product-doors.webp';
+import otLight from '@/assets/photos/product-ot-light.webp';
+import pendant from '@/assets/photos/product-pendant.webp';
+import vinylFlooring from '@/assets/photos/product-vinyl-flooring.webp';
 import { routes } from '@/config/navigation';
 import type { ImageMetadata } from 'astro';
 
@@ -42,6 +47,31 @@ export const products = {
     name: 'Terminal units',
     text: 'Gas outlets at the point of care',
     image: terminalUnit,
+  },
+  controlPanel: {
+    name: 'Surgeon control panel',
+    text: 'Theatre lights, air and gas alarms on one screen',
+    image: controlPanel,
+  },
+  pendant: {
+    name: 'Pendants',
+    text: 'Ceiling-mounted shelves and services',
+    image: pendant,
+  },
+  otLight: {
+    name: 'OT lights',
+    text: 'Ceiling-mounted lights for surgery',
+    image: otLight,
+  },
+  doors: {
+    name: 'Doors',
+    text: 'Sliding and hinged doors for theatres',
+    image: doors,
+  },
+  vinylFlooring: {
+    name: 'Vinyl flooring',
+    text: 'Curves up the wall, so corners are easy to clean',
+    image: vinylFlooring,
   },
   autoclave: {
     name: 'HPHV autoclaves',

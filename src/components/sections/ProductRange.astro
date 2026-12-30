@@ -22,6 +22,8 @@ const tones = {
   },
 };
 const { panel, muted, chip } = tones[tone];
+// Five cards fill every row when the first one is twice as wide
+const isFive = products.length === 5;
 ---
 
 {/* The link target stays still while the panel moves in, so links land in the right place */}
@@ -42,9 +44,14 @@ const { panel, muted, chip } = tones[tone];
       <p class:list={['text-lead max-w-[24em] lg:pb-1.5', muted]}>{text}</p>
     </div>
 
-    <ul class="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 lg:mt-[clamp(2rem,3.4vw,4rem)] lg:gap-4">
-      {products.map((product) => (
-        <ProductCard {...product} />
+    <ul
+      class:list={[
+        'mt-7 grid grid-cols-2 gap-x-3 gap-y-7 lg:mt-[clamp(2rem,3.4vw,4rem)] lg:gap-x-4',
+        isFive ? 'md:grid-cols-3 xl:grid-cols-5' : 'md:grid-cols-4',
+      ]}
+    >
+      {products.map((product, index) => (
+        <ProductCard {...product} wide={isFive && index === 0} />
       ))}
     </ul>
 

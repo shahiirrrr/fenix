@@ -15,6 +15,7 @@ export const serviceUrl = (id: string) => `${routes.services}${id}/`;
 /** Sections of the products page. */
 export const productRanges = {
   gas: { id: 'medical-gas', label: 'Medical gas' },
+  theatre: { id: 'operation-theatre', label: 'Operation theatre' },
   sterilisation: { id: 'sterilisation', label: 'Sterilisation' },
   steel: { id: 'steel-furniture', label: 'Steel furniture' },
 } as const;

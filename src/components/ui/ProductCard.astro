@@ -8,16 +8,37 @@ interface Props {
   text: string;
   image: ImageMetadata;
   href?: string;
+  /** Takes two columns, until all cards fit in one row at `xl`. */
+  wide?: boolean;
 }
 
-const { name, text, image, href } = Astro.props;
+const { name, text, image, href, wide = false } = Astro.props;
 ---
 
-<li data-animate="rise" data-distance="70" class="group/card relative">
-  <div class="bg-product aspect-[169/190] w-full overflow-hidden rounded-md lg:aspect-[313/330]">
+<li
+  data-animate="rise"
+  data-distance="70"
+  class:list={[
+    'group/card relative',
+    wide && '@container col-span-2 xl:col-span-1',
+  ]}
+>
+  {/* A wide picture is as tall as the one beside it: half the width without the gap, in the same shape */}
+  <div
+    class:list={[
+      'bg-product w-full overflow-hidden rounded-md',
+      wide
+        ? 'aspect-[3/2] md:aspect-auto md:h-[calc((100cqw-0.75rem)/2*190/169)] lg:h-[calc((100cqw-1rem)/2*330/313)] xl:aspect-[313/330] xl:h-auto'
+        : 'aspect-[169/190] lg:aspect-[313/330]',
+    ]}
+  >
     <Photo
       src={image}
-      sizes="(min-width: 768px) 25vw, 52vw"
+      sizes={
+        wide
+          ? '(min-width: 1280px) 25vw, (min-width: 768px) 66vw, 100vw'
+          : '(min-width: 768px) 33vw, 52vw'
+      }
       class:list={[
         'size-full object-cover',
         href &&

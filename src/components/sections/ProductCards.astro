@@ -1,10 +1,15 @@
 ---
 import airPlant from '@/assets/photos/real-plant-room.webp';
 import autoclave from '@/assets/photos/scene-autoclave.webp';
+import controlPanel from '@/assets/photos/scene-control-panel.webp';
 import crashCart from '@/assets/photos/scene-crash-cart.webp';
+import doors from '@/assets/photos/scene-doors.webp';
 import manifold from '@/assets/photos/scene-manifold.webp';
+import otLight from '@/assets/photos/scene-ot-light.webp';
+import pendant from '@/assets/photos/scene-pendant.webp';
 import storageRack from '@/assets/photos/scene-storage-rack.webp';
 import vacuumPlant from '@/assets/photos/scene-vacuum-plant.webp';
+import vinylFlooring from '@/assets/photos/scene-vinyl-flooring.webp';
 import washer from '@/assets/photos/scene-washer.webp';
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -16,6 +21,27 @@ const slides = [
   { product: products.airPlant, range: 'gas', image: airPlant },
   { product: products.manifold, range: 'gas', image: manifold },
   { product: products.vacuumPlant, range: 'gas', image: vacuumPlant },
+  {
+    product: products.controlPanel,
+    range: 'theatre',
+    image: controlPanel,
+  },
+  {
+    product: products.pendant,
+    range: 'theatre',
+    image: pendant,
+  },
+  {
+    product: products.otLight,
+    range: 'theatre',
+    image: otLight,
+  },
+  { product: products.doors, range: 'theatre', image: doors },
+  {
+    product: products.vinylFlooring,
+    range: 'theatre',
+    image: vinylFlooring,
+  },
   { product: products.autoclave, range: 'sterilisation', image: autoclave },
   {
     product: products.washerDisinfector,
@@ -29,6 +55,8 @@ const slides = [
 /** Shown under the counter while a product of that range is in front. */
 const notes = {
   gas: 'Plant, valves and outlets for medical gas pipeline systems.',
+  theatre:
+    'Control panels, pendants, lights, doors and flooring for modular operation theatres.',
   sterilisation:
     'Equipment for sterile supply departments, from washing to storage.',
   steel: 'Hygienic furniture for theatres, CSSD, pharmacy and patient rooms.',
@@ -61,8 +89,8 @@ const arrowClass =
           data-animate="rise"
           class="text-lead text-muted max-w-[24em] lg:pt-2"
         >
-          Medical gas equipment, sterilisation equipment and stainless steel
-          furniture for hospitals.
+          Medical gas, operation theatre and sterilisation equipment, plus
+          stainless steel furniture for hospitals.
         </p>
       </div>
 

@@ -12,7 +12,7 @@ const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Products', href: routes.products },
 ];
-const { gas, sterilisation, steel } = productRanges;
+const { gas, theatre, sterilisation, steel } = productRanges;
 ---
 
 <BaseLayout
@@ -24,15 +24,19 @@ const { gas, sterilisation, steel } = productRanges;
 >
   <ProductsHero
     title="Products for clinical rooms"
-    intro="Medical gas equipment, sterilisation equipment and stainless steel furniture, supplied by the team that installs and services them."
+    intro="Medical gas, operation theatre and sterilisation equipment, plus stainless steel furniture, supplied by the team that installs and services them."
   />
 
   {/* A white sheet with round corners that slides over the hero */}
   <div class="relative z-10 -mt-(--radius-lg) rounded-t-lg bg-white">
-    <JumpLinks title="What we supply" links={[gas, sterilisation, steel]} />
+    <JumpLinks
+      title="What we supply"
+      links={[gas, theatre, sterilisation, steel]}
+    />
     <div class="grid gap-3 pt-10 lg:gap-4 lg:pt-[clamp(2.5rem,7dvh,5rem)]">
       <ProductRange
         id={gas.id}
+        tone="blue"
         title="Medical gas equipment"
         text="Plant, valves and outlets for centralised medical gas pipeline systems."
         products={[
@@ -47,6 +51,19 @@ const { gas, sterilisation, steel } = productRanges;
           'Gas alarms',
           'Accessories',
         ]}
+      />
+      <ProductRange
+        id={theatre.id}
+        title="Operation theatre equipment"
+        text="Control panels, pendants, lights, doors and flooring for modular operation theatres."
+        products={[
+          products.controlPanel,
+          products.pendant,
+          products.otLight,
+          products.doors,
+          products.vinylFlooring,
+        ]}
+        also={['Wall and ceiling panels', 'HEPA-filtered air-handling units']}
       />
       <ProductRange
         id={sterilisation.id}
